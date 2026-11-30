@@ -71,7 +71,7 @@ def factor_medians(values, factors, n_factors):
 
 
 class FoldInputs:
-    def __init__(self, data: MarketData, fold: Fold):
+    def __init__(self, data: MarketData, fold: Fold, *, features: tuple[str, ...] = FEATURES):
         self.data = data
         self.offsets = np.arange(1 - data.window, 1)
         # Count each observed market cell once even though training windows overlap
@@ -85,7 +85,9 @@ class FoldInputs:
         squared_error = np.where(observed, np.square(values - mean), 0.0)
         scale = np.sqrt(squared_error.sum(axis=(0, 1)) / count)
         scale = np.where(scale > 1e-8, scale, 1.0)
-        self.normalization = {"features": FEATURES, "mean": mean.tolist(), "std": scale.tolist()}
+        if len(features) != values.shape[-1]:
+            raise ValueError("Feature names do not match the market panel width")
+        self.normalization = {"features": features, "mean": mean.tolist(), "std": scale.tolist()}
         self.market = np.where(data.observed, (data.market - mean) / scale, 0.0).astype(np.float32)
         self.descriptors = np.stack([factor.descriptor for factor in data.candidates]).astype(np.float32)
 

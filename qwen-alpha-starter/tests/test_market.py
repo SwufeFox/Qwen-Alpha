@@ -68,7 +68,7 @@ class MarketPipelineTests(unittest.TestCase):
     def test_causal_features_stay_frozen_and_membership_revisions_apply_as_of(self):
         self.write_prices()
         self.write_universe()
-        result = self.prepare()
+        result = self.prepare(include_close=True)
         self.assertEqual(result.dates.dtype, np.dtype("datetime64[D]"))
         self.assertEqual(result.decision_time.dtype, np.dtype("datetime64[s]"))
         self.assertEqual(result.market.dtype, np.dtype("float32"))
@@ -80,6 +80,9 @@ class MarketPipelineTests(unittest.TestCase):
             "2024-01-30", "2024-01-31", "2024-02-01"
         ], dtype="datetime64[D]"))
         signal = result.window - 1
+        np.testing.assert_array_equal(result.close[signal, :4], [100, 120, 144, 160])
+        self.assertTrue(np.isnan(result.close[signal, 4]))
+        self.assertTrue(np.isnan(result.close[signal + 1, 2]))
         returns = np.log([0.8, 1.2, 1.2, 1.6])
         expected = [returns[0], 0, 0, np.std([0] * 18 + [np.log(1.25), returns[0]]),
                     -.2, returns.mean(), returns[0] - returns.mean(), 0]
@@ -99,8 +102,8 @@ class MarketPipelineTests(unittest.TestCase):
         self.assertTrue(np.all(result.alpha[~result.alpha_observed] == 0))
 
         self.write_prices(revision=500)
-        revised = self.prepare()
-        for field in ("market", "observed", "alpha", "alpha_observed"):
+        revised = self.prepare(include_close=True)
+        for field in ("market", "observed", "alpha", "alpha_observed", "close"):
             np.testing.assert_array_equal(getattr(result, field)[:signal + 1],
                                           getattr(revised, field)[:signal + 1])
         self.assertAlmostEqual(float(revised.market[signal + 1, 0, 4]), 110 / 500 - 1)

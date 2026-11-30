@@ -1,0 +1,32 @@
+{
+  "stage": "prepare",
+  "spec_sha256": "02c5e100052cb932b02a64db5c921f7255285e0a1cb3ffd86abf25424c76f421",
+  "started": 1796059125.1437125,
+  "status": "complete",
+  "files": [
+    {
+      "name": "checkpoint_manifest.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "report.json",
+      "bytes": 1214,
+      "sha256": "c88be1222cded4d5034177f41ed65f790d527fbde96143a889ce414fae9f3695"
+    },
+    {
+      "name": "spec.json",
+      "bytes": 278,
+      "sha256": "02c5e100052cb932b02a64db5c921f7255285e0a1cb3ffd86abf25424c76f421"
+    },
+    {
+      "name": "task_log.txt",
+      "bytes": 803,
+      "sha256": "fb777db607cdef6fefef8342de67b9f69fe57bfcbc6e3807a930de84a74b3816"
+    }
+  ],
+  "checkpoint_count": 0,
+  "exit_code": 0,
+  "finished": 1796059173.1629245,
+  "batch": "readout-curve-t4-01"
+}

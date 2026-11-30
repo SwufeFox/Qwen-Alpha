@@ -89,6 +89,7 @@ class MarketData:
     manifest: dict
     window: int
     samples: MarketSamples
+    close: np.ndarray | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -402,7 +403,7 @@ def _alpha_row(market, observed, alpha, alpha_observed):
         _rank_channel(numerator * candidate.direction, valid, alpha[:, factor], alpha_observed[:, factor])
 
 
-def _panels(prices, memberships, fixed_universe, raw_start, panel_start, raw_end, decision_seconds, assets):
+def _panels(prices, memberships, fixed_universe, raw_start, panel_start, raw_end, decision_seconds, assets, close):
     panel_days = len(decision_seconds)
     current = np.full((raw_end - raw_start, assets), np.nan, dtype=np.float64)
     first = np.full_like(current, np.nan)
@@ -444,6 +445,8 @@ def _panels(prices, memberships, fixed_universe, raw_start, panel_start, raw_end
             next_member += 1
         membership[index] = eligible
         row = panel_start + index - raw_start
+        if close is not None:
+            np.copyto(close[index], current[row], where=eligible)
         _market_row(current[row - _LOOKBACK:row + 1], eligible, market[index], observed[index])
         _alpha_row(market[index], observed[index], alpha[index], alpha_observed[index])
     offset = panel_start - raw_start
@@ -520,6 +523,7 @@ def prepare_market(
     *, cache: Path, data_csv: Path | None, universe_csv: Path | None, assets: Sequence[str],
     start: str, end: str, decision_hour: int, snapshot_lag_hours: int, window: int, min_assets: int,
     extend_candidates: _CandidateExtension | None = None,
+    include_close: bool = False,
 ) -> MarketData:
     """Build frozen daily panels and optionally extend the signals before creating labels."""
     assets = tuple(assets)
@@ -551,10 +555,11 @@ def prepare_market(
     else:
         prices, source = _custom_prices(Path(data_csv), asset_indices, raw_start, raw_end)
     memberships, universe = _membership(None if universe_csv is None else Path(universe_csv), asset_indices, raw_end)
+    close = np.full((len(dates), len(assets)), np.nan, dtype=np.float64) if include_close else None
     source["universe"] = universe
     market, observed, alpha, alpha_observed, membership, first, first_available = _panels(
         prices, memberships, universe_csv is None, raw_start, panel_start, raw_end,
-        decision_seconds, len(assets),
+        decision_seconds, len(assets), close,
     )
     candidates = _CANDIDATES
     if extend_candidates is not None:
@@ -619,4 +624,4 @@ def prepare_market(
             "division": "The denominator must be finite with magnitude at least safe_division_floor. Correlation uses the product of the two population standard deviations.",
         })
     return MarketData(dates, decision_time, market, observed, alpha, alpha_observed,
-                      candidates, assets, manifest, window, samples)
+                      candidates, assets, manifest, window, samples, close)

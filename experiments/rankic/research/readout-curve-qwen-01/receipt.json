@@ -1,0 +1,52 @@
+{
+  "stage": "readout_curve",
+  "spec_sha256": "f3efed4754e3e6ef3fd4ee5df90bfaae11c7b6146f820f17a95c8716c774f8f3",
+  "started": 1796059173.1640859,
+  "status": "complete",
+  "files": [
+    {
+      "name": "checkpoint_manifest.json",
+      "bytes": 2799,
+      "sha256": "11d2aeacf506285ac72f23260f0182cef8fefdbf6beb68208cf55a0a1571fecf"
+    },
+    {
+      "name": "data_manifest.json",
+      "bytes": 17875,
+      "sha256": "1c099088ed778a7e5fb4079988e1af722f7c686d5a05ca210acd9496274f4612"
+    },
+    {
+      "name": "experiment.json",
+      "bytes": 3926,
+      "sha256": "eb93a0f3c9cfab047f8482149bf0fcc566216283e1c9490f179b513ab48eb79c"
+    },
+    {
+      "name": "predictions.csv",
+      "bytes": 170779,
+      "sha256": "e01c6870f320248ebfe68a505c54c3cb8be990d41dc1452b7041e1bb863b8bfa"
+    },
+    {
+      "name": "public_alpha_manifest.json",
+      "bytes": 30718,
+      "sha256": "3943097fb95980acd82a801aee97e45b356e53228bbea4409800bfb6304de3dd"
+    },
+    {
+      "name": "report.json",
+      "bytes": 36415,
+      "sha256": "4f0b192ca4679f0a56fe2fa9685c222ef07e2996448fc86ee9c4befccc7be7f7"
+    },
+    {
+      "name": "spec.json",
+      "bytes": 4553,
+      "sha256": "f3efed4754e3e6ef3fd4ee5df90bfaae11c7b6146f820f17a95c8716c774f8f3"
+    },
+    {
+      "name": "task_log.txt",
+      "bytes": 901,
+      "sha256": "4eb0deb87d7b79d4dad604792762e5f43645829933740abc36e80f71a250ad04"
+    }
+  ],
+  "checkpoint_count": 12,
+  "exit_code": 0,
+  "finished": 1796059405.4071639,
+  "batch": "readout-curve-t4-01"
+}

@@ -103,7 +103,7 @@ def _load_config(path):
     return config
 
 
-def _market(config, cache, phase):
+def _market(config, cache, phase, *, include_close=False):
     section = config["data"]
     return prepare_market(
         cache=cache, data_csv=Path(section["data_csv"]) if section["data_csv"] else None,
@@ -112,6 +112,7 @@ def _market(config, cache, phase):
         end=config["split"]["test_start"] if phase == "validation" else section["end"],
         decision_hour=section["decision_hour"], snapshot_lag_hours=section["snapshot_lag_hours"],
         window=config["encoder"]["window"], min_assets=section["min_assets"],
+        include_close=include_close,
     )
 
 

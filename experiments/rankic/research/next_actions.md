@@ -4,7 +4,8 @@
 
 ```bash
 python -B tools/verify_research_results.py
-python -B tools/colab/run_qwen_alpha_research.py status development-t4-02
+python -B tools/colab/run_qwen_alpha_research.py status readout-curve-cpu-01
+python -B tools/colab/run_qwen_alpha_research.py status readout-curve-t4-01
 ```
 
 复算只需 NumPy 与已归档的小文件。Colab 调度通过已授权的 `google-colab-cli` 环境运行。会话仍在服务端时，恢复控制端沿用原批次 ID，同一时间由一个控制端持有队列锁。续训规格使用新的任务 ID 并设置 `resume_from` 指向同批次的终止任务，保留原训练配置。`resume.pt` 从训练端会话磁盘恢复，JSON 里的 checkpoint manifest 提供对应路径、字节数和哈希。
@@ -26,4 +27,4 @@ python -B tools/colab/run_qwen_alpha_research.py stop "$QWEN_BATCH"
 
 保留控制端已有预算记录。当前工作站通过系统代理连接时，给联网的命令设置 `QWEN_COLAB_USE_PROXY=1`。缺少授权的远端持久存储时，新会话从固定 revision 恢复底座缓存，原会话的续训文件随临时磁盘释放而失效。
 
-本轮已关闭，两个会话已释放。依据 [真实五日 RankIC 筛查](future-qwen-screen-02/report.json) 保留因子训练期中位数，结束当前预训练骨干和公开价格候选的扩展。后续若有独立的可得时点证据和新的对照假设，先在开发数据形成可复验增益，再考虑冻结新的确认期。BRAIN 台账和私有表达式由原工作区保管。
+同期学习曲线已完成，CPU 和 T4 会话均已释放。同期读数优先采用显式资产配对的数值表示。公开因子扩展和 Qwen 复测的结果见 [数值学习曲线](readout-curve-numeric-01/report.json) 和 [T4 复测](readout-curve-qwen-01/report.json)。真实五日 RankIC 的工程基线仍是因子训练期中位数。[真实预测筛查](future-qwen-screen-02/report.json)

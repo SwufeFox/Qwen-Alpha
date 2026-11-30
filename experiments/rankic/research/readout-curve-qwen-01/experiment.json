@@ -1,0 +1,178 @@
+{
+  "factor": "momentum_5",
+  "dataset_sha256": "db7a3f7e4f6ac56b63ab37c62caef82611d4dad53ab8ae07431848ee0d923763",
+  "train_dates": [
+    16
+  ],
+  "evaluation_dates": 90,
+  "optimizer_updates": 32,
+  "section_features": [
+    "pearson_r1",
+    "pearson_r1_clipped_1sd",
+    "pearson_r1_tanh_zscore"
+  ],
+  "folds": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "models": [
+    "numeric_transformer",
+    "random_qwen",
+    "pretrained_qwen"
+  ],
+  "seed": 11,
+  "required_mae_gain_fraction": 0.5,
+  "public_alpha_inputs": true,
+  "public_alpha_manifest_sha256": "6eebb32c6264c905e55290b5efe31518c0530e74003d98230c9ce9e780ff32cd",
+  "numeric_gate": {
+    "experiment": "readout-curve-numeric-01",
+    "experiment_sha256": "4766141e15aa95e44df4e33efb9062d01e7a60f41456ea4fc25ee86a6f295b7c",
+    "dataset_sha256": "db7a3f7e4f6ac56b63ab37c62caef82611d4dad53ab8ae07431848ee0d923763",
+    "model": "cross_section_ridge",
+    "train_dates": 16,
+    "by_fold": {
+      "2023-01-01": {
+        "rows": 90,
+        "mae": 0.0450739455428552,
+        "train_median_mae": 0.16027207392164403,
+        "mae_gain_fraction": 0.7187660679745645,
+        "passes_50pct_gate": true
+      },
+      "2024-01-01": {
+        "rows": 90,
+        "mae": 0.06154615614373843,
+        "train_median_mae": 0.18574047016186845,
+        "mae_gain_fraction": 0.6686443396525141,
+        "passes_50pct_gate": true
+      }
+    }
+  },
+  "stage": "readout_curve",
+  "phase": "validation",
+  "task_id": "readout-curve-qwen-01",
+  "config": {
+    "data": {
+      "start": "2021-01-01",
+      "end": "2024-04-01",
+      "assets": [
+        "btc",
+        "eth",
+        "ltc",
+        "xrp",
+        "bch",
+        "etc",
+        "xmr",
+        "zec",
+        "dash",
+        "doge",
+        "ada",
+        "xlm",
+        "eos",
+        "xtz",
+        "link",
+        "dcr",
+        "dot",
+        "uni",
+        "aave",
+        "dgb",
+        "neo",
+        "zrx",
+        "algo",
+        "sushi",
+        "trx",
+        "yfi",
+        "bat",
+        "comp",
+        "mkr",
+        "icp",
+        "crv",
+        "snx"
+      ],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "test_start": "2024-04-01",
+      "holdout_families": [
+        "drawdown"
+      ],
+      "gap_days": 0,
+      "max_train_dates": 16,
+      "max_eval_dates": 90
+    },
+    "encoder": {
+      "window": 64,
+      "patch": 8,
+      "width": 128,
+      "heads": 4,
+      "temporal_layers": 2,
+      "latents": 32
+    },
+    "training": {
+      "epochs": 5,
+      "holdout_epochs": 32,
+      "patience": 2,
+      "microbatch": 4,
+      "batch_size": 16,
+      "learning_rate": 0.0003,
+      "projector_lr": 0.001,
+      "weight_decay": 0.01,
+      "huber_delta": 0.1,
+      "ridge_penalty": 10.0,
+      "checkpointing": true,
+      "gpu_hours": 20.0,
+      "save_checkpoints": true
+    },
+    "inference": {
+      "block_length": 20,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    },
+    "qwen": {
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "local_files_only": true
+    },
+    "text": {
+      "small_window": 16,
+      "small_assets": 4,
+      "decimals": 2,
+      "max_full_tokens": 8192
+    },
+    "seeds": [
+      11
+    ],
+    "methods": [
+      [
+        "numeric_transformer",
+        "joint"
+      ],
+      [
+        "random_qwen",
+        "joint"
+      ],
+      [
+        "pretrained_qwen",
+        "joint"
+      ]
+    ]
+  },
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3",
+    "cuda": "13.0",
+    "device": "cuda",
+    "gpu": "Tesla T4"
+  },
+  "code_sha256": "e2cac8c946b822a7ea56c0d9cc3321f1accfbcbfe74a7f289b2d8b715a149c22"
+}

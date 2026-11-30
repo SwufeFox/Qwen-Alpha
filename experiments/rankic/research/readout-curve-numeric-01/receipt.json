@@ -1,0 +1,52 @@
+{
+  "stage": "readout_curve",
+  "spec_sha256": "f4ce0b15d1353b51433449071ffe235f5d66de4b0825b9eea7555a80ee72ce8a",
+  "started": 1796058188.9883525,
+  "status": "complete",
+  "files": [
+    {
+      "name": "checkpoint_manifest.json",
+      "bytes": 5939,
+      "sha256": "cbddc186106d0d9ca4ffd94b0c495a903816cece3c62a94819edfe753c5754f3"
+    },
+    {
+      "name": "data_manifest.json",
+      "bytes": 17875,
+      "sha256": "1c099088ed778a7e5fb4079988e1af722f7c686d5a05ca210acd9496274f4612"
+    },
+    {
+      "name": "experiment.json",
+      "bytes": 3240,
+      "sha256": "ae9a5d28ab1c653641dae8d5690b3c6a514dc13e2ff04927d1eb814e6064a1b0"
+    },
+    {
+      "name": "predictions.csv",
+      "bytes": 1015655,
+      "sha256": "6ff128303ef9cace6e00e1b374bf01ee9d15b64a8aa893078801a7f9cad0243b"
+    },
+    {
+      "name": "public_alpha_manifest.json",
+      "bytes": 30718,
+      "sha256": "3943097fb95980acd82a801aee97e45b356e53228bbea4409800bfb6304de3dd"
+    },
+    {
+      "name": "report.json",
+      "bytes": 99069,
+      "sha256": "93804408270142c7451b4c54d2087ce04854535613ca7db2505cbecb1fd0b111"
+    },
+    {
+      "name": "spec.json",
+      "bytes": 4552,
+      "sha256": "f4ce0b15d1353b51433449071ffe235f5d66de4b0825b9eea7555a80ee72ce8a"
+    },
+    {
+      "name": "task_log.txt",
+      "bytes": 1062,
+      "sha256": "4cc1cfde46159c024572d9270c13ef633e200e7b3c5a057d718a53a3872aa49d"
+    }
+  ],
+  "checkpoint_count": 24,
+  "exit_code": 0,
+  "finished": 1796058781.5129428,
+  "batch": "readout-curve-cpu-01"
+}

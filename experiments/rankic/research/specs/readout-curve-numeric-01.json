@@ -1,0 +1,158 @@
+{
+  "task_id": "readout-curve-numeric-01",
+  "stage": "readout_curve",
+  "arms": "numeric",
+  "device": "cpu",
+  "timeout_seconds": 1500,
+  "base_config": {
+    "data": {
+      "start": "2021-01-01",
+      "end": "2024-04-01",
+      "assets": [
+        "btc",
+        "eth",
+        "ltc",
+        "xrp",
+        "bch",
+        "etc",
+        "xmr",
+        "zec",
+        "dash",
+        "doge",
+        "ada",
+        "xlm",
+        "eos",
+        "xtz",
+        "link",
+        "dcr",
+        "dot",
+        "uni",
+        "aave",
+        "dgb",
+        "neo",
+        "zrx",
+        "algo",
+        "sushi",
+        "trx",
+        "yfi",
+        "bat",
+        "comp",
+        "mkr",
+        "icp",
+        "crv",
+        "snx"
+      ],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "test_start": "2024-04-01",
+      "holdout_families": [
+        "drawdown"
+      ],
+      "gap_days": 0,
+      "max_train_dates": 256,
+      "max_eval_dates": 90
+    },
+    "encoder": {
+      "window": 64,
+      "patch": 8,
+      "width": 128,
+      "heads": 4,
+      "temporal_layers": 2,
+      "latents": 32
+    },
+    "training": {
+      "epochs": 5,
+      "holdout_epochs": 5,
+      "patience": 2,
+      "microbatch": 2,
+      "batch_size": 16,
+      "learning_rate": 0.0003,
+      "projector_lr": 0.001,
+      "weight_decay": 0.01,
+      "huber_delta": 0.1,
+      "ridge_penalty": 10.0,
+      "checkpointing": true,
+      "gpu_hours": 20.0,
+      "save_checkpoints": true
+    },
+    "inference": {
+      "block_length": 20,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    },
+    "qwen": {
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "text": {
+      "small_window": 16,
+      "small_assets": 4,
+      "decimals": 2,
+      "max_full_tokens": 8192
+    },
+    "seeds": [
+      11
+    ],
+    "methods": [
+      [
+        "numeric_transformer",
+        "joint"
+      ]
+    ]
+  },
+  "source_sha256": "91167743a683d87d7f50146ec64a9c38c5d144a8dca3098967d3f5b08dce8906",
+  "label_start": "2022-01-01",
+  "train_dates": [
+    16,
+    64,
+    256
+  ],
+  "evaluation_dates": 90,
+  "optimizer_updates": 80,
+  "question": "用同一同期 Spearman 标签分辨训练日期覆盖和数值表示的影响，并检查加入公开价格 Alpha 后的变化。",
+  "label": "固定 momentum_5。用同日共同观测资产对五日收益排名与一日对数收益计算 Spearman。精确公式仅用于构造标签和解析对照。",
+  "coverage": "固定 32 个资产。两折各取折前最近 16、64、256 个成熟日期和折后最早 90 个合格日期。2021 年的价格行仅供预热。",
+  "comparison": "解析答案、训练日期中位数、原 64 日数值 Transformer、同日截面四参数岭回归，以及加入两套公开因子的同配置数值 Transformer。两个 Transformer 每格均 80 次大小为 16 的优化器更新。原编码器与扩展编码器的宽度以外配置一致。",
+  "public_inputs": {
+    "worldquant_101": {
+      "paper": "https://arxiv.org/pdf/1601.00991v3",
+      "formula_ids": [
+        1,
+        9,
+        10,
+        19,
+        24,
+        29,
+        34,
+        46,
+        49,
+        51
+      ]
+    },
+    "qlib": {
+      "loader": "https://github.com/microsoft/qlib/blob/da920b7f954f48ab1bb64117c976710de198373e/qlib/contrib/data/loader.py",
+      "alpha158_close_channels": 75,
+      "alpha360_close_channels": 60
+    },
+    "price_mapping": "以冻结的 PriceUSD 日参考价作为 close。沿用公式允许的字段，保留缺失掩码及严格滚动窗口。"
+  },
+  "primary": "每折后续 90 日日期等权 MAE 相对本折本档训练中位数至少降低 50%。同一方法和同一训练档需在两折同时达标。",
+  "qwen_followup": {
+    "decision": "任一学习臂达标后才运行。取任意学习臂通过的最小训练档，优先选同档通过的公开 Alpha Transformer，其次原 Transformer，最后截面岭回归。仅截面岭回归达标时，使用公开 Alpha 通道检验共享金融编码路径。",
+    "optimizer_updates": 32,
+    "microbatch": 4,
+    "device": "cuda",
+    "gpu_session_seconds": 579,
+    "comparison": "同一标签、两折及评价日期，数值、随机及预训练三臂各 32 次更新。该比较另行报告一次受 GPU 余额限定的早期读数。"
+  }
+}

@@ -1,0 +1,11 @@
+[qwen-research] Fit 2023-01-01/16/numeric_transformer
+[qwen-research] Fit 2023-01-01/16/random_qwen
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796059204.009644     859 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796059206.684499     859 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[qwen-research] Fit 2023-01-01/16/pretrained_qwen
+[qwen-research] Fit 2024-01-01/16/numeric_transformer
+[qwen-research] Fit 2024-01-01/16/random_qwen
+[qwen-research] Fit 2024-01-01/16/pretrained_qwen

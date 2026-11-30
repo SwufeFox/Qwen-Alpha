@@ -42,15 +42,17 @@ def experiment(folder):
 
 def verify_receipt(folder):
     receipt = read_json(folder / "receipt.json")
-    files = {entry["name"]: entry for entry in receipt["files"]}
-    if len(files) != len(receipt["files"]) or files["spec.json"]["sha256"] != receipt["spec_sha256"]:
+    entries = receipt.get("files", [])
+    files = {entry["name"]: entry for entry in entries}
+    if (len(files) != len(entries) or files and files["spec.json"]["sha256"] != receipt["spec_sha256"]
+            or not files and receipt["status"] != "out_of_budget"):
         raise ValueError(f"Invalid receipt for {folder.name}")
     for name, entry in files.items():
         data = (folder / name).read_bytes()
         if len(data) != entry["bytes"] or sha256(data).hexdigest() != entry["sha256"]:
             raise ValueError(f"Receipt checksum mismatch for {folder.name}/{name}")
     checkpoints = read_json(folder / "checkpoint_manifest.json") if "checkpoint_manifest.json" in files else []
-    if len(checkpoints) != receipt["checkpoint_count"]:
+    if len(checkpoints) != receipt.get("checkpoint_count", 0):
         raise ValueError(f"Checkpoint manifest count differs from the receipt for {folder.name}")
     return {"status": receipt["status"], "text_files": len(files), "checkpoints": len(checkpoints),
             "wall_seconds": receipt["finished"] - receipt["started"]}
@@ -304,6 +306,91 @@ def future_prediction(folder):
     return report["comparisons"]
 
 
+def readout_curve(folder):
+    recipe, report = experiment(folder)
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    from qwen_alpha.rankic import _digest
+
+    manifest = read_json(folder / "data_manifest.json")
+    if _digest(manifest) != recipe["dataset_sha256"]:
+        raise ValueError("The learning curve data manifest disagrees with the experiment")
+    base_width = len(manifest["features"]["channels"])
+    public_width = None
+    if recipe["public_alpha_manifest_sha256"] is not None:
+        public = read_json(folder / "public_alpha_manifest.json")
+        if _digest(public) != recipe["public_alpha_manifest_sha256"]:
+            raise ValueError("The public alpha manifest disagrees with the experiment")
+        public_width = len(public["features"]["channels"])
+    models = recipe["models"]
+    methods = {"train_median", "analytic_spearman", *models}
+    groups = defaultdict(dict)
+    labels = {}
+    for row in read_rows(folder / "predictions.csv"):
+        if row["factor"] != recipe["factor"] or int(row["seed"]) != recipe["seed"]:
+            raise ValueError("A learning curve row has a different factor or seed")
+        group = groups[row["fold"], int(row["train_dates"]), row["scope"], row["model"]]
+        date = row["date"]
+        if date in group or row["label_end"] != row["label_available"] or not row["label_end"].startswith(date + "T"):
+            raise ValueError("A learning curve row is duplicated or has an invalid label maturity")
+        target, prediction, assets = float(row["target"]), float(row["prediction"]), int(row["assets"])
+        if labels.setdefault(date, (target, assets)) != (target, assets):
+            raise ValueError("A date has different labels or asset counts across budgets")
+        group[date] = target, prediction, assets
+
+    budgets, folds = recipe["train_dates"], recipe["folds"]
+    expected = {f"{fold}/{days}/{model}" for fold in folds for days in budgets for model in models}
+    if set(report["completed_runs"]) != expected or set(report["expected_runs"]) != expected:
+        raise ValueError("The learning curve has incomplete fits")
+    for name, fit in report["runs"].items():
+        model = name.rsplit("/", 1)[-1]
+        if model == "cross_section_ridge":
+            continue
+        width = public_width if recipe["public_alpha_inputs"] or model == "numeric_transformer_public_alphas" else base_width
+        if fit["fit"]["market_channels"] != width or fit["fit"]["optimizer_updates"] != recipe["optimizer_updates"]:
+            raise ValueError("A learning curve arm used different channels or update budget")
+    scores = {}
+    for fold in folds:
+        largest = report["scenarios"][f"{fold}/{budgets[-1]}"]
+        for days in budgets:
+            name = f"{fold}/{days}"
+            scenario = report["scenarios"][name]
+            train, forward = scenario["train"], scenario["forward"]
+            if (len(train) != days or len(forward) != recipe["evaluation_dates"] or train != largest["train"][-days:]
+                    or forward != largest["forward"] or max(train) >= fold or min(forward) < fold):
+                raise ValueError("Train dates must be nested and forward dates must be shared across budgets")
+            center = median(row[0] for row in groups[fold, days, "in_sample", "train_median"].values())
+            equal(center, scenario["train_median"])
+            scores[name] = {}
+            for scope, dates in (("in_sample", train), ("forward", forward)):
+                paired = {method: groups.pop((fold, days, scope, method)) for method in methods}
+                baseline = paired["train_median"]
+                if any(sorted(group) != dates for group in paired.values()) or any(row[1] != center for row in baseline.values()):
+                    raise ValueError("Expected identical paired dates and the training-only median")
+                baseline_mae = fmean(abs(row[0] - center) for row in baseline.values())
+                for method, group in paired.items():
+                    if any((target, assets) != (baseline[date][0], baseline[date][2])
+                           for date, (target, _, assets) in group.items()):
+                        raise ValueError("Paired readouts disagree on their targets or asset counts")
+                    mae = fmean(abs(target - prediction) for target, prediction, _ in group.values())
+                    if method == "train_median":
+                        continue
+                    recorded = (scenario["oracle"] if method == "analytic_spearman"
+                                else report["runs"][f"{name}/{method}"]["metrics"])[scope]
+                    equal(mae, recorded["mae"])
+                    equal(baseline_mae, recorded["train_median_mae"])
+                    if method == "analytic_spearman" and mae != 0:
+                        raise ValueError("The analytical control did not recover the labels exactly")
+                    if scope == "forward":
+                        scores[name][method] = {"mae": mae, "median_mae": baseline_mae,
+                                                "gain": 1 - mae / baseline_mae if baseline_mae else None}
+    threshold = recipe["required_mae_gain_fraction"]
+    passing = {method: [days for days in budgets if all(
+        (scores[f"{fold}/{days}"][method]["gain"] or 0.0) >= threshold for fold in folds)] for method in models}
+    if groups or passing != report["passing_train_dates"]:
+        raise ValueError("Unexpected prediction rows or inconsistent learning-curve gate")
+    return {"forward": scores, "passing_train_dates": passing}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--research", type=Path, default=ARCHIVE / "research")
@@ -321,6 +408,8 @@ def main():
             verified[folder.name] = panel_swap(folder)
         elif current.get("stage") == "positive_control" or folder.name == "control-labels-cpu":
             verified[folder.name] = readout(folder)
+        elif current.get("stage") == "readout_curve":
+            verified[folder.name] = readout_curve(folder)
         elif (folder / "paired_gains_by_date.csv").exists():
             verified[folder.name] = candidate_comparison(folder)
         elif current.get("primary_comparison") in ("descriptor_off_vs_on", "pretrained_vs_history") or (

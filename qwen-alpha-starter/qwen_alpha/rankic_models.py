@@ -155,7 +155,7 @@ class TextBatches:
 
 
 def build_model(name, view, inputs, config, device):
-    cfg = EncoderConfig(n_features=len(FEATURES), **config["encoder"])
+    cfg = EncoderConfig(n_features=inputs.market.shape[-1], **config["encoder"])
     panel_options = small_panel(config) if name in SMALL_MODELS else {}
     if panel_options:
         cfg.window = panel_options["small_window"]

@@ -1,0 +1,74 @@
+[
+  {
+    "path": "results/readout-curve-qwen-01/runs/2023-01-01/16/numeric_transformer/resume.pt",
+    "bytes": 4293,
+    "sha256": "aa9d2e0b887d2819b13606a1b4f951a7951e1eb0dbaf23738134e24d13ce00f5",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2023-01-01/16/numeric_transformer/trainable.pt",
+    "bytes": 5226837,
+    "sha256": "2166c8d3b5c5cbf1a7376434a0266f549f9c46966fbed14e9aed592d0e29e890",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2023-01-01/16/pretrained_qwen/resume.pt",
+    "bytes": 4293,
+    "sha256": "43fb1de09c090bf6a385f605da47b3bf60bfa3eb34a7c87ab3ed977255de5c7b",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2023-01-01/16/pretrained_qwen/trainable.pt",
+    "bytes": 8297897,
+    "sha256": "29f3a59fdae9b30ae19f02178c0ffd29d3976c3c1de680cece0e9cf3ae2c1630",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2023-01-01/16/random_qwen/resume.pt",
+    "bytes": 4293,
+    "sha256": "db648029ecb1e9d3205fd8ea7bc5f5209a951ab982375987bf1475bb7ce44366",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2023-01-01/16/random_qwen/trainable.pt",
+    "bytes": 8297897,
+    "sha256": "b9d88ba2ca4dbada06098e1d29bde49dd9cb7e4194a6ff818f6f4852141d5add",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2024-01-01/16/numeric_transformer/resume.pt",
+    "bytes": 4293,
+    "sha256": "81da4edf698f021f4e34dec161364c1b12164e20c17769a80dcdf7b32fe2f431",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2024-01-01/16/numeric_transformer/trainable.pt",
+    "bytes": 5226837,
+    "sha256": "a4464fc4585b5447b869ff06bdca97b1f3efd55515264dd17c80d625afd757ea",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2024-01-01/16/pretrained_qwen/resume.pt",
+    "bytes": 4293,
+    "sha256": "2178f9d5478b667c8a567ed642ba7c1ba9479a16046610bfc387514d6a4bd727",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2024-01-01/16/pretrained_qwen/trainable.pt",
+    "bytes": 8297897,
+    "sha256": "34e7a4f6b4ff605584beaf2079978534359f41e5f3008e6808fdcf6f6a6662f6",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2024-01-01/16/random_qwen/resume.pt",
+    "bytes": 4293,
+    "sha256": "d3edcd3a4d96b3026530e8b95ca39b68faa09c1d030926b1fb0989df006d8bb2",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-curve-qwen-01/runs/2024-01-01/16/random_qwen/trainable.pt",
+    "bytes": 8297897,
+    "sha256": "c10eb83b0a93f22cb3cdf490acee777d6d15f923c47c195749186c556894335a",
+    "storage": "session_disk"
+  }
+]

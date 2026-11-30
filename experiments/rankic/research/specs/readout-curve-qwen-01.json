@@ -1,0 +1,180 @@
+{
+  "stage": "readout_curve",
+  "source_sha256": "91167743a683d87d7f50146ec64a9c38c5d144a8dca3098967d3f5b08dce8906",
+  "label_start": "2022-01-01",
+  "evaluation_dates": 90,
+  "public_inputs": {
+    "worldquant_101": {
+      "paper": "https://arxiv.org/pdf/1601.00991v3",
+      "formula_ids": [
+        1,
+        9,
+        10,
+        19,
+        24,
+        29,
+        34,
+        46,
+        49,
+        51
+      ]
+    },
+    "qlib": {
+      "loader": "https://github.com/microsoft/qlib/blob/da920b7f954f48ab1bb64117c976710de198373e/qlib/contrib/data/loader.py",
+      "alpha158_close_channels": 75,
+      "alpha360_close_channels": 60
+    },
+    "price_mapping": "以冻结的 PriceUSD 日参考价作为 close。沿用公式允许的字段，保留缺失掩码及严格滚动窗口。"
+  },
+  "label": "固定 momentum_5。用同日共同观测资产对五日收益排名与一日对数收益计算 Spearman。精确公式仅用于构造标签和解析对照。",
+  "primary": "每折后续 90 日日期等权 MAE 相对本折本档训练中位数至少降低 50%。同一方法和同一训练档需在两折同时达标。",
+  "task_id": "readout-curve-qwen-01",
+  "arms": "qwen",
+  "device": "cuda",
+  "timeout_seconds": 509,
+  "base_config": {
+    "data": {
+      "start": "2021-01-01",
+      "end": "2024-04-01",
+      "assets": [
+        "btc",
+        "eth",
+        "ltc",
+        "xrp",
+        "bch",
+        "etc",
+        "xmr",
+        "zec",
+        "dash",
+        "doge",
+        "ada",
+        "xlm",
+        "eos",
+        "xtz",
+        "link",
+        "dcr",
+        "dot",
+        "uni",
+        "aave",
+        "dgb",
+        "neo",
+        "zrx",
+        "algo",
+        "sushi",
+        "trx",
+        "yfi",
+        "bat",
+        "comp",
+        "mkr",
+        "icp",
+        "crv",
+        "snx"
+      ],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "test_start": "2024-04-01",
+      "holdout_families": [
+        "drawdown"
+      ],
+      "gap_days": 0,
+      "max_train_dates": 16,
+      "max_eval_dates": 90
+    },
+    "encoder": {
+      "window": 64,
+      "patch": 8,
+      "width": 128,
+      "heads": 4,
+      "temporal_layers": 2,
+      "latents": 32
+    },
+    "training": {
+      "epochs": 5,
+      "holdout_epochs": 32,
+      "patience": 2,
+      "microbatch": 4,
+      "batch_size": 16,
+      "learning_rate": 0.0003,
+      "projector_lr": 0.001,
+      "weight_decay": 0.01,
+      "huber_delta": 0.1,
+      "ridge_penalty": 10.0,
+      "checkpointing": true,
+      "gpu_hours": 20.0,
+      "save_checkpoints": true
+    },
+    "inference": {
+      "block_length": 20,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    },
+    "qwen": {
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "text": {
+      "small_window": 16,
+      "small_assets": 4,
+      "decimals": 2,
+      "max_full_tokens": 8192
+    },
+    "seeds": [
+      11
+    ],
+    "methods": [
+      [
+        "numeric_transformer",
+        "joint"
+      ],
+      [
+        "random_qwen",
+        "joint"
+      ],
+      [
+        "pretrained_qwen",
+        "joint"
+      ]
+    ]
+  },
+  "train_dates": [
+    16
+  ],
+  "optimizer_updates": 32,
+  "public_alpha_inputs": true,
+  "numeric_gate": {
+    "experiment": "readout-curve-numeric-01",
+    "experiment_sha256": "4766141e15aa95e44df4e33efb9062d01e7a60f41456ea4fc25ee86a6f295b7c",
+    "dataset_sha256": "db7a3f7e4f6ac56b63ab37c62caef82611d4dad53ab8ae07431848ee0d923763",
+    "model": "cross_section_ridge",
+    "train_dates": 16,
+    "by_fold": {
+      "2023-01-01": {
+        "rows": 90,
+        "mae": 0.0450739455428552,
+        "train_median_mae": 0.16027207392164403,
+        "mae_gain_fraction": 0.7187660679745645,
+        "passes_50pct_gate": true
+      },
+      "2024-01-01": {
+        "rows": 90,
+        "mae": 0.06154615614373843,
+        "train_median_mae": 0.18574047016186845,
+        "mae_gain_fraction": 0.6686443396525141,
+        "passes_50pct_gate": true
+      }
+    }
+  },
+  "comparison": "同一标签、两折及评价日期，数值、随机及预训练三臂各 32 次更新。该比较另行报告一次受 GPU 余额限定的早期读数。",
+  "coverage": "沿用数值学习曲线相同的两个 90 日评估窗口，训练沿用门槛触发的最小训练档。",
+  "gpu_session_seconds": 579
+}
