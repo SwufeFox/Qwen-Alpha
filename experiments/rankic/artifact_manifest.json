@@ -1,5 +1,13 @@
 {
   "schema_version": 1,
+  "research": {
+    "experiment_index": "experiments/rankic/research/experiments.jsonl",
+    "research_state": "experiments/rankic/research/research_state.json",
+    "decisions": "experiments/rankic/research/decisions.md",
+    "receipt_pattern": "experiments/rankic/research/*/receipt.json",
+    "checkpoint_manifest_pattern": "experiments/rankic/research/*/checkpoint_manifest.json",
+    "verification_script": "tools/verify_research_results.py"
+  },
   "experiments": {
     "quick": {
       "original_file": "rankic-colab-quick-results.zip",

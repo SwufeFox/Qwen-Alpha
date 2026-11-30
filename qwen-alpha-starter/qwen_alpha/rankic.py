@@ -126,11 +126,18 @@ def _inventory(folds, data):
             for fold in folds]
 
 
-def _environment(device):
+def _environment(device, *, require_transformers=True):
     import torch
 
+    try:
+        transformers = importlib.metadata.version("transformers")
+    except importlib.metadata.PackageNotFoundError:
+        if require_transformers:
+            raise
+        transformers = None
+
     return {"python": platform.python_version(), "numpy": np.__version__,
-            "torch": torch.__version__, "transformers": importlib.metadata.version("transformers"),
+            "torch": torch.__version__, "transformers": transformers,
             "cuda": torch.version.cuda, "device": str(device),
             "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None}
 

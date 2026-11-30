@@ -1,0 +1,8 @@
+[qwen-research] Select 2023-01-01/broadcast_on/11
+[qwen-research] Refit 2023-01-01/broadcast_on/11 for 1 epochs
+[qwen-research] Select 2023-01-01/broadcast_off/11
+[qwen-research] Refit 2023-01-01/broadcast_off/11 for 1 epochs
+[qwen-research] Select 2024-01-01/broadcast_on/11
+[qwen-research] Refit 2024-01-01/broadcast_on/11 for 2 epochs
+[qwen-research] Select 2024-01-01/broadcast_off/11
+[qwen-research] Refit 2024-01-01/broadcast_off/11 for 3 epochs

@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "phase": "validation",
+  "claim_scope": "开发期解析标签可读性上限，未拟合任何模型",
+  "experiment_sha256": "c02d6dd186fc56e996704f9fa99920725109f5f6eb3acb27f86d45e62488b913",
+  "factor": "momentum_5",
+  "eligible_train_dates": {
+    "momentum_5": 64
+  },
+  "train_label_median": 0.34732404351234436,
+  "algorithmic_baseline": {
+    "in_sample": {
+      "rows": 16,
+      "mae": 0.0,
+      "train_median_mae": 0.08912206767126918,
+      "mae_gain_fraction": 1.0,
+      "passes_50pct_gate": true
+    },
+    "forward": {
+      "rows": 16,
+      "mae": 0.0,
+      "train_median_mae": 0.2143969947937876,
+      "mae_gain_fraction": 1.0,
+      "passes_50pct_gate": true
+    }
+  },
+  "model_fit": false,
+  "elapsed_seconds": 54.875578099999984
+}

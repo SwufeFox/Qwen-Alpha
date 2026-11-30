@@ -1,0 +1,17 @@
+[qwen-research] Select 2023-01-01/numeric_transformer/11
+[qwen-research] Refit 2023-01-01/numeric_transformer/11 for 1 epochs
+[qwen-research] Select 2023-01-01/random_qwen/11
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796054030.107331     803 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796054032.738044     803 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[qwen-research] Refit 2023-01-01/random_qwen/11 for 2 epochs
+[qwen-research] Select 2023-01-01/pretrained_qwen/11
+[qwen-research] Refit 2023-01-01/pretrained_qwen/11 for 2 epochs
+[qwen-research] Select 2024-01-01/numeric_transformer/11
+[qwen-research] Refit 2024-01-01/numeric_transformer/11 for 1 epochs
+[qwen-research] Select 2024-01-01/random_qwen/11
+[qwen-research] Refit 2024-01-01/random_qwen/11 for 1 epochs
+[qwen-research] Select 2024-01-01/pretrained_qwen/11
+[qwen-research] Refit 2024-01-01/pretrained_qwen/11 for 1 epochs

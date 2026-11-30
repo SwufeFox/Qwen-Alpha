@@ -1,0 +1,14 @@
+[
+  {
+    "path": "results/readout-single-latent-01/runs/numeric_transformer-joint-11/resume.pt",
+    "bytes": 4805,
+    "sha256": "0e664f44db20df8ef78762521e374fed7c5900632037debc05beff18f872c20a",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/readout-single-latent-01/runs/numeric_transformer-joint-11/trainable.pt",
+    "bytes": 3949013,
+    "sha256": "79d90d8d6f4fedf7dfa6a9557207140decb996d56a0ab4587ce5531d9f7375fb",
+    "storage": "session_disk"
+  }
+]

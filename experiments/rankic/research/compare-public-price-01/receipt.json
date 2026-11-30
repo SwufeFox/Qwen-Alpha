@@ -1,0 +1,47 @@
+{
+  "stage": "compare",
+  "spec_sha256": "43cbce0099220cc3f53a1857a229eb15f1786371fc0b3259763c43cffe7ee1c3",
+  "started": 1796052939.896104,
+  "status": "complete",
+  "files": [
+    {
+      "name": "checkpoint_manifest.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "data_manifest.json",
+      "bytes": 53939,
+      "sha256": "4216e9bf95c1fe91df0a3eeb259cfa418e83ee294a83b8f4fb1864d75e40038b"
+    },
+    {
+      "name": "experiment.json",
+      "bytes": 1060,
+      "sha256": "b4d65b441579c9fb6b418a0407a441ac41237e6c17d16934000691168929f01f"
+    },
+    {
+      "name": "paired_gains_by_date.csv",
+      "bytes": 63868,
+      "sha256": "f5c030f14de2b7a2c0a7060b92d891c784b3864b2b3c30c7b60004dafe57d5f4"
+    },
+    {
+      "name": "report.json",
+      "bytes": 20897,
+      "sha256": "ebcf314eda2ab9aec4c06a0210e6bae805ecb5f0103c23d6acb7e9ffe1db14dc"
+    },
+    {
+      "name": "spec.json",
+      "bytes": 2659,
+      "sha256": "43cbce0099220cc3f53a1857a229eb15f1786371fc0b3259763c43cffe7ee1c3"
+    },
+    {
+      "name": "task_log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "checkpoint_count": 0,
+  "exit_code": 0,
+  "finished": 1796052995.9234843,
+  "batch": "development-t4-01"
+}

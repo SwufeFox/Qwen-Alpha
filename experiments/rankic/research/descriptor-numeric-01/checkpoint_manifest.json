@@ -1,0 +1,74 @@
+[
+  {
+    "path": "results/descriptor-numeric-01/runs/2023-01-01/broadcast_off/11/refit/resume.pt",
+    "bytes": 14341,
+    "sha256": "00a1d0d8184c9e119cdcaeee590a45b9769ac0829db7ce09876f3706646966a7",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2023-01-01/broadcast_off/11/refit/trainable.pt",
+    "bytes": 4022801,
+    "sha256": "3e8ee46e72fafd620683b31139d1763871d2dc81d8d1b4f0eb6aa8827347f6ac",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2023-01-01/broadcast_off/11/select/resume.pt",
+    "bytes": 4869,
+    "sha256": "1f94d09515bb1d873b3fac88a47a0592f1c766356154b1112ae5d93247bb0218",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2023-01-01/broadcast_on/11/refit/resume.pt",
+    "bytes": 14405,
+    "sha256": "b9f6bafc3191c5f1831a6777fd053062d07dca13faf41689d795d1251ff4ea1c",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2023-01-01/broadcast_on/11/refit/trainable.pt",
+    "bytes": 4033685,
+    "sha256": "c25b6071f60187c8877b59e9c33b5a9fedaee608b6cbbeefa64daa928dfaa0ff",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2023-01-01/broadcast_on/11/select/resume.pt",
+    "bytes": 4869,
+    "sha256": "684a21ff8d9981c08d70e8c928d8fa98433e42fb5a76e595a0a340e9941d4e9d",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2024-01-01/broadcast_off/11/refit/resume.pt",
+    "bytes": 20613,
+    "sha256": "d6e59d88c7c588f292767f8c64880f506d420f3a853c985e8246c88e6678b506",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2024-01-01/broadcast_off/11/refit/trainable.pt",
+    "bytes": 4022801,
+    "sha256": "92e66268f2be00e5242c8de2f990f3097c0024aeefb96286882835a966d9e9d4",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2024-01-01/broadcast_off/11/select/resume.pt",
+    "bytes": 4869,
+    "sha256": "5d507367b11f7c821a16924cce6c5409044557e5129f13c297bdf5954b0c5d49",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2024-01-01/broadcast_on/11/refit/resume.pt",
+    "bytes": 20613,
+    "sha256": "8d01769df8df3d31c20910f179d2b643a11811d1a6b637cfab6d0f817ddb6efd",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2024-01-01/broadcast_on/11/refit/trainable.pt",
+    "bytes": 4033685,
+    "sha256": "c06368ad14530cbc31d641227b4df0daf500b7a7740dbd795a91dab555bf4888",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/descriptor-numeric-01/runs/2024-01-01/broadcast_on/11/select/resume.pt",
+    "bytes": 4869,
+    "sha256": "0d471ee222038aaf752c258f6689ac11127a7d45e622b32ef1f91f1ab5a50f81",
+    "storage": "session_disk"
+  }
+]

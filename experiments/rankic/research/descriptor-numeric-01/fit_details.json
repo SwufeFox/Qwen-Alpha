@@ -1,0 +1,466 @@
+{
+  "2023-01-01/broadcast_on/11": {
+    "selection": {
+      "parameters": {
+        "total": 1001601,
+        "trainable": 1001601
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_huber": 0.02005020224529764,
+          "seen_validation_mae": 0.1672413392535721
+        },
+        {
+          "epoch": 2,
+          "train_huber": 0.01615821174953295,
+          "seen_validation_mae": 0.16774279680103063
+        },
+        {
+          "epoch": 3,
+          "train_huber": 0.01621919162031533,
+          "seen_validation_mae": 0.16961713444907217
+        }
+      ],
+      "selected_epoch": 1,
+      "fit_device": "cuda",
+      "train_seconds": 3.6452920780000113,
+      "elapsed_seconds": 9.706173075000038,
+      "inference_seconds": 0.0973995479999985,
+      "inference_samples_per_second": 2464.0771433559803,
+      "training_samples_per_second": 567.8557316415931,
+      "input_tokens": {
+        "limit": 32,
+        "mean": 32.0,
+        "max": 32
+      },
+      "backbone_dtype": null,
+      "checkpoint": null,
+      "peak_allocated_mib": 134.837890625,
+      "peak_reserved_mib": 202.0,
+      "residual_calibration": {
+        "momentum_5": {
+          "history_median": -0.022727273404598236,
+          "training_adjustment_median": -0.05031540244817734
+        },
+        "momentum_20": {
+          "history_median": -0.050953082740306854,
+          "training_adjustment_median": -0.06606446951627731
+        },
+        "risk_adjusted_momentum_20": {
+          "history_median": -0.04417155683040619,
+          "training_adjustment_median": -0.054803267121315
+        },
+        "low_volatility_20": {
+          "history_median": 0.04618768393993378,
+          "training_adjustment_median": -0.0949617549777031
+        },
+        "near_market_1": {
+          "history_median": 0.021810850128531456,
+          "training_adjustment_median": -0.06063668429851532
+        }
+      }
+    },
+    "refit": {
+      "parameters": {
+        "total": 1001601,
+        "trainable": 1001601
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_huber": 0.01826322078704834
+        }
+      ],
+      "selected_epoch": 1,
+      "fit_device": "cuda",
+      "train_seconds": 1.5187143049998895,
+      "elapsed_seconds": 2.53015623400006,
+      "inference_seconds": 0.5993242890000374,
+      "inference_samples_per_second": 2995.0396353782485,
+      "training_samples_per_second": 632.1136219231634,
+      "input_tokens": {
+        "limit": 32,
+        "mean": 32.0,
+        "max": 32
+      },
+      "backbone_dtype": null,
+      "checkpoint": "trainable.pt",
+      "peak_allocated_mib": 134.837890625,
+      "peak_reserved_mib": 202.0,
+      "residual_calibration": {
+        "momentum_5": {
+          "history_median": -0.01979472115635872,
+          "training_adjustment_median": 0.12821494042873383
+        },
+        "momentum_20": {
+          "history_median": -0.03152492642402649,
+          "training_adjustment_median": 0.14393314719200134
+        },
+        "risk_adjusted_momentum_20": {
+          "history_median": -0.012280058115720749,
+          "training_adjustment_median": 0.1477348655462265
+        },
+        "low_volatility_20": {
+          "history_median": 0.10227272659540176,
+          "training_adjustment_median": 0.04029964283108711
+        },
+        "near_market_1": {
+          "history_median": 0.026209678500890732,
+          "training_adjustment_median": 0.0896158516407013
+        }
+      }
+    }
+  },
+  "2023-01-01/broadcast_off/11": {
+    "selection": {
+      "parameters": {
+        "total": 1001601,
+        "trainable": 999041
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_huber": 0.01994441073873769,
+          "seen_validation_mae": 0.16720425917301324
+        },
+        {
+          "epoch": 2,
+          "train_huber": 0.015945572783981544,
+          "seen_validation_mae": 0.16770907363388685
+        },
+        {
+          "epoch": 3,
+          "train_huber": 0.016380365344061367,
+          "seen_validation_mae": 0.1690306023151303
+        }
+      ],
+      "selected_epoch": 1,
+      "fit_device": "cuda",
+      "train_seconds": 2.8822115380000923,
+      "elapsed_seconds": 4.2514880139999605,
+      "inference_seconds": 0.0912771179999936,
+      "inference_samples_per_second": 2629.3555850439625,
+      "training_samples_per_second": 718.1984988639421,
+      "input_tokens": {
+        "limit": 32,
+        "mean": 32.0,
+        "max": 32
+      },
+      "backbone_dtype": null,
+      "checkpoint": null,
+      "peak_allocated_mib": 134.80859375,
+      "peak_reserved_mib": 202.0,
+      "residual_calibration": {
+        "momentum_5": {
+          "history_median": -0.022727273404598236,
+          "training_adjustment_median": -0.059981923550367355
+        },
+        "momentum_20": {
+          "history_median": -0.050953082740306854,
+          "training_adjustment_median": -0.059956975281238556
+        },
+        "risk_adjusted_momentum_20": {
+          "history_median": -0.04417155683040619,
+          "training_adjustment_median": -0.05993696302175522
+        },
+        "low_volatility_20": {
+          "history_median": 0.04618768393993378,
+          "training_adjustment_median": -0.06000904738903046
+        },
+        "near_market_1": {
+          "history_median": 0.021810850128531456,
+          "training_adjustment_median": -0.059815626591444016
+        }
+      }
+    },
+    "refit": {
+      "parameters": {
+        "total": 1001601,
+        "trainable": 999041
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_huber": 0.01768998901049296
+        }
+      ],
+      "selected_epoch": 1,
+      "fit_device": "cuda",
+      "train_seconds": 1.3788577969999096,
+      "elapsed_seconds": 2.3085882520000496,
+      "inference_seconds": 0.5848804249999375,
+      "inference_samples_per_second": 3069.0033779130013,
+      "training_samples_per_second": 696.228430581274,
+      "input_tokens": {
+        "limit": 32,
+        "mean": 32.0,
+        "max": 32
+      },
+      "backbone_dtype": null,
+      "checkpoint": "trainable.pt",
+      "peak_allocated_mib": 134.80859375,
+      "peak_reserved_mib": 202.0,
+      "residual_calibration": {
+        "momentum_5": {
+          "history_median": -0.01979472115635872,
+          "training_adjustment_median": 0.05288177356123924
+        },
+        "momentum_20": {
+          "history_median": -0.03152492642402649,
+          "training_adjustment_median": 0.05290402099490166
+        },
+        "risk_adjusted_momentum_20": {
+          "history_median": -0.012280058115720749,
+          "training_adjustment_median": 0.05293295532464981
+        },
+        "low_volatility_20": {
+          "history_median": 0.10227272659540176,
+          "training_adjustment_median": 0.05275901407003403
+        },
+        "near_market_1": {
+          "history_median": 0.026209678500890732,
+          "training_adjustment_median": 0.053000181913375854
+        }
+      }
+    }
+  },
+  "2024-01-01/broadcast_on/11": {
+    "selection": {
+      "parameters": {
+        "total": 1001601,
+        "trainable": 1001601
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_huber": 0.017789708013119906,
+          "seen_validation_mae": 0.1732098600710742
+        },
+        {
+          "epoch": 2,
+          "train_huber": 0.014879837588987489,
+          "seen_validation_mae": 0.17215960562073934
+        },
+        {
+          "epoch": 3,
+          "train_huber": 0.013509859555009482,
+          "seen_validation_mae": 0.17239841652335597
+        }
+      ],
+      "selected_epoch": 2,
+      "fit_device": "cuda",
+      "train_seconds": 3.3163927620001914,
+      "elapsed_seconds": 4.961426189000008,
+      "inference_seconds": 0.07852119300002869,
+      "inference_samples_per_second": 3056.499663726611,
+      "training_samples_per_second": 624.1721498486012,
+      "input_tokens": {
+        "limit": 32,
+        "mean": 32.0,
+        "max": 32
+      },
+      "backbone_dtype": null,
+      "checkpoint": null,
+      "peak_allocated_mib": 134.837890625,
+      "peak_reserved_mib": 202.0,
+      "residual_calibration": {
+        "momentum_5": {
+          "history_median": -0.07349706441164017,
+          "training_adjustment_median": 0.0032319091260433197
+        },
+        "momentum_20": {
+          "history_median": 0.005131965037435293,
+          "training_adjustment_median": -0.029261335730552673
+        },
+        "risk_adjusted_momentum_20": {
+          "history_median": -0.004398826975375414,
+          "training_adjustment_median": -0.031949128955602646
+        },
+        "low_volatility_20": {
+          "history_median": 0.07184750586748123,
+          "training_adjustment_median": -0.08994888514280319
+        },
+        "near_market_1": {
+          "history_median": 0.04472140967845917,
+          "training_adjustment_median": -0.07731740921735764
+        }
+      }
+    },
+    "refit": {
+      "parameters": {
+        "total": 1001601,
+        "trainable": 1001601
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_huber": 0.01650395691394806
+        },
+        {
+          "epoch": 2,
+          "train_huber": 0.01357719600200653
+        }
+      ],
+      "selected_epoch": 2,
+      "fit_device": "cuda",
+      "train_seconds": 2.6195568509999703,
+      "elapsed_seconds": 4.085492525999939,
+      "inference_seconds": 1.0553687130000071,
+      "inference_samples_per_second": 2709.953369633368,
+      "training_samples_per_second": 732.9483989885821,
+      "input_tokens": {
+        "limit": 32,
+        "mean": 32.0,
+        "max": 32
+      },
+      "backbone_dtype": null,
+      "checkpoint": "trainable.pt",
+      "peak_allocated_mib": 134.837890625,
+      "peak_reserved_mib": 202.0,
+      "residual_calibration": {
+        "momentum_5": {
+          "history_median": -0.07129765301942825,
+          "training_adjustment_median": 0.1463797688484192
+        },
+        "momentum_20": {
+          "history_median": -0.0023826980032026768,
+          "training_adjustment_median": 0.12115095555782318
+        },
+        "risk_adjusted_momentum_20": {
+          "history_median": -0.021444281563162804,
+          "training_adjustment_median": 0.12690246105194092
+        },
+        "low_volatility_20": {
+          "history_median": 0.055168621242046356,
+          "training_adjustment_median": 0.12935790419578552
+        },
+        "near_market_1": {
+          "history_median": 0.04472140967845917,
+          "training_adjustment_median": 0.1471557468175888
+        }
+      }
+    }
+  },
+  "2024-01-01/broadcast_off/11": {
+    "selection": {
+      "parameters": {
+        "total": 1001601,
+        "trainable": 999041
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_huber": 0.017101884924847148,
+          "seen_validation_mae": 0.1728271962376311
+        },
+        {
+          "epoch": 2,
+          "train_huber": 0.014756698884825776,
+          "seen_validation_mae": 0.17279268849718693
+        },
+        {
+          "epoch": 3,
+          "train_huber": 0.014311121512150419,
+          "seen_validation_mae": 0.17243305353525404
+        }
+      ],
+      "selected_epoch": 3,
+      "fit_device": "cuda",
+      "train_seconds": 3.034091597999918,
+      "elapsed_seconds": 4.500202502999969,
+      "inference_seconds": 0.10376509499997155,
+      "inference_samples_per_second": 2312.916496631799,
+      "training_samples_per_second": 682.2470361028487,
+      "input_tokens": {
+        "limit": 32,
+        "mean": 32.0,
+        "max": 32
+      },
+      "backbone_dtype": null,
+      "checkpoint": null,
+      "peak_allocated_mib": 134.80859375,
+      "peak_reserved_mib": 202.0,
+      "residual_calibration": {
+        "momentum_5": {
+          "history_median": -0.07349706441164017,
+          "training_adjustment_median": 0.0732378289103508
+        },
+        "momentum_20": {
+          "history_median": 0.005131965037435293,
+          "training_adjustment_median": 0.07325311005115509
+        },
+        "risk_adjusted_momentum_20": {
+          "history_median": -0.004398826975375414,
+          "training_adjustment_median": 0.07324983179569244
+        },
+        "low_volatility_20": {
+          "history_median": 0.07184750586748123,
+          "training_adjustment_median": 0.07328026741743088
+        },
+        "near_market_1": {
+          "history_median": 0.04472140967845917,
+          "training_adjustment_median": 0.07326829433441162
+        }
+      }
+    },
+    "refit": {
+      "parameters": {
+        "total": 1001601,
+        "trainable": 999041
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_huber": 0.01617327332496643
+        },
+        {
+          "epoch": 2,
+          "train_huber": 0.013561657071113587
+        },
+        {
+          "epoch": 3,
+          "train_huber": 0.01333091159661611
+        }
+      ],
+      "selected_epoch": 3,
+      "fit_device": "cuda",
+      "train_seconds": 4.453505028000222,
+      "elapsed_seconds": 5.911986348000028,
+      "inference_seconds": 0.9389286099999481,
+      "inference_samples_per_second": 3046.024979471185,
+      "training_samples_per_second": 646.681654537891,
+      "input_tokens": {
+        "limit": 32,
+        "mean": 32.0,
+        "max": 32
+      },
+      "backbone_dtype": null,
+      "checkpoint": "trainable.pt",
+      "peak_allocated_mib": 134.80859375,
+      "peak_reserved_mib": 202.0,
+      "residual_calibration": {
+        "momentum_5": {
+          "history_median": -0.07129765301942825,
+          "training_adjustment_median": 0.0021497532725334167
+        },
+        "momentum_20": {
+          "history_median": -0.0023826980032026768,
+          "training_adjustment_median": 0.002220984548330307
+        },
+        "risk_adjusted_momentum_20": {
+          "history_median": -0.021444281563162804,
+          "training_adjustment_median": 0.002191992476582527
+        },
+        "low_volatility_20": {
+          "history_median": 0.055168621242046356,
+          "training_adjustment_median": 0.001931946724653244
+        },
+        "near_market_1": {
+          "history_median": 0.04472140967845917,
+          "training_adjustment_median": 0.00203089602291584
+        }
+      }
+    }
+  }
+}

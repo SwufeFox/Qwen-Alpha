@@ -1,0 +1,1184 @@
+{
+  "settings": {
+    "block_length": 20,
+    "replicates": 2000,
+    "seed": 1729,
+    "min_blocks": 20,
+    "confidence_level": 0.95,
+    "practical_threshold": 0.05,
+    "segment_rule": "consecutive_calendar_days_within_fold"
+  },
+  "metrics": [
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "broadcast_off",
+      "view": "joint",
+      "n_rows": 1795,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18385643475497027,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18385643475497027,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "broadcast_off",
+      "view": "joint",
+      "n_rows": 2860,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20541735227358968,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20541735227358968,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "broadcast_on",
+      "view": "joint",
+      "n_rows": 1795,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18371973232091168,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18371973232091168,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "broadcast_on",
+      "view": "joint",
+      "n_rows": 2860,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2053409146411601,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2053409146411601,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "n_rows": 1795,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18327118329623382,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18327118329623382,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "n_rows": 2860,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20516926253860032,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20516926253860032,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": null
+    }
+  ],
+  "family_metrics": [
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "broadcast_off",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 359,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15612541088506232,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15612541088506232,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "broadcast_off",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18128445741866206,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18128445741866206,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "broadcast_off",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 359,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.21930339063380255,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.21930339063380255,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "broadcast_off",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 572,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1553402584263079,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1553402584263079,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "broadcast_off",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20506551987452198,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20506551987452198,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "broadcast_off",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 572,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2565499433180746,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2565499433180746,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "broadcast_on",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 359,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1561238884035378,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1561238884035378,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "broadcast_on",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18114761362695844,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18114761362695844,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "broadcast_on",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 359,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2190319323201448,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2190319323201448,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "broadcast_on",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 572,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15531310427081588,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15531310427081588,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "broadcast_on",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20508770673911067,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20508770673911067,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "broadcast_on",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 572,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.25612834871765316,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.25612834871765316,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 359,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15611802486924606,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15611802486924606,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18059032885502577,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18059032885502577,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 359,
+      "n_dates": 359,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.21846690504684588,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.21846690504684588,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 572,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15534639500193057,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15534639500193057,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2048616094538742,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2048616094538742,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 572,
+      "n_dates": 572,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.25591508932944895,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.25591508932944895,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": null
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "descriptor_off_vs_on",
+      "scope": "seen",
+      "baseline_model": "broadcast_on",
+      "baseline_view": "joint",
+      "candidate_model": "broadcast_off",
+      "candidate_view": "joint",
+      "status": "not_worth_continuing_under_budget",
+      "reason": null,
+      "baseline_rows": 4655,
+      "candidate_rows": 4655,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 4655,
+      "n_dates": 931,
+      "folds": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2023-01-01",
+          "start": "2023-01-01",
+          "end": "2023-12-25",
+          "n_dates": 359
+        },
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2025-07-25",
+          "n_dates": 572
+        }
+      ],
+      "equivalent_blocks": 45,
+      "fixed_dates": 0,
+      "baseline_mae": 0.1970036381073589,
+      "candidate_mae": 0.19710331426157643,
+      "absolute_improvement": -9.967615421752063e-05,
+      "relative_improvement": -0.0005059609821175039,
+      "absolute_ci": [
+        -0.00018755046486208237,
+        3.417444322306179e-07
+      ],
+      "ci": [
+        -0.0009561835088824621,
+        1.6668500789096768e-06
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    },
+    {
+      "name": "broadcast_on_vs_history",
+      "scope": "seen",
+      "baseline_model": "factor_train_median",
+      "baseline_view": "joint",
+      "candidate_model": "broadcast_on",
+      "candidate_view": "joint",
+      "status": "not_worth_continuing_under_budget",
+      "reason": null,
+      "baseline_rows": 4655,
+      "candidate_rows": 4655,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 4655,
+      "n_dates": 931,
+      "folds": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2023-01-01",
+          "start": "2023-01-01",
+          "end": "2023-12-25",
+          "n_dates": 359
+        },
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2025-07-25",
+          "n_dates": 572
+        }
+      ],
+      "equivalent_blocks": 45,
+      "fixed_dates": 0,
+      "baseline_mae": 0.19672521264814977,
+      "candidate_mae": 0.1970036381073589,
+      "absolute_improvement": -0.00027842545920914175,
+      "relative_improvement": -0.0014153013508599727,
+      "absolute_ci": [
+        -0.0006379227290853856,
+        3.6523467239681735e-05
+      ],
+      "ci": [
+        -0.0032023739372338575,
+        0.00018476877160966272
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    },
+    {
+      "name": "broadcast_off_vs_history",
+      "scope": "seen",
+      "baseline_model": "factor_train_median",
+      "baseline_view": "joint",
+      "candidate_model": "broadcast_off",
+      "candidate_view": "joint",
+      "status": "not_worth_continuing_under_budget",
+      "reason": null,
+      "baseline_rows": 4655,
+      "candidate_rows": 4655,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 4655,
+      "n_dates": 931,
+      "folds": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2023-01-01",
+          "start": "2023-01-01",
+          "end": "2023-12-25",
+          "n_dates": 359
+        },
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2025-07-25",
+          "n_dates": 572
+        }
+      ],
+      "equivalent_blocks": 45,
+      "fixed_dates": 0,
+      "baseline_mae": 0.19672521264814977,
+      "candidate_mae": 0.19710331426157643,
+      "absolute_improvement": -0.0003781016134266624,
+      "relative_improvement": -0.00192197842023895,
+      "absolute_ci": [
+        -0.0007485470185784035,
+        -1.5535280704909376e-05
+      ],
+      "ci": [
+        -0.00380259940787732,
+        -7.616283640055066e-05
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    }
+  ],
+  "phase": "validation",
+  "claim_scope": "exploratory, reused validation periods",
+  "experiment_sha256": "54fce4a9c10eafbf69df4915dca3d92775b97f0d52616b8d1f84d47397c625d6",
+  "status": "complete",
+  "expected_runs": [
+    "2023-01-01/broadcast_on/11",
+    "2023-01-01/broadcast_off/11",
+    "2024-01-01/broadcast_on/11",
+    "2024-01-01/broadcast_off/11"
+  ],
+  "completed_runs": [
+    "2023-01-01/broadcast_on/11",
+    "2023-01-01/broadcast_off/11",
+    "2024-01-01/broadcast_on/11",
+    "2024-01-01/broadcast_off/11"
+  ],
+  "failures": [],
+  "by_fold": {
+    "2023-01-01": [
+      {
+        "name": "descriptor_off_vs_on",
+        "scope": "seen",
+        "baseline_model": "broadcast_on",
+        "baseline_view": "joint",
+        "candidate_model": "broadcast_off",
+        "candidate_view": "joint",
+        "status": "inconclusive",
+        "reason": "17 nonoverlapping blocks, need at least 20",
+        "baseline_rows": 1795,
+        "candidate_rows": 1795,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 1795,
+        "n_dates": 359,
+        "folds": [
+          "2023-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          }
+        ],
+        "equivalent_blocks": 17,
+        "fixed_dates": 0,
+        "baseline_mae": 0.18371973232091168,
+        "candidate_mae": 0.18385643475497027,
+        "absolute_improvement": -0.00013670243405858318,
+        "relative_improvement": -0.0007440813914305011,
+        "absolute_ci": [
+          -0.0003046087665394774,
+          5.30037617772759e-05
+        ],
+        "ci": [
+          -0.0016712472482739871,
+          0.00029359384883241975
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "broadcast_on_vs_history",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "broadcast_on",
+        "candidate_view": "joint",
+        "status": "inconclusive",
+        "reason": "17 nonoverlapping blocks, need at least 20",
+        "baseline_rows": 1795,
+        "candidate_rows": 1795,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 1795,
+        "n_dates": 359,
+        "folds": [
+          "2023-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          }
+        ],
+        "equivalent_blocks": 17,
+        "fixed_dates": 0,
+        "baseline_mae": 0.18327118329623382,
+        "candidate_mae": 0.18371973232091168,
+        "absolute_improvement": -0.0004485490246778634,
+        "relative_improvement": -0.0024474607333813234,
+        "absolute_ci": [
+          -0.0010367712082761603,
+          0.00010789269704659211
+        ],
+        "ci": [
+          -0.00574975945854294,
+          0.0005990192397307126
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "broadcast_off_vs_history",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "broadcast_off",
+        "candidate_view": "joint",
+        "status": "inconclusive",
+        "reason": "17 nonoverlapping blocks, need at least 20",
+        "baseline_rows": 1795,
+        "candidate_rows": 1795,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 1795,
+        "n_dates": 359,
+        "folds": [
+          "2023-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          }
+        ],
+        "equivalent_blocks": 17,
+        "fixed_dates": 0,
+        "baseline_mae": 0.18327118329623382,
+        "candidate_mae": 0.18385643475497027,
+        "absolute_improvement": -0.0005852514587364466,
+        "relative_improvement": -0.0031933632347997906,
+        "absolute_ci": [
+          -0.001327547402767104,
+          0.00014962520048253996
+        ],
+        "ci": [
+          -0.0074263459575866315,
+          0.0008221291043996245
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      }
+    ],
+    "2024-01-01": [
+      {
+        "name": "descriptor_off_vs_on",
+        "scope": "seen",
+        "baseline_model": "broadcast_on",
+        "baseline_view": "joint",
+        "candidate_model": "broadcast_off",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 2860,
+        "candidate_rows": 2860,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 2860,
+        "n_dates": 572,
+        "folds": [
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 28,
+        "fixed_dates": 0,
+        "baseline_mae": 0.2053409146411601,
+        "candidate_mae": 0.20541735227358968,
+        "absolute_improvement": -7.64376324295657e-05,
+        "relative_improvement": -0.00037224745279401786,
+        "absolute_ci": [
+          -0.00018128391896653565,
+          3.8094306962989097e-05
+        ],
+        "ci": [
+          -0.0008841048066840367,
+          0.0001821893779550762
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "broadcast_on_vs_history",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "broadcast_on",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 2860,
+        "candidate_rows": 2860,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 2860,
+        "n_dates": 572,
+        "folds": [
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 28,
+        "fixed_dates": 0,
+        "baseline_mae": 0.20516926253860032,
+        "candidate_mae": 0.2053409146411601,
+        "absolute_improvement": -0.00017165210255978836,
+        "relative_improvement": -0.0008366365430956985,
+        "absolute_ci": [
+          -0.0006164166345232403,
+          0.0001929718351042087
+        ],
+        "ci": [
+          -0.0029050384201009492,
+          0.000956322537781321
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "broadcast_off_vs_history",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "broadcast_off",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 2860,
+        "candidate_rows": 2860,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 2860,
+        "n_dates": 572,
+        "folds": [
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 28,
+        "fixed_dates": 0,
+        "baseline_mae": 0.20516926253860032,
+        "candidate_mae": 0.20541735227358968,
+        "absolute_improvement": -0.00024808973498935405,
+        "relative_improvement": -0.001209195431711798,
+        "absolute_ci": [
+          -0.0006061281677408427,
+          7.661656783677631e-05
+        ],
+        "ci": [
+          -0.0029439107147330346,
+          0.00037035199967876
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      }
+    ]
+  },
+  "by_seed": {
+    "11": [
+      {
+        "name": "descriptor_off_vs_on",
+        "scope": "seen",
+        "baseline_model": "broadcast_on",
+        "baseline_view": "joint",
+        "candidate_model": "broadcast_off",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 4655,
+        "candidate_rows": 4655,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 4655,
+        "n_dates": 931,
+        "folds": [
+          "2023-01-01",
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          },
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 45,
+        "fixed_dates": 0,
+        "baseline_mae": 0.1970036381073589,
+        "candidate_mae": 0.19710331426157643,
+        "absolute_improvement": -9.967615421752063e-05,
+        "relative_improvement": -0.0005059609821175039,
+        "absolute_ci": [
+          -0.00018755046486208237,
+          3.417444322306179e-07
+        ],
+        "ci": [
+          -0.0009561835088824621,
+          1.6668500789096768e-06
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "broadcast_on_vs_history",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "broadcast_on",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 4655,
+        "candidate_rows": 4655,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 4655,
+        "n_dates": 931,
+        "folds": [
+          "2023-01-01",
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          },
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 45,
+        "fixed_dates": 0,
+        "baseline_mae": 0.19672521264814977,
+        "candidate_mae": 0.1970036381073589,
+        "absolute_improvement": -0.00027842545920914175,
+        "relative_improvement": -0.0014153013508599727,
+        "absolute_ci": [
+          -0.0006379227290853856,
+          3.6523467239681735e-05
+        ],
+        "ci": [
+          -0.0032023739372338575,
+          0.00018476877160966272
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "broadcast_off_vs_history",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "broadcast_off",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 4655,
+        "candidate_rows": 4655,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 4655,
+        "n_dates": 931,
+        "folds": [
+          "2023-01-01",
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          },
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 45,
+        "fixed_dates": 0,
+        "baseline_mae": 0.19672521264814977,
+        "candidate_mae": 0.19710331426157643,
+        "absolute_improvement": -0.0003781016134266624,
+        "relative_improvement": -0.00192197842023895,
+        "absolute_ci": [
+          -0.0007485470185784035,
+          -1.5535280704909376e-05
+        ],
+        "ci": [
+          -0.00380259940787732,
+          -7.616283640055066e-05
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      }
+    ]
+  },
+  "secondary_top3_by_seed": {
+    "11": [
+      {
+        "name": "descriptor_off_vs_on",
+        "baseline": "broadcast_on",
+        "candidate": "broadcast_off",
+        "n_dates": 931,
+        "baseline_top3_rankic": 0.03077078945149501,
+        "candidate_top3_rankic": 0.03077078945149501,
+        "rankic_improvement": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "equivalent_blocks": 45,
+        "inference_supported": true,
+        "changed_dates": 0,
+        "change_rate": 0.0,
+        "mean_selected_overlap": 1.0
+      },
+      {
+        "name": "broadcast_on_vs_history",
+        "baseline": "factor_train_median",
+        "candidate": "broadcast_on",
+        "n_dates": 931,
+        "baseline_top3_rankic": 0.03077078945149501,
+        "candidate_top3_rankic": 0.03077078945149501,
+        "rankic_improvement": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "equivalent_blocks": 45,
+        "inference_supported": true,
+        "changed_dates": 0,
+        "change_rate": 0.0,
+        "mean_selected_overlap": 1.0
+      },
+      {
+        "name": "broadcast_off_vs_history",
+        "baseline": "factor_train_median",
+        "candidate": "broadcast_off",
+        "n_dates": 931,
+        "baseline_top3_rankic": 0.03077078945149501,
+        "candidate_top3_rankic": 0.03077078945149501,
+        "rankic_improvement": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "equivalent_blocks": 45,
+        "inference_supported": true,
+        "changed_dates": 0,
+        "change_rate": 0.0,
+        "mean_selected_overlap": 1.0
+      }
+    ]
+  },
+  "supports_qwen_development_followup": false,
+  "elapsed_seconds": 44.650150334000045
+}

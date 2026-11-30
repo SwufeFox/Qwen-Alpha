@@ -1,0 +1,528 @@
+{
+  "status": "complete",
+  "phase": "validation",
+  "claim_scope": "探索性，复用既有验证窗口",
+  "experiment_sha256": "72ca51af899b31f4515728bac05f66ece97626159627280bd0c45cff309adaca",
+  "expected_runs": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "completed_runs": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "original_inventory": {
+    "downside_risk": 3,
+    "drawdown": 3,
+    "market_deviation": 3,
+    "market_exposure": 3,
+    "momentum": 5,
+    "rank_stability": 2,
+    "realized_volatility": 4,
+    "return_shape": 2,
+    "serial_dependence": 1,
+    "trend_shape": 2
+  },
+  "original_evaluated": {
+    "downside_risk": 3,
+    "market_deviation": 3,
+    "market_exposure": 3,
+    "momentum": 5,
+    "rank_stability": 2,
+    "realized_volatility": 4,
+    "return_shape": 2,
+    "serial_dependence": 1,
+    "trend_shape": 2
+  },
+  "expanded_evaluated": {
+    "downside_risk": 3,
+    "market_deviation": 3,
+    "market_exposure": 3,
+    "momentum": 5,
+    "rank_stability": 3,
+    "realized_volatility": 4,
+    "return_shape": 3,
+    "serial_dependence": 1,
+    "trend_shape": 3
+  },
+  "close_duplicate_threshold": {
+    "mean_absolute_spearman": 0.9,
+    "matched_dates": 60
+  },
+  "folds": {
+    "2023-01-01": {
+      "first_training_date": "2022-01-01",
+      "last_training_date": "2022-12-25",
+      "training_dates": 359,
+      "factor_training_medians": [
+        {
+          "factor": "momentum_5",
+          "family": "momentum",
+          "rankic": -0.03702345862984657,
+          "matched_rows": 359
+        },
+        {
+          "factor": "momentum_20",
+          "family": "momentum",
+          "rankic": -0.03958944231271744,
+          "matched_rows": 359
+        },
+        {
+          "factor": "risk_adjusted_momentum_20",
+          "family": "momentum",
+          "rankic": -0.05131964758038521,
+          "matched_rows": 359
+        },
+        {
+          "factor": "low_volatility_20",
+          "family": "realized_volatility",
+          "rankic": 0.13709677755832672,
+          "matched_rows": 359
+        },
+        {
+          "factor": "near_market_1",
+          "family": "market_deviation",
+          "rankic": 0.045821115374565125,
+          "matched_rows": 359
+        },
+        {
+          "factor": "daily_reversal",
+          "family": "momentum",
+          "rankic": 0.015029325149953365,
+          "matched_rows": 359
+        },
+        {
+          "factor": "momentum_10",
+          "family": "momentum",
+          "rankic": -0.0329912006855011,
+          "matched_rows": 359
+        },
+        {
+          "factor": "trend_acceleration_5_20",
+          "family": "trend_shape",
+          "rankic": -0.025659823790192604,
+          "matched_rows": 359
+        },
+        {
+          "factor": "positive_days_20",
+          "family": "trend_shape",
+          "rankic": 0.010003362782299519,
+          "matched_rows": 359
+        },
+        {
+          "factor": "low_volatility_5",
+          "family": "realized_volatility",
+          "rankic": 0.07771261036396027,
+          "matched_rows": 359
+        },
+        {
+          "factor": "low_volatility_10",
+          "family": "realized_volatility",
+          "rankic": 0.12023460119962692,
+          "matched_rows": 359
+        },
+        {
+          "factor": "volatility_easing_5_20",
+          "family": "realized_volatility",
+          "rankic": -0.01832844503223896,
+          "matched_rows": 359
+        },
+        {
+          "factor": "low_downside_deviation_20",
+          "family": "downside_risk",
+          "rankic": 0.12206745147705078,
+          "matched_rows": 359
+        },
+        {
+          "factor": "mild_worst_day_20",
+          "family": "downside_risk",
+          "rankic": 0.08834310621023178,
+          "matched_rows": 359
+        },
+        {
+          "factor": "mild_tail_loss_20",
+          "family": "downside_risk",
+          "rankic": 0.13306452333927155,
+          "matched_rows": 359
+        },
+        {
+          "factor": "low_relative_volatility_20",
+          "family": "market_exposure",
+          "rankic": 0.13049852848052979,
+          "matched_rows": 359
+        },
+        {
+          "factor": "low_market_beta_20",
+          "family": "market_exposure",
+          "rankic": 0.0674486830830574,
+          "matched_rows": 359
+        },
+        {
+          "factor": "low_market_correlation_20",
+          "family": "market_exposure",
+          "rankic": -0.1011730208992958,
+          "matched_rows": 359
+        },
+        {
+          "factor": "positive_skew_20",
+          "family": "return_shape",
+          "rankic": -0.0249266866594553,
+          "matched_rows": 359
+        },
+        {
+          "factor": "low_kurtosis_20",
+          "family": "return_shape",
+          "rankic": -0.010630498640239239,
+          "matched_rows": 359
+        },
+        {
+          "factor": "low_rank_variability_20",
+          "family": "rank_stability",
+          "rankic": 0.11986803263425827,
+          "matched_rows": 359
+        },
+        {
+          "factor": "rank_acceleration_5_20",
+          "family": "rank_stability",
+          "rankic": -0.008431085385382175,
+          "matched_rows": 359
+        },
+        {
+          "factor": "near_market_5",
+          "family": "market_deviation",
+          "rankic": 0.09347507357597351,
+          "matched_rows": 359
+        },
+        {
+          "factor": "near_market_20",
+          "family": "market_deviation",
+          "rankic": 0.12903225421905518,
+          "matched_rows": 359
+        },
+        {
+          "factor": "return_reversal_20",
+          "family": "serial_dependence",
+          "rankic": -0.02675953134894371,
+          "matched_rows": 359
+        },
+        {
+          "factor": "public_path_efficiency_10",
+          "family": "trend_shape",
+          "rankic": -0.026392962783575058,
+          "matched_rows": 359
+        },
+        {
+          "factor": "public_return_asymmetry_20",
+          "family": "return_shape",
+          "rankic": -0.0498533733189106,
+          "matched_rows": 359
+        },
+        {
+          "factor": "public_relative_rank_reversal_5_20",
+          "family": "rank_stability",
+          "rankic": 0.008431085385382175,
+          "matched_rows": 359
+        }
+      ],
+      "close_duplicates": [
+        {
+          "fold": "2023-01-01",
+          "left": "low_downside_deviation_20",
+          "right": "mild_tail_loss_20",
+          "left_family": "downside_risk",
+          "right_family": "downside_risk",
+          "includes_public_control": false,
+          "training_dates": 359,
+          "matched_dates": 359,
+          "common_asset_days": 11488,
+          "matched_asset_days": 11488,
+          "mean_signed_spearman": 0.9756573734469323,
+          "mean_absolute_spearman": 0.9756573734469323,
+          "close_duplicate": true
+        },
+        {
+          "fold": "2023-01-01",
+          "left": "low_relative_volatility_20",
+          "right": "near_market_20",
+          "left_family": "market_exposure",
+          "right_family": "market_deviation",
+          "includes_public_control": false,
+          "training_dates": 359,
+          "matched_dates": 359,
+          "common_asset_days": 11488,
+          "matched_asset_days": 11488,
+          "mean_signed_spearman": 0.966353262157018,
+          "mean_absolute_spearman": 0.966353262157018,
+          "close_duplicate": true
+        },
+        {
+          "fold": "2023-01-01",
+          "left": "low_rank_variability_20",
+          "right": "near_market_20",
+          "left_family": "rank_stability",
+          "right_family": "market_deviation",
+          "includes_public_control": false,
+          "training_dates": 359,
+          "matched_dates": 359,
+          "common_asset_days": 11488,
+          "matched_asset_days": 11488,
+          "mean_signed_spearman": 0.9244051168527762,
+          "mean_absolute_spearman": 0.9244051168527762,
+          "close_duplicate": true
+        },
+        {
+          "fold": "2023-01-01",
+          "left": "rank_acceleration_5_20",
+          "right": "public_relative_rank_reversal_5_20",
+          "left_family": "rank_stability",
+          "right_family": "rank_stability",
+          "includes_public_control": true,
+          "training_dates": 359,
+          "matched_dates": 359,
+          "common_asset_days": 11488,
+          "matched_asset_days": 11488,
+          "mean_signed_spearman": -1.0,
+          "mean_absolute_spearman": 1.0,
+          "close_duplicate": true
+        }
+      ]
+    },
+    "2024-01-01": {
+      "first_training_date": "2022-01-01",
+      "last_training_date": "2023-12-25",
+      "training_dates": 724,
+      "factor_training_medians": [
+        {
+          "factor": "momentum_5",
+          "family": "momentum",
+          "rankic": -0.04600439965724945,
+          "matched_rows": 724
+        },
+        {
+          "factor": "momentum_20",
+          "family": "momentum",
+          "rankic": -0.032624632120132446,
+          "matched_rows": 724
+        },
+        {
+          "factor": "risk_adjusted_momentum_20",
+          "family": "momentum",
+          "rankic": -0.043438415974378586,
+          "matched_rows": 724
+        },
+        {
+          "factor": "low_volatility_20",
+          "family": "realized_volatility",
+          "rankic": 0.10190615803003311,
+          "matched_rows": 724
+        },
+        {
+          "factor": "near_market_1",
+          "family": "market_deviation",
+          "rankic": 0.03995601087808609,
+          "matched_rows": 724
+        },
+        {
+          "factor": "daily_reversal",
+          "family": "momentum",
+          "rankic": 0.026209678500890732,
+          "matched_rows": 724
+        },
+        {
+          "factor": "momentum_10",
+          "family": "momentum",
+          "rankic": -0.026942815631628036,
+          "matched_rows": 724
+        },
+        {
+          "factor": "trend_acceleration_5_20",
+          "family": "trend_shape",
+          "rankic": -0.0329912006855011,
+          "matched_rows": 724
+        },
+        {
+          "factor": "positive_days_20",
+          "family": "trend_shape",
+          "rankic": 0.01080313790589571,
+          "matched_rows": 724
+        },
+        {
+          "factor": "low_volatility_5",
+          "family": "realized_volatility",
+          "rankic": 0.07111436873674393,
+          "matched_rows": 724
+        },
+        {
+          "factor": "low_volatility_10",
+          "family": "realized_volatility",
+          "rankic": 0.0947580635547638,
+          "matched_rows": 724
+        },
+        {
+          "factor": "volatility_easing_5_20",
+          "family": "realized_volatility",
+          "rankic": -0.010447214357554913,
+          "matched_rows": 724
+        },
+        {
+          "factor": "low_downside_deviation_20",
+          "family": "downside_risk",
+          "rankic": 0.08760996907949448,
+          "matched_rows": 724
+        },
+        {
+          "factor": "mild_worst_day_20",
+          "family": "downside_risk",
+          "rankic": 0.06213343143463135,
+          "matched_rows": 724
+        },
+        {
+          "factor": "mild_tail_loss_20",
+          "family": "downside_risk",
+          "rankic": 0.082844577729702,
+          "matched_rows": 724
+        },
+        {
+          "factor": "low_relative_volatility_20",
+          "family": "market_exposure",
+          "rankic": 0.09054252505302429,
+          "matched_rows": 724
+        },
+        {
+          "factor": "low_market_beta_20",
+          "family": "market_exposure",
+          "rankic": 0.05040322616696358,
+          "matched_rows": 724
+        },
+        {
+          "factor": "low_market_correlation_20",
+          "family": "market_exposure",
+          "rankic": -0.07734604179859161,
+          "matched_rows": 724
+        },
+        {
+          "factor": "positive_skew_20",
+          "family": "return_shape",
+          "rankic": -0.043438415974378586,
+          "matched_rows": 724
+        },
+        {
+          "factor": "low_kurtosis_20",
+          "family": "return_shape",
+          "rankic": 0.008797653950750828,
+          "matched_rows": 724
+        },
+        {
+          "factor": "low_rank_variability_20",
+          "family": "rank_stability",
+          "rankic": 0.09017595648765564,
+          "matched_rows": 724
+        },
+        {
+          "factor": "rank_acceleration_5_20",
+          "family": "rank_stability",
+          "rankic": -0.013013197109103203,
+          "matched_rows": 724
+        },
+        {
+          "factor": "near_market_5",
+          "family": "market_deviation",
+          "rankic": 0.06818182021379471,
+          "matched_rows": 724
+        },
+        {
+          "factor": "near_market_20",
+          "family": "market_deviation",
+          "rankic": 0.09384164214134216,
+          "matched_rows": 724
+        },
+        {
+          "factor": "return_reversal_20",
+          "family": "serial_dependence",
+          "rankic": -0.007697947323322296,
+          "matched_rows": 724
+        },
+        {
+          "factor": "public_path_efficiency_10",
+          "family": "trend_shape",
+          "rankic": -0.03005865216255188,
+          "matched_rows": 724
+        },
+        {
+          "factor": "public_return_asymmetry_20",
+          "family": "return_shape",
+          "rankic": -0.06103372573852539,
+          "matched_rows": 724
+        },
+        {
+          "factor": "public_relative_rank_reversal_5_20",
+          "family": "rank_stability",
+          "rankic": 0.013013197109103203,
+          "matched_rows": 724
+        }
+      ],
+      "close_duplicates": [
+        {
+          "fold": "2024-01-01",
+          "left": "low_downside_deviation_20",
+          "right": "mild_tail_loss_20",
+          "left_family": "downside_risk",
+          "right_family": "downside_risk",
+          "includes_public_control": false,
+          "training_dates": 724,
+          "matched_dates": 724,
+          "common_asset_days": 23168,
+          "matched_asset_days": 23168,
+          "mean_signed_spearman": 0.9764484535247323,
+          "mean_absolute_spearman": 0.9764484535247323,
+          "close_duplicate": true
+        },
+        {
+          "fold": "2024-01-01",
+          "left": "low_relative_volatility_20",
+          "right": "near_market_20",
+          "left_family": "market_exposure",
+          "right_family": "market_deviation",
+          "includes_public_control": false,
+          "training_dates": 724,
+          "matched_dates": 724,
+          "common_asset_days": 23168,
+          "matched_asset_days": 23168,
+          "mean_signed_spearman": 0.962678828923705,
+          "mean_absolute_spearman": 0.962678828923705,
+          "close_duplicate": true
+        },
+        {
+          "fold": "2024-01-01",
+          "left": "low_rank_variability_20",
+          "right": "near_market_20",
+          "left_family": "rank_stability",
+          "right_family": "market_deviation",
+          "includes_public_control": false,
+          "training_dates": 724,
+          "matched_dates": 724,
+          "common_asset_days": 23168,
+          "matched_asset_days": 23168,
+          "mean_signed_spearman": 0.9169574577534388,
+          "mean_absolute_spearman": 0.9169574577534388,
+          "close_duplicate": true
+        },
+        {
+          "fold": "2024-01-01",
+          "left": "rank_acceleration_5_20",
+          "right": "public_relative_rank_reversal_5_20",
+          "left_family": "rank_stability",
+          "right_family": "rank_stability",
+          "includes_public_control": true,
+          "training_dates": 724,
+          "matched_dates": 724,
+          "common_asset_days": 23168,
+          "matched_asset_days": 23168,
+          "mean_signed_spearman": -1.0,
+          "mean_absolute_spearman": 1.0,
+          "close_duplicate": true
+        }
+      ]
+    }
+  }
+}

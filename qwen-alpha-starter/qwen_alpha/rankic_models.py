@@ -19,14 +19,18 @@ ALL_MODELS = (*CHEAP_MODELS, *NUMERIC_MODELS, *QWEN_MODELS)
 
 
 class CandidateEncoder(nn.Module):
-    def __init__(self, cfg, descriptor_size):
+    def __init__(self, cfg, descriptor_size, *, broadcast=True):
         super().__init__()
         self.cfg = cfg
         self.panel = FinancialEncoder(cfg)
         self.candidate = nn.Linear(descriptor_size, cfg.width)
+        self.broadcast = broadcast
+        if not broadcast:
+            self.candidate.requires_grad_(False)
 
     def forward(self, candidate, **panel):
-        return self.panel(**panel) + self.candidate(candidate).unsqueeze(1)
+        latent = self.panel(**panel)
+        return latent + self.candidate(candidate).unsqueeze(1) if self.broadcast else latent
 
 
 class NumericRegressor(nn.Module):
@@ -164,7 +168,7 @@ def build_model(name, view, inputs, config, device):
         from transformers import AutoModel, AutoTokenizer
 
         qwen = config["qwen"]
-        kwargs = qwen_options(qwen["model"], qwen["revision"], local_files_only=False)
+        kwargs = qwen_options(qwen["model"], qwen["revision"], local_files_only=qwen.get("local_files_only", False))
         with torch.random.fork_rng(devices=[]):
             tokenizer = AutoTokenizer.from_pretrained(qwen["model"], **kwargs)
             backbone = AutoModel.from_pretrained(qwen["model"], torch_dtype=qwen_dtype(device),
@@ -172,13 +176,14 @@ def build_model(name, view, inputs, config, device):
         batch = TextBatches(inputs, view, config, name, tokenizer, backbone.config.max_position_embeddings)
         model = TextRegressor(backbone)
         return model.to(device), batch, batch.limit
-    encoder = CandidateEncoder(cfg, inputs.descriptors.shape[1])
+    encoder = CandidateEncoder(cfg, inputs.descriptors.shape[1],
+                               broadcast=config["training"].get("candidate_broadcast", True))
     if name in NUMERIC_MODELS:
         model = NumericRegressor(encoder, use_transformer=name == "numeric_transformer")
         return model.to(device), tensor_batch, cfg.latents
     qwen = config["qwen"]
     backbone, query = load_qwen(
-        qwen["model"], qwen["revision"], local_files_only=False, dtype=qwen_dtype(device),
+        qwen["model"], qwen["revision"], local_files_only=qwen.get("local_files_only", False), dtype=qwen_dtype(device),
         random_init=name == "random_qwen", prompt=RANKIC_QUERY,
     )
     model = FrozenBackboneClassifier(

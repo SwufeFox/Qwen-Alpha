@@ -1,0 +1,33 @@
+{
+  "task_id": "compare-public-price-01",
+  "stage": "compare",
+  "device": "cpu",
+  "phase": "validation",
+  "claim_scope": "探索性，复用既有验证窗口",
+  "raw_end_exclusive": "2025-08-01",
+  "modeled_start": "2022-01-01",
+  "folds": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "source_sha256": "91167743a683d87d7f50146ec64a9c38c5d144a8dca3098967d3f5b08dce8906",
+  "original_inventory_sha256": "49613cdf080017c584bfce3e255ce878fee0b978e3bc7db08861eb7d043929c1",
+  "module_sha256": "649c3e78b377e3d134e7743e3b29fb10764d5c3b5ffd342be7d8c8b83dd506f0",
+  "python": "3.13.16",
+  "numpy": "2.4.6",
+  "min_assets": 16,
+  "reserved_families": [
+    "drawdown"
+  ],
+  "scipy": "1.16.3",
+  "inference": {
+    "block_length": 20,
+    "replicates": 2000,
+    "seed": 1729,
+    "min_blocks": 20
+  },
+  "top_k": 3,
+  "ridge": 0.005,
+  "primary": "扩展池的条件配对排名相对本池中位数在两折均提升，合并区间下限大于零。",
+  "secondary": "扩展池的池内增益相对原始池在两折均提升，合并区间下限大于零。"
+}

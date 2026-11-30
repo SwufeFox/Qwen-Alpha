@@ -1,0 +1,6 @@
+test_resume_matches_uninterrupted_fit_and_restores_best_epoch (test_rankic_resume.RankICResumeTest.test_resume_matches_uninterrupted_fit_and_restores_best_epoch) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.347s
+
+OK

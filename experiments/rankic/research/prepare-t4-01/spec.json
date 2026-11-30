@@ -1,0 +1,141 @@
+{
+  "task_id": "prepare-t4-01",
+  "stage": "prepare",
+  "device": "cuda",
+  "timeout_seconds": 780,
+  "base_config": {
+    "data": {
+      "start": "2020-01-01",
+      "end": "2026-05-20",
+      "assets": [
+        "btc",
+        "eth",
+        "ltc",
+        "xrp",
+        "bch",
+        "etc",
+        "xmr",
+        "zec",
+        "dash",
+        "doge",
+        "ada",
+        "xlm",
+        "eos",
+        "xtz",
+        "link",
+        "dcr",
+        "dot",
+        "uni",
+        "aave",
+        "dgb",
+        "neo",
+        "zrx",
+        "algo",
+        "sushi",
+        "trx",
+        "yfi",
+        "bat",
+        "comp",
+        "mkr",
+        "icp",
+        "crv",
+        "snx"
+      ],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": [
+        "2024-01-01"
+      ],
+      "test_start": "2025-08-01",
+      "holdout_families": [
+        "drawdown"
+      ],
+      "gap_days": 0,
+      "max_train_dates": 64,
+      "max_eval_dates": 28
+    },
+    "encoder": {
+      "window": 64,
+      "patch": 8,
+      "width": 128,
+      "heads": 4,
+      "temporal_layers": 2,
+      "latents": 32
+    },
+    "training": {
+      "epochs": 2,
+      "holdout_epochs": 2,
+      "patience": 2,
+      "microbatch": 2,
+      "batch_size": 16,
+      "learning_rate": 0.0003,
+      "projector_lr": 0.001,
+      "weight_decay": 0.01,
+      "huber_delta": 0.1,
+      "ridge_penalty": 10.0,
+      "checkpointing": true,
+      "gpu_hours": 20.0,
+      "save_checkpoints": true
+    },
+    "inference": {
+      "block_length": 20,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    },
+    "qwen": {
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "text": {
+      "small_window": 16,
+      "small_assets": 4,
+      "decimals": 2,
+      "max_full_tokens": 8192
+    },
+    "seeds": [
+      11
+    ],
+    "methods": [
+      [
+        "mean",
+        "joint"
+      ],
+      [
+        "ridge",
+        "joint"
+      ],
+      [
+        "numeric_mlp",
+        "joint"
+      ],
+      [
+        "numeric_transformer",
+        "joint"
+      ],
+      [
+        "numeric_transformer",
+        "market"
+      ],
+      [
+        "numeric_transformer",
+        "alpha"
+      ],
+      [
+        "random_qwen",
+        "joint"
+      ],
+      [
+        "pretrained_qwen",
+        "joint"
+      ]
+    ]
+  },
+  "prepare_qwen": true,
+  "question": "核对已有远端 GPU 和固定 revision 的缓存完整性。"
+}

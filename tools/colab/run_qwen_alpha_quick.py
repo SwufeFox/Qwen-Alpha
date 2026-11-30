@@ -12,8 +12,15 @@ from threading import Timer
 from time import sleep
 from uuid import uuid4
 from urllib.parse import urlparse
-from urllib.request import getproxies
+from urllib import request as urllib_request
 from zipfile import ZipFile
+
+_proxy_url = urllib_request.getproxies().get('https')
+if not _proxy_url and sys.platform == 'win32':
+    _proxy_url = urllib_request.getproxies_registry().get('https')
+PROXY = urlparse(_proxy_url or '')
+SOCKS_PROXY = f'socks5h://{PROXY.hostname}:{PROXY.port}'
+
 
 import requests
 from colab_cli import auth
@@ -29,13 +36,11 @@ RUN_ID = 'rankic-colab-numeric-study' if NUMERIC_STUDY else 'rankic-colab-quick'
 ARCHIVE = f'{RUN_ID}-results.zip'
 DOWNLOADS = Path('.colab-downloads')
 COLAB = 'https://colab.research.google.com/'
-PROXY = urlparse(getproxies().get('https', ''))
-if PROXY.hostname not in ('127.0.0.1', 'localhost', '::1') or not PROXY.port:
-    raise RuntimeError('The configured local SOCKS-capable proxy is unavailable.')
-SOCKS_PROXY = f'socks5h://{PROXY.hostname}:{PROXY.port}'
 
 
 def cli_with_socks():
+    if PROXY.hostname not in ('127.0.0.1', 'localhost', '::1') or not PROXY.port:
+        raise RuntimeError('The configured local SOCKS-capable proxy is unavailable.')
     os.environ.update(HTTPS_PROXY=SOCKS_PROXY, HTTP_PROXY=SOCKS_PROXY, ALL_PROXY=SOCKS_PROXY,
                       COLAB_CLI_REQUEST_TIMEOUT='35', REQUEST_TIMEOUT='75')
     from colab_cli.cli import main
@@ -83,9 +88,12 @@ class WindowsTLS(requests.adapters.BaseAdapter):
         if body_in:
             body_in = body_in.decode('utf-8') if isinstance(body_in, bytes) else body_in
             fields.append(f'data-binary = {json.dumps(body_in, ensure_ascii=False)}')
+        use_proxy = os.environ.get('QWEN_COLAB_USE_PROXY') == '1' and PROXY.hostname and PROXY.port
+        route = ['--proxy', PROXY.geturl(), '--noproxy', ''] if use_proxy else ['--noproxy', '*']
         result = subprocess.run(
-            ['curl.exe', '--config', '-', '--noproxy', '*', '--silent', '--show-error',
-             '--connect-timeout', '8', '--max-time', str(limit), '--write-out', '\n%{response_code}'],
+            ['curl.exe', '--config', '-', *route, '--silent', '--show-error',
+             '--connect-timeout', '15' if use_proxy else '8', '--max-time', str(limit),
+             '--write-out', '\n%{response_code}'],
             input=('\n'.join(fields) + '\n').encode(), capture_output=True, timeout=limit + 6,
         )
         if result.returncode:

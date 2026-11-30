@@ -1,0 +1,333 @@
+"""Recompute development results from archived text without loading models."""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+import csv
+from hashlib import sha256
+import json
+from math import isclose, isfinite
+from pathlib import Path
+from statistics import fmean, median, pstdev
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT / "experiments/rankic"
+MODELS = ("numeric_transformer", "random_qwen", "pretrained_qwen")
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def read_rows(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        yield from csv.DictReader(stream)
+
+
+def equal(actual, expected):
+    if not isclose(actual, expected, rel_tol=2e-7, abs_tol=1e-10):
+        raise ValueError(f"Recomputed value {actual!r} disagrees with archived value {expected!r}")
+
+
+def experiment(folder):
+    recipe = read_json(folder / "experiment.json")
+    report = read_json(folder / "report.json")
+    encoded = json.dumps(recipe, sort_keys=True, ensure_ascii=False, allow_nan=False).encode()
+    if sha256(encoded).hexdigest() != report["experiment_sha256"]:
+        raise ValueError(f"Experiment digest mismatch in {folder.name}")
+    return recipe, report
+
+
+def verify_receipt(folder):
+    receipt = read_json(folder / "receipt.json")
+    files = {entry["name"]: entry for entry in receipt["files"]}
+    if len(files) != len(receipt["files"]) or files["spec.json"]["sha256"] != receipt["spec_sha256"]:
+        raise ValueError(f"Invalid receipt for {folder.name}")
+    for name, entry in files.items():
+        data = (folder / name).read_bytes()
+        if len(data) != entry["bytes"] or sha256(data).hexdigest() != entry["sha256"]:
+            raise ValueError(f"Receipt checksum mismatch for {folder.name}/{name}")
+    checkpoints = read_json(folder / "checkpoint_manifest.json") if "checkpoint_manifest.json" in files else []
+    if len(checkpoints) != receipt["checkpoint_count"]:
+        raise ValueError(f"Checkpoint manifest count differs from the receipt for {folder.name}")
+    return {"status": receipt["status"], "text_files": len(files), "checkpoints": len(checkpoints),
+            "wall_seconds": receipt["finished"] - receipt["started"]}
+
+
+def archive_quick():
+    results = {}
+    rows = [row for row in read_rows(ARCHIVE / "quick/validation/predictions.csv") if row["view"] == "joint"]
+    for method in MODELS:
+        predictions = defaultdict(list)
+        per_day = defaultdict(list)
+        losses = defaultdict(list)
+        for row in rows:
+            if row["model"] != method:
+                continue
+            prediction = float(row["prediction"])
+            predictions[row["factor"]].append(prediction)
+            per_day[row["date"]].append((prediction, row["factor"]))
+            losses[row["date"]].append(abs(prediction - float(row["target"])))
+        flat = [value for values in predictions.values() for value in values]
+        mean = fmean(flat)
+        between = sum(len(values) * (fmean(values) - mean) ** 2 for values in predictions.values())
+        total = sum((value - mean) ** 2 for value in flat)
+        orderings = {tuple(factor for _, factor in sorted(candidates, key=lambda row: (-row[0], row[1])))
+                     for candidates in per_day.values()}
+        results[method] = {"dates": len(per_day), "between_factor_variance_share": between / total,
+                           "distinct_factor_orders": len(orderings), "date_equal_mae": fmean(map(fmean, losses.values()))}
+    return results
+
+
+def panel_swap(folder):
+    _, report = experiment(folder)
+    groups = defaultdict(dict)
+    for row in read_rows(folder / "predictions.csv"):
+        key = row["model"], row["factor"], row["date"]
+        variant = row["variant"]
+        if variant in groups[key]:
+            raise ValueError(f"Duplicate replay {key} {variant}")
+        groups[key][variant] = row
+    results = {}
+    for model, run in report["runs"].items():
+        by_factor = defaultdict(list)
+        for (owner, factor, date), variants in groups.items():
+            if owner != model:
+                continue
+            if set(variants) != {"real", "date_swap", "masks_off"}:
+                raise ValueError("Incomplete matched intervention rows")
+            real, swap, masked = (variants[name] for name in ("real", "date_swap", "masks_off"))
+            if real["input_date"] != date or masked["input_date"] != date or swap["input_date"] == date:
+                raise ValueError("Expected a different date only in the paired input swap")
+            donor = groups[model, factor, swap["input_date"]]["real"]
+            if donor["factor"] != real["factor"] or any(row["target"] != real["target"] for row in variants.values()):
+                raise ValueError("Factor or label mismatched in a panel swap")
+            by_factor[factor].append((real, swap, masked))
+        replay_error, raw_values = [], []
+        result = {}
+        for factor, pairs in by_factor.items():
+            raw = [float(real["raw_prediction"]) for real, _, _ in pairs]
+            swaps = [abs(float(row["raw_prediction"]) - value) for (_, row, _), value in zip(pairs, raw, strict=True)]
+            masked = [abs(float(row["raw_prediction"]) - value) for (_, _, row), value in zip(pairs, raw, strict=True)]
+            latent = [float(row["latent_rms_difference"]) for _, row, _ in pairs]
+            recorded = run["factors"][factor]["variants"]
+            equal(pstdev(raw), recorded["real"]["raw_temporal_sd"])
+            equal(fmean(swaps), recorded["date_swap"]["raw_mae_to_real"])
+            equal(fmean(masked), recorded["masks_off"]["raw_mae_to_real"])
+            equal(fmean(latent), recorded["date_swap"]["mean_latent_rms_difference"])
+            result[factor] = {"dates": len(pairs), "temporal_sd": pstdev(raw), "swap_mae": fmean(swaps),
+                              "masks_off_mae": fmean(masked), "swap_latent_rms": fmean(latent)}
+            for panel in pairs:
+                real = panel[0]
+                replay_error.append(abs(float(real["prediction"]) - float(real["archived_prediction"])))
+                raw_values.extend(float(row["raw_prediction"]) for row in panel)
+        equal(fmean(replay_error), run["replay"]["mean_absolute_error"])
+        equal(max(replay_error), run["replay"]["max_absolute_error"])
+        if not all(isfinite(value) for value in raw_values):
+            raise ValueError("Nonfinite diagnostic output")
+        results[model] = {"factors": result, "replay_mae": fmean(replay_error),
+                          "replay_max_error": max(replay_error), "raw_range": [min(raw_values), max(raw_values)],
+                          "clipped_share": fmean(not -1 <= value <= 1 for value in raw_values),
+                          "optimizer_step_performed": run["diagnostic_optimizer_step"] is not None}
+    return results
+
+
+def readout(folder):
+    _, report = experiment(folder)
+    errors, labels = defaultdict(list), {}
+    for row in read_rows(folder / "predictions.csv"):
+        scope, key = row["scope"], (row["scope"], row["date"], row["factor"])
+        target = float(row["target"])
+        if labels.setdefault(key, target) != target:
+            raise ValueError("Different analytical labels in a paired row")
+        errors[row["model"], scope].append(abs(float(row["prediction"]) - target))
+    fitted_median = median([value for (scope, _, _), value in labels.items() if scope == "in_sample"])
+    equal(fitted_median, report.get("train_label_median", report.get("scenario", {}).get("train_median")))
+    by_model = {}
+    methods = {method for method, _ in errors}
+    for method in sorted(methods):
+        scopes = {}
+        for scope in ("in_sample", "forward"):
+            values = errors[method, scope]
+            if len(values) != 16:
+                raise ValueError("The analytical readout expects 16 paired dates per scope")
+            mae = fmean(values)
+            base = fmean(errors["train_median", scope])
+            if method == "analytic_spearman":
+                equal(mae, report["algorithmic_baseline"][scope]["mae"])
+                equal(base, report["algorithmic_baseline"][scope]["train_median_mae"])
+            elif method != "train_median":
+                equal(mae, report["runs"][method]["readouts"][scope]["mae"])
+            scopes[scope] = {"mae": mae, "median_mae": base, "relative_gain": 1 - mae / base if base else None}
+        by_model[method] = scopes
+    return by_model
+
+
+def redundancy(folder):
+    _, report = experiment(folder)
+    rows = list(read_rows(folder / "signal_pairs.csv"))
+    minimum = report["close_duplicate_threshold"]["matched_dates"]
+    threshold = report["close_duplicate_threshold"]["mean_absolute_spearman"]
+    results = {}
+    for fold, recorded in report["folds"].items():
+        marked = []
+        for row in rows:
+            if row["fold"] != fold:
+                continue
+            duplicate = int(row["matched_dates"]) >= minimum and float(row["mean_absolute_spearman"]) >= threshold
+            if duplicate != (row["close_duplicate"] == "True"):
+                raise ValueError("Candidate pair audit flag differs from the frozen rule")
+            if duplicate:
+                marked.append((row["left"], row["right"], float(row["mean_absolute_spearman"])))
+        expected = {(row["left"], row["right"], row["mean_absolute_spearman"]) for row in recorded["close_duplicates"]}
+        if expected != set(marked):
+            raise ValueError("Candidate audit CSV and report disagree")
+        results[fold] = {"train_dates": recorded["training_dates"], "close_duplicates": marked}
+    return {"pair_rows": len(rows), "folds": results}
+
+
+def candidate_comparison(folder):
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    from qwen_alpha.reporting import _bootstrap, _interval, _segments
+
+    recipe, report = experiment(folder)
+    names = ("original", "expanded")
+    daily = [(row["fold"], row["date"], tuple(float(row[f"{name}_gain"]) for name in names))
+             for row in read_rows(folder / "paired_gains_by_date.csv")]
+    keys = [(fold, date) for fold, date, _ in daily]
+    if keys != sorted(set(keys)) or set(recipe["folds"]) != {fold for fold, _ in keys}:
+        raise ValueError("The candidate pools need one aligned row per fold and date")
+    settings = recipe["inference"]
+    block = settings["block_length"]
+    difference = report["difference_in_gain"]
+    overall = {}
+    for fold in (None, *recipe["folds"]):
+        rows = daily if fold is None else [row for row in daily if row[0] == fold]
+        segments = _segments(rows)
+        blocks = sum(len(segment) // block for segment in segments)
+        supported = blocks >= settings["min_blocks"] and all(len(segment) > block for segment in segments)
+        draws = _bootstrap(segments, block, settings["replicates"], settings["seed"], 1.0)
+        means = {}
+        for index, name in enumerate(names):
+            pool = report["pools"][name]
+            primary = (pool["paired_top3"] if fold is None else pool["by_fold"][fold])[0]
+            mean = fmean(values[index] for _, _, values in rows)
+            interval = _interval(draws[index])
+            equal(mean, primary["rankic_improvement"])
+            for actual, expected in zip(interval, primary["ci"], strict=True):
+                equal(actual, expected)
+            if (len(rows), blocks, supported) != (
+                    primary["n_dates"], primary["equivalent_blocks"], primary["inference_supported"]):
+                raise ValueError("The pooled or fold coverage disagrees with the candidate report")
+            if fold is None:
+                overall[name] = {"gain": mean, "ci": interval, "n_dates": len(rows),
+                                 "gate_passed": supported and interval[0] > 0 and all(
+                                     pool["by_fold"][key][0]["rankic_improvement"] > 0 for key in recipe["folds"])}
+                if overall[name]["gate_passed"] != pool["gate_passed"]:
+                    raise ValueError("Candidate gain gate disagrees with the paired rows")
+            means[name] = mean
+        delta = means["expanded"] - means["original"]
+        if fold is None:
+            equal(delta, difference["expanded_minus_original_within_pool_gain"])
+            interval = _interval(draws[1] - draws[0])
+            for actual, expected in zip(interval, difference["ci"], strict=True):
+                equal(actual, expected)
+            gate = supported and interval[0] > 0 and all(gain > 0 for gain in difference["by_fold"].values())
+            if (len(rows), blocks, supported, gate) != (difference["n_dates"], difference["equivalent_blocks"],
+                                                        difference["inference_supported"], difference["gate_passed"]):
+                raise ValueError("The difference-in-gain coverage or gate disagrees with the paired rows")
+            overall["expanded_minus_original"] = {"gain": delta, "ci": interval, "gate_passed": gate}
+        else:
+            equal(delta, difference["by_fold"][fold])
+            if len(rows) != report["coverage"][fold]["validation"]["n_common_dates"]:
+                raise ValueError("The fold lacks complete paired dates")
+    return overall
+
+
+def verify_top3(rows, comparisons, settings, recorded):
+    import numpy as np
+    from qwen_alpha.ranking_study import pair_statistics, rank_order
+
+    methods = {method for _, baseline, _, candidate, _ in comparisons for method in (baseline, candidate)}
+    by_date = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        if row["scope"] == "seen":
+            by_date[row["seed"], row["fold"], row["date"]][row["model"]].append(row)
+
+    by_seed = defaultdict(list)
+    for (seed, fold, date), arms in sorted(by_date.items()):
+        selected, realized = {}, {}
+        for method in methods:
+            candidates = arms[method]
+            factors = np.array([row["factor"] for row in candidates])
+            scores = np.array([float(row["prediction"]) for row in candidates])
+            order = rank_order(scores, factors)[:3]
+            selected[method] = tuple(factors[order])
+            realized[method] = float(np.mean([float(candidates[index]["target"]) for index in order]))
+        by_seed[seed].append({"fold": fold, "date": date, "selected": selected, "realized_rankic": realized})
+
+    pairs = [(name, baseline, candidate) for name, baseline, _, candidate, _ in comparisons]
+    if {seed: pair_statistics(daily, pairs, settings) for seed, daily in by_seed.items()} != recorded:
+        raise ValueError("Top-3 selections or paired intervals disagree with the recorded result")
+
+
+def future_prediction(folder):
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    from qwen_alpha.reporting import evaluate_predictions
+
+    recipe, report = experiment(folder)
+    specs = [(c["name"], c["baseline_model"], c["baseline_view"], c["candidate_model"], c["candidate_view"])
+             for c in report["comparisons"]]
+    settings = recipe["config"]["inference"]
+    rows = list(read_rows(folder / "predictions.csv"))
+
+    def verify(values, recorded):
+        recomputed = evaluate_predictions(values, comparisons=specs, **settings)
+        seen = [row for row in recomputed["comparisons"] if row["scope"] == "seen"]
+        if seen != recorded:
+            raise ValueError("Date-paired errors or bootstrap intervals differ from the recorded result")
+
+    verify(rows, report["comparisons"])
+    for field in ("fold", "seed"):
+        for value, recorded in report[f"by_{field}"].items():
+            verify((row for row in rows if row[field] == value), recorded)
+    verify_top3(rows, specs, settings, report["secondary_top3_by_seed"])
+    primary, *other = report["comparisons"]
+    supports_qwen = (recipe["stage"] == "future_rankic" and primary["status"] == "engineering_support"
+                     and all(pair["ci"] is not None and pair["ci"][0] > 0
+                             and pair["equivalent_blocks"] >= settings["min_blocks"] and not pair["fixed_dates"]
+                             for pair in other[:2]))
+    if supports_qwen != report["supports_qwen_development_followup"]:
+        raise ValueError("The development follow-up gate disagrees with the paired comparisons")
+    return report["comparisons"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--research", type=Path, default=ARCHIVE / "research")
+    args = parser.parse_args()
+    root = args.research
+    verified = {"archive_quick": archive_quick(), "candidate_audit": redundancy(root / "candidates/audit")}
+    verified["remote_receipts"] = {path.parent.name: verify_receipt(path.parent)
+                                   for path in sorted(root.glob("*/receipt.json"))}
+    for path in sorted(root.glob("*/report.json")):
+        current = read_json(path)
+        if current["status"] != "complete":
+            continue
+        folder = path.parent
+        if current.get("stage") == "input_dependency":
+            verified[folder.name] = panel_swap(folder)
+        elif current.get("stage") == "positive_control" or folder.name == "control-labels-cpu":
+            verified[folder.name] = readout(folder)
+        elif (folder / "paired_gains_by_date.csv").exists():
+            verified[folder.name] = candidate_comparison(folder)
+        elif current.get("primary_comparison") in ("descriptor_off_vs_on", "pretrained_vs_history") or (
+                (folder / "spec.json").exists() and read_json(folder / "spec.json").get("stage") in ("descriptor_ablation", "future_rankic")):
+            verified[folder.name] = future_prediction(folder)
+    print(json.dumps(verified, ensure_ascii=False, allow_nan=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

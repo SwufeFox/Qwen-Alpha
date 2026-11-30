@@ -1,0 +1,43 @@
+{
+  "phase": "validation",
+  "claim_scope": "探索性，复用既有验证窗口",
+  "pinned_coin_metrics_revision": "f1a36afb962731c387bb03982758ab0103063da5",
+  "published_ranking_source_sha256": "91167743a683d87d7f50146ec64a9c38c5d144a8dca3098967d3f5b08dce8906",
+  "published_ranking_inventory_sha256": "49613cdf080017c584bfce3e255ce878fee0b978e3bc7db08861eb7d043929c1",
+  "modeled_start": "2022-01-01",
+  "folds": ["2023-01-01", "2024-01-01"],
+  "audit_raw_end_exclusive": "2024-01-01",
+  "compare_raw_end_exclusive": "2025-08-01",
+  "private_ledger": {
+    "source": "本地 BRAIN 研究 CLI 的 brief 与 alpha-registry.jsonl，路径一致，台账可读取。",
+    "selection": "选择只依据表达式结构与语言。使用 FASTEXPR 去数值骨架分组，按规范表达式稳定选代表，再按骨架字典序截断到 50 组。筛查输入字段与算子的可移植性，未使用 BRAIN 模拟结果。",
+    "registry_rows": 1,
+    "parseable_structural_records": 1,
+    "frozen_mechanisms": 1,
+    "supported_mechanisms": 0,
+    "skipped_mechanisms": 1,
+    "missing_crypto_input_mechanisms": 1,
+    "scope": "台账仅覆盖当前解析出的本地工作区。缺失输入无法用现有 Coin Metrics 价格面板安全对应，因此实验采用独立公开对照。"
+  },
+  "audit": {
+    "scope": "保留原版 28 项目录及其家族。逐折统计未保留家族中的原始 25 项和公开对照；相关性只用至少一个候选有成熟训练标签的日期，训练中位数取该因子成熟的全资产、非恒定信号标签。各折训练窗累积，分别报告。",
+    "correlation": "在每个 UTC 日、每一候选对的共同可观测资产上重排平均秩，要求至少 16 个资产并排除任一侧恒定的截面。对有效日期等权平均带符号 Spearman 相关与绝对相关，并记录共同资产总数、有效资产日数及日期数。",
+    "close_duplicate_gate": {"min_mean_daily_absolute_spearman": 0.9, "min_valid_dates": 60}
+  },
+  "public_controls": {
+    "scope": "独立设计的价格路径、复合风险和横截面纳入对照。",
+    "units_and_timing": "仅使用决策时可见且已冻结的 UTC 日行。r1、r5、r20 是美元计价的对数收益率。尾随窗口包含当日并要求每一日可观测，比例均无量纲。以精确相等判断并列，平均秩缩放到 [0, 1]；缺失资产留掩码，少于两个有效资产时信号缺失。",
+    "variants": {
+      "public_path_efficiency_10": "十日对数收益和除以十日绝对日收益和，分母小于 1e-12 时缺失。探索同向趋势与往返价格路径。",
+      "public_return_asymmetry_20": "分别累计二十日上涨和下跌日的平方收益，再计算两者之差除以两者之和；分母小于 1e-12 时缺失。探索方向性波动与整体风险的区别。",
+      "public_relative_rank_reversal_5_20": "二十日横截面日收益百分位的均值减去最近五日的均值。作为既有秩加速度的反向对照，预期在共同有效日期上完全负相关。"
+    }
+  },
+  "compare": {
+    "date_scope": "使用既有排名实验 2023-01-01 和 2024-01-01 两个折起点，分折保留原始验证日期边界。两个池使用相同成熟且完整的训练日期和验证日期。每池内静态训练中位数及全部排名方法使用同一批候选日标签。固定保留家族 drawdown。",
+    "primary_hypothesis": "在扩展池中，条件配对排名相对因子训练中位数的逐日 Top-3 RankIC 配对增益为正。",
+    "secondary_hypothesis": "在共同日期上，上述池内增益在扩展池高于原始池。",
+    "gates": "分别要求两折点估计均为正、合并 95% 配对连续日期块自助区间下限大于零、至少 20 个等效块且每段多于 20 日。固定块长 20 日、重采样 2000 次、种子 1729。4 个排名方法均用原始 fit_rankers；L2 系数 0.005；Top-3 排名并列按名称升序。",
+    "interpretation": "各池先减去本池的训练中位数基准，再比较共同日期上的增益。若增益未过门槛，证据不足以支持该探索性假设。"
+  }
+}

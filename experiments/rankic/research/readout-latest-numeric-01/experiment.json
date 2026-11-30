@@ -1,0 +1,191 @@
+{
+  "scenario": {
+    "factor": "momentum_5",
+    "dates": {
+      "in_sample": [
+        "2023-12-10",
+        "2023-12-11",
+        "2023-12-12",
+        "2023-12-13",
+        "2023-12-14",
+        "2023-12-15",
+        "2023-12-16",
+        "2023-12-17",
+        "2023-12-18",
+        "2023-12-19",
+        "2023-12-20",
+        "2023-12-21",
+        "2023-12-22",
+        "2023-12-23",
+        "2023-12-24",
+        "2023-12-25"
+      ],
+      "forward": [
+        "2024-01-01",
+        "2024-01-02",
+        "2024-01-03",
+        "2024-01-04",
+        "2024-01-05",
+        "2024-01-06",
+        "2024-01-07",
+        "2024-01-08",
+        "2024-01-09",
+        "2024-01-10",
+        "2024-01-11",
+        "2024-01-12",
+        "2024-01-13",
+        "2024-01-14",
+        "2024-01-15",
+        "2024-01-16"
+      ]
+    },
+    "seed": 11,
+    "view": "joint",
+    "original_fold": "2024-01-01",
+    "valid_train_dates_by_considered_factor": {
+      "momentum_5": 64
+    },
+    "label_formula": "Spearman(alpha[t], r1[t])",
+    "min_assets": 16,
+    "label_sha256": "b3b668f850c0558d765d2c66b1f10435ad4d31b6e568d9230ddc02b1e96236fe",
+    "normalization_sha256": "cfd9e246ee7b55a769a5514b90de82705a79805165d3d616965dc77d420ba2d0",
+    "epochs": 80,
+    "optimizer_steps_per_epoch": 1,
+    "train_median": 0.34732404351234436,
+    "primary_gate_scope": "forward",
+    "required_mae_gain_fraction": 0.5,
+    "algorithmic_expected_mae": 0.0
+  },
+  "models": [
+    "numeric_transformer"
+  ],
+  "source_sha256": "91167743a683d87d7f50146ec64a9c38c5d144a8dca3098967d3f5b08dce8906",
+  "stage": "positive_control",
+  "phase": "validation",
+  "task_id": "readout-latest-numeric-01",
+  "config": {
+    "data": {
+      "start": "2020-01-01",
+      "end": "2026-05-20",
+      "assets": [
+        "btc",
+        "eth",
+        "ltc",
+        "xrp",
+        "bch",
+        "etc",
+        "xmr",
+        "zec",
+        "dash",
+        "doge",
+        "ada",
+        "xlm",
+        "eos",
+        "xtz",
+        "link",
+        "dcr",
+        "dot",
+        "uni",
+        "aave",
+        "dgb",
+        "neo",
+        "zrx",
+        "algo",
+        "sushi",
+        "trx",
+        "yfi",
+        "bat",
+        "comp",
+        "mkr",
+        "icp",
+        "crv",
+        "snx"
+      ],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": [
+        "2024-01-01"
+      ],
+      "test_start": "2025-08-01",
+      "holdout_families": [
+        "drawdown"
+      ],
+      "gap_days": 0,
+      "max_train_dates": 64,
+      "max_eval_dates": 28
+    },
+    "encoder": {
+      "window": 1,
+      "patch": 1,
+      "width": 128,
+      "heads": 4,
+      "temporal_layers": 2,
+      "latents": 32
+    },
+    "training": {
+      "epochs": 80,
+      "holdout_epochs": 80,
+      "patience": 2,
+      "microbatch": 2,
+      "batch_size": 16,
+      "learning_rate": 0.0003,
+      "projector_lr": 0.001,
+      "weight_decay": 0.01,
+      "huber_delta": 0.1,
+      "ridge_penalty": 10,
+      "checkpointing": true,
+      "gpu_hours": 20,
+      "save_checkpoints": true,
+      "candidate_broadcast": true
+    },
+    "inference": {
+      "block_length": 20,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    },
+    "qwen": {
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "local_files_only": true
+    },
+    "text": {
+      "small_window": 16,
+      "small_assets": 4,
+      "decimals": 2,
+      "max_full_tokens": 8192
+    },
+    "seeds": [
+      11
+    ],
+    "methods": [
+      [
+        "numeric_transformer",
+        "joint"
+      ],
+      [
+        "random_qwen",
+        "joint"
+      ],
+      [
+        "pretrained_qwen",
+        "joint"
+      ]
+    ]
+  },
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3",
+    "cuda": "13.0",
+    "device": "cuda",
+    "gpu": "Tesla T4"
+  },
+  "code_sha256": "d5e5210b7775b2df1f32b3f14275af33e70b32c930ba5beee13b4f7fe3bcfb5d"
+}

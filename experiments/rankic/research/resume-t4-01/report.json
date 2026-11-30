@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "stage": "resume_smoke",
+  "code_sha256": "d5e5210b7775b2df1f32b3f14275af33e70b32c930ba5beee13b4f7fe3bcfb5d",
+  "test": "test_rankic_resume.py",
+  "tests_run": 1,
+  "result": "test_resume_matches_uninterrupted_fit_and_restores_best_epoch (test_rankic_resume.RankICResumeTest.test_resume_matches_uninterrupted_fit_and_restores_best_epoch) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 6.347s\n\nOK"
+}

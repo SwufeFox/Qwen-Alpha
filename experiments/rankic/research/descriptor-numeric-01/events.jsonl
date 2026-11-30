@@ -1,0 +1,8 @@
+{"event": "started", "utc": "2026-11-30T15:34:58.956176+00:00", "run": "2023-01-01/broadcast_on/11"}
+{"event": "finished", "utc": "2026-11-30T15:35:11.204855+00:00", "run": "2023-01-01/broadcast_on/11"}
+{"event": "started", "utc": "2026-11-30T15:35:11.242769+00:00", "run": "2023-01-01/broadcast_off/11"}
+{"event": "finished", "utc": "2026-11-30T15:35:17.816197+00:00", "run": "2023-01-01/broadcast_off/11"}
+{"event": "started", "utc": "2026-11-30T15:35:17.894333+00:00", "run": "2024-01-01/broadcast_on/11"}
+{"event": "finished", "utc": "2026-11-30T15:35:26.957707+00:00", "run": "2024-01-01/broadcast_on/11"}
+{"event": "started", "utc": "2026-11-30T15:35:27.071689+00:00", "run": "2024-01-01/broadcast_off/11"}
+{"event": "finished", "utc": "2026-11-30T15:35:37.500282+00:00", "run": "2024-01-01/broadcast_off/11"}

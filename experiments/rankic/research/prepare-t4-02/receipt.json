@@ -1,0 +1,32 @@
+{
+  "stage": "prepare",
+  "spec_sha256": "55e52306643eabed7f711aec7bba79fa0aa1be9161cfc9cfda90b9dc647a831d",
+  "started": 1796053969.2882686,
+  "status": "complete",
+  "files": [
+    {
+      "name": "checkpoint_manifest.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "report.json",
+      "bytes": 1210,
+      "sha256": "1ae9d0a3bd403b96eeeec863021fa66b8201837002de7455d404b8fb502a9b44"
+    },
+    {
+      "name": "spec.json",
+      "bytes": 2713,
+      "sha256": "55e52306643eabed7f711aec7bba79fa0aa1be9161cfc9cfda90b9dc647a831d"
+    },
+    {
+      "name": "task_log.txt",
+      "bytes": 803,
+      "sha256": "781c3e7544fb39282e85c9e2da248581626001eb2076959450b8d14c9a0746ae"
+    }
+  ],
+  "checkpoint_count": 0,
+  "exit_code": 0,
+  "finished": 1796054005.3091857,
+  "batch": "development-t4-02"
+}
