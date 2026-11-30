@@ -1,0 +1,911 @@
+{
+  "settings": {
+    "block_length": 20,
+    "replicates": 2000,
+    "seed": 1729,
+    "min_blocks": 20,
+    "confidence_level": 0.95,
+    "practical_threshold": 0.05,
+    "segment_rule": "consecutive_calendar_days_within_fold"
+  },
+  "metrics": [
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "n_rows": 140,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.17860870659067588,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.17860870659067588,
+          "n_dates": 28,
+          "n_rows": 140
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "n_rows": 140,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18440263377685495,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18440263377685495,
+          "n_dates": 28,
+          "n_rows": 140
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "n_rows": 140,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1774772275829621,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1774772275829621,
+          "n_dates": 28,
+          "n_rows": 140
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "n_rows": 140,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1766310608072672,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1766310608072672,
+          "n_dates": 28,
+          "n_rows": 140
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "n_rows": 140,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.17807892486369906,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.17807892486369906,
+          "n_dates": 28,
+          "n_rows": 140
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "pretrained_qwen",
+      "view": "joint",
+      "n_rows": 140,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18029386526322919,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18029386526322919,
+          "n_dates": 28,
+          "n_rows": 140
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "random_qwen",
+      "view": "joint",
+      "n_rows": 140,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1710282242249897,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1710282242249897,
+          "n_dates": 28,
+          "n_rows": 140
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "n_rows": 140,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1936293229953577,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1936293229953577,
+          "n_dates": 28,
+          "n_rows": 140
+        }
+      ],
+      "seed_mae_sd": null
+    }
+  ],
+  "family_metrics": [
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.14333351802753375,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.14333351802753375,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 84,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1590871992201539,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1590871992201539,
+          "n_dates": 28,
+          "n_rows": 84
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2724484172653839,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2724484172653839,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.14177050461460441,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.14177050461460441,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 84,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1617649537552747,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1617649537552747,
+          "n_dates": 28,
+          "n_rows": 84
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2949478030038465,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2949478030038465,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "family": "market_deviation",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1380533250713987,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1380533250713987,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "family": "momentum",
+      "n_rows": 84,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15971549895697362,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15971549895697362,
+          "n_dates": 28,
+          "n_rows": 84
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "family": "realized_volatility",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.27018631597249104,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.27018631597249104,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.14373793712417995,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.14373793712417995,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 84,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15889592054494037,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15889592054494037,
+          "n_dates": 28,
+          "n_rows": 84
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.262729605277335,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.262729605277335,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "family": "market_deviation",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.13782908281843576,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.13782908281843576,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "family": "momentum",
+      "n_rows": 84,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.16041832109442025,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.16041832109442025,
+          "n_dates": 28,
+          "n_rows": 84
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "family": "realized_volatility",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.27131057821679866,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.27131057821679866,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "pretrained_qwen",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15628749045676416,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15628749045676416,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "pretrained_qwen",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 84,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.17321440406348781,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.17321440406348781,
+          "n_dates": 28,
+          "n_rows": 84
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "pretrained_qwen",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2255386236689187,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2255386236689187,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "random_qwen",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15178878678541097,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15178878678541097,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "random_qwen",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 84,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1588086392106821,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1588086392106821,
+          "n_dates": 28,
+          "n_rows": 84
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "random_qwen",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2269264167074913,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2269264167074913,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.13523140030857236,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.13523140030857236,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 84,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.17450351692961294,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.17450351692961294,
+          "n_dates": 28,
+          "n_rows": 84
+        }
+      ],
+      "seed_mae_sd": null
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 28,
+      "n_dates": 28,
+      "n_seeds": 1,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.3094046638793777,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.3094046638793777,
+          "n_dates": 28,
+          "n_rows": 28
+        }
+      ],
+      "seed_mae_sd": null
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "pretraining_vs_numeric",
+      "scope": "seen",
+      "baseline_model": "numeric_transformer",
+      "baseline_view": "joint",
+      "candidate_model": "pretrained_qwen",
+      "candidate_view": "joint",
+      "status": "inconclusive",
+      "reason": "1 nonoverlapping blocks, need at least 20",
+      "baseline_rows": 140,
+      "candidate_rows": 140,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 140,
+      "n_dates": 28,
+      "folds": [
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2024-01-28",
+          "n_dates": 28
+        }
+      ],
+      "equivalent_blocks": 1,
+      "fixed_dates": 0,
+      "baseline_mae": 0.1766310608072672,
+      "candidate_mae": 0.18029386526322919,
+      "absolute_improvement": -0.003662804455961982,
+      "relative_improvement": -0.02073703480702462,
+      "absolute_ci": [
+        -0.014039228926412767,
+        0.009064761284805295
+      ],
+      "ci": [
+        -0.09208980215467175,
+        0.0512748540349283
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    },
+    {
+      "name": "pretraining_vs_random",
+      "scope": "seen",
+      "baseline_model": "random_qwen",
+      "baseline_view": "joint",
+      "candidate_model": "pretrained_qwen",
+      "candidate_view": "joint",
+      "status": "inconclusive",
+      "reason": "1 nonoverlapping blocks, need at least 20",
+      "baseline_rows": 140,
+      "candidate_rows": 140,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 140,
+      "n_dates": 28,
+      "folds": [
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2024-01-28",
+          "n_dates": 28
+        }
+      ],
+      "equivalent_blocks": 1,
+      "fixed_dates": 0,
+      "baseline_mae": 0.1710282242249897,
+      "candidate_mae": 0.18029386526322919,
+      "absolute_improvement": -0.009265641038239486,
+      "relative_improvement": -0.05417609333328763,
+      "absolute_ci": [
+        -0.021945460366883468,
+        -0.0010952240637769617
+      ],
+      "ci": [
+        -0.14765216852745683,
+        -0.006512444601891623
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    },
+    {
+      "name": "explicit_alpha",
+      "scope": "seen",
+      "baseline_model": "numeric_transformer",
+      "baseline_view": "market",
+      "candidate_model": "numeric_transformer",
+      "candidate_view": "joint",
+      "status": "inconclusive",
+      "reason": "1 nonoverlapping blocks, need at least 20",
+      "baseline_rows": 140,
+      "candidate_rows": 140,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 140,
+      "n_dates": 28,
+      "folds": [
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2024-01-28",
+          "n_dates": 28
+        }
+      ],
+      "equivalent_blocks": 1,
+      "fixed_dates": 0,
+      "baseline_mae": 0.17807892486369906,
+      "candidate_mae": 0.1766310608072672,
+      "absolute_improvement": 0.0014478640564318523,
+      "relative_improvement": 0.008130462700962744,
+      "absolute_ci": [
+        -0.0032088113749133562,
+        0.006318838082786105
+      ],
+      "ci": [
+        -0.02054653669040208,
+        0.03792450150783971
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    },
+    {
+      "name": "market_in_addition_to_alpha",
+      "scope": "seen",
+      "baseline_model": "numeric_transformer",
+      "baseline_view": "alpha",
+      "candidate_model": "numeric_transformer",
+      "candidate_view": "joint",
+      "status": "inconclusive",
+      "reason": "1 nonoverlapping blocks, need at least 20",
+      "baseline_rows": 140,
+      "candidate_rows": 140,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 140,
+      "n_dates": 28,
+      "folds": [
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2024-01-28",
+          "n_dates": 28
+        }
+      ],
+      "equivalent_blocks": 1,
+      "fixed_dates": 0,
+      "baseline_mae": 0.1774772275829621,
+      "candidate_mae": 0.1766310608072672,
+      "absolute_improvement": 0.0008461667756949065,
+      "relative_improvement": 0.004767748444229917,
+      "absolute_ci": [
+        -0.003699277793722505,
+        0.006075864391667546
+      ],
+      "ci": [
+        -0.02407220958799124,
+        0.034348290670981746
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    }
+  ],
+  "phase": "validation",
+  "claim_scope": "exploratory",
+  "experiment_sha256": "399e06db155d95f41f25568f04200b047e699c5259052dd794cab10c946ef995",
+  "expected_runs": [
+    "2024-01-01/mean-joint-11",
+    "2024-01-01/ridge-joint-11",
+    "2024-01-01/numeric_mlp-joint-11",
+    "2024-01-01/numeric_transformer-joint-11",
+    "2024-01-01/numeric_transformer-market-11",
+    "2024-01-01/numeric_transformer-alpha-11",
+    "2024-01-01/random_qwen-joint-11",
+    "2024-01-01/pretrained_qwen-joint-11"
+  ],
+  "completed_runs": [
+    "2024-01-01/mean-joint-11",
+    "2024-01-01/ridge-joint-11",
+    "2024-01-01/numeric_mlp-joint-11",
+    "2024-01-01/numeric_transformer-joint-11",
+    "2024-01-01/numeric_transformer-market-11",
+    "2024-01-01/numeric_transformer-alpha-11",
+    "2024-01-01/random_qwen-joint-11",
+    "2024-01-01/pretrained_qwen-joint-11"
+  ],
+  "failures": [],
+  "status": "complete",
+  "gpu_hours_consumed": 0.07081787080527781
+}

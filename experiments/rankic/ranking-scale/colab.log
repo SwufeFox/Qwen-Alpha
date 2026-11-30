@@ -1,0 +1,45 @@
+[qwen-ranking] Preparing the pinned project and numerical dependencies
+test_future_changes_leave_past_ranks_and_masks_frozen (test_ranking_catalog.RankingCatalogueTests.test_future_changes_leave_past_ranks_and_masks_frozen) ... ok
+test_populated_window_scores_use_average_cross_sectional_ranks (test_ranking_catalog.RankingCatalogueTests.test_populated_window_scores_use_average_cross_sectional_ranks) ... ok
+test_prepare_preserves_original_signals_and_labels (test_ranking_catalog.RankingCatalogueTests.test_prepare_preserves_original_signals_and_labels) ... ok
+test_strict_trailing_inputs_membership_and_division_floor (test_ranking_catalog.RankingCatalogueTests.test_strict_trailing_inputs_membership_and_division_floor) ... ok
+test_study_accepts_extended_metadata_and_rejects_changed_original_coordinates (test_ranking_catalog.RankingCatalogueTests.test_study_accepts_extended_metadata_and_rejects_changed_original_coordinates) ... ok
+test_sample_order_shared_rank_support_and_time_causality (test_ranking_models.ContextualFeatures.test_sample_order_shared_rank_support_and_time_causality) ... ok
+test_fit_contract_with_fixed_optimizer_outputs (test_ranking_models.PairwiseObjective.test_fit_contract_with_fixed_optimizer_outputs) ... ok
+test_reports_optimizer_failure_and_nonfinite_success (test_ranking_models.PairwiseObjective.test_reports_optimizer_failure_and_nonfinite_success) ... ok
+test_signed_loss_and_gradient_match_explicit_pairs (test_ranking_models.PairwiseObjective.test_signed_loss_and_gradient_match_explicit_pairs) ... ok
+test_excludes_ties_and_weights_each_informative_date_equally (test_ranking_models.TrainingPairs.test_excludes_ties_and_weights_each_informative_date_equally) ... ok
+test_reports_eval_factor_without_train_history (test_ranking_models.TrainingPairs.test_reports_eval_factor_without_train_history) ... ok
+test_requires_an_informative_training_date (test_ranking_models.TrainingPairs.test_requires_an_informative_training_date) ... ok
+test_requires_unique_dates_and_candidates (test_ranking_models.TrainingPairs.test_requires_unique_dates_and_candidates) ... ok
+test_budget_comparisons_reject_shifted_evaluation_dates (test_ranking_scale.RankingScaleTests.test_budget_comparisons_reject_shifted_evaluation_dates) ... ok
+test_scale_gain_accounts_for_baseline_learning_and_every_sampling_offset (test_ranking_scale.RankingScaleTests.test_scale_gain_accounts_for_baseline_learning_and_every_sampling_offset) ... ok
+test_smaller_budgets_cover_original_span_without_using_earlier_dates (test_ranking_scale.RankingScaleTests.test_smaller_budgets_cover_original_span_without_using_earlier_dates) ... ok
+test_missing_label_drops_the_date_instead_of_the_candidate (test_ranking_study.CandidateRankingStudy.test_missing_label_drops_the_date_instead_of_the_candidate) ... ok
+test_paired_rankic_improvement_uses_only_matched_daily_sets (test_ranking_study.CandidateRankingStudy.test_paired_rankic_improvement_uses_only_matched_daily_sets) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.658s
+
+OK
+[qwen-ranking] Fold 2023-01-01: 359 original and 573 extended train days, 359 evaluation days
+[qwen-ranking] Fitted 2023-01-01 quarter/0 on 90 days
+[qwen-ranking] Fitted 2023-01-01 quarter/1 on 90 days
+[qwen-ranking] Fitted 2023-01-01 quarter/2 on 90 days
+[qwen-ranking] Fitted 2023-01-01 quarter/3 on 89 days
+[qwen-ranking] Fitted 2023-01-01 half/0 on 180 days
+[qwen-ranking] Fitted 2023-01-01 half/1 on 179 days
+[qwen-ranking] Fitted 2023-01-01 original/0 on 359 days
+[qwen-ranking] Fitted 2023-01-01 extended/0 on 573 days
+[qwen-ranking] Fold 2024-01-01: 724 original and 938 extended train days, 572 evaluation days
+[qwen-ranking] Fitted 2024-01-01 quarter/0 on 181 days
+[qwen-ranking] Fitted 2024-01-01 quarter/1 on 181 days
+[qwen-ranking] Fitted 2024-01-01 quarter/2 on 181 days
+[qwen-ranking] Fitted 2024-01-01 quarter/3 on 181 days
+[qwen-ranking] Fitted 2024-01-01 half/0 on 362 days
+[qwen-ranking] Fitted 2024-01-01 half/1 on 362 days
+[qwen-ranking] Fitted 2024-01-01 original/0 on 724 days
+[qwen-ranking] Fitted 2024-01-01 extended/0 on 938 days
+[qwen-ranking] Complete: 16 fits across 931 paired dates
+[qwen-ranking] Archive ready
+[colab] Downloaded 'content/rankic-colab-ranking-scale-study-results.zip' to 'E:\Temp\qwen-colab-experiment-v02zxr5o\rankic-colab-ranking-scale-study-results.zip'

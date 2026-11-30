@@ -1,0 +1,9 @@
+fold,scope,model,view,status,mae,n_rows,n_dates,n_seeds,seed_mae_sd,reason
+2024-01-01,seen,mean,joint,ok,0.17860870659067588,140,28,1,,
+2024-01-01,seen,numeric_mlp,joint,ok,0.18440263377685495,140,28,1,,
+2024-01-01,seen,numeric_transformer,alpha,ok,0.1774772275829621,140,28,1,,
+2024-01-01,seen,numeric_transformer,joint,ok,0.1766310608072672,140,28,1,,
+2024-01-01,seen,numeric_transformer,market,ok,0.17807892486369906,140,28,1,,
+2024-01-01,seen,pretrained_qwen,joint,ok,0.18029386526322919,140,28,1,,
+2024-01-01,seen,random_qwen,joint,ok,0.1710282242249897,140,28,1,,
+2024-01-01,seen,ridge,joint,ok,0.1936293229953577,140,28,1,,

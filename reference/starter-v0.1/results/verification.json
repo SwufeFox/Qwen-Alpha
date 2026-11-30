@@ -1,0 +1,36 @@
+{
+  "scope": "CPU engineering checks only; no pretrained weights or real markets",
+  "date": "2026-11-30 Asia/Shanghai",
+  "python": "3.12.14",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.51.3",
+    "huggingface-hub": "0.36.2",
+    "tokenizers": "0.21.4",
+    "safetensors": "0.8.0"
+  },
+  "tests_exit_code": 0,
+  "test_count": 10,
+  "skipped": 0,
+  "default_encoder_parameters": {
+    "total": 585856,
+    "trainable": 585856
+  },
+  "default_numeric_parameters": {
+    "total": 602626,
+    "trainable": 602626
+  },
+  "projector_to_qwen_1024": 1181696,
+  "classifier_head_1024_to_2": 2050,
+  "qwen_pretrained_tested": false,
+  "gpu_tested": false,
+  "random_tiny_qwen": {
+    "hidden_size": 64,
+    "layers": 2,
+    "heads": 4,
+    "head_dim": 16,
+    "kv_heads": 2,
+    "vocab_size": 128
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.1",
+  "status": "proposed_not_an_implemented_market_loader",
+  "event_record_required": [
+    "asset_id",
+    "field",
+    "interval_start",
+    "interval_end",
+    "available_at",
+    "value",
+    "unit",
+    "revision_id",
+    "source_hash"
+  ],
+  "time_standard": "UTC; decision indices are aligned interval endpoints, not vendor date labels",
+  "asof_selection": "For each economic record, choose the latest revision available at or before the decision cutoff. Do not use a final revised snapshot as a historical vintage without evidence.",
+  "tensor_contract": {
+    "market": "[batch,time,asset,feature] float",
+    "observed": "same shape boolean",
+    "alpha": "[batch,time,asset] float",
+    "alpha_observed": "same shape boolean"
+  },
+  "defaults": {
+    "time": 64,
+    "assets": 32,
+    "features": 8,
+    "patch": 8,
+    "width": 128,
+    "latents": 32
+  },
+  "channels_proposed": [
+    {
+      "name": "r1",
+      "definition": "log(P[t] / P[t-1])"
+    },
+    {
+      "name": "r5",
+      "definition": "log(P[t] / P[t-5])"
+    },
+    {
+      "name": "r20",
+      "definition": "log(P[t] / P[t-20])"
+    },
+    {
+      "name": "vol20",
+      "definition": "standard deviation of last 20 one-step log returns; ddof frozen before testing"
+    },
+    {
+      "name": "drawdown20",
+      "definition": "P[t] / max(P[s] for s in t-19,...,t inclusive) - 1"
+    },
+    {
+      "name": "market_r1",
+      "definition": "equal-weight average r1 of point-in-time eligible assets"
+    },
+    {
+      "name": "relative_r1",
+      "definition": "r1 minus market_r1"
+    },
+    {
+      "name": "cross_section_rank_r1",
+      "definition": "(average_rank(r1)-1)/(n-1) over the n eligible assets; n<2 is missing"
+    }
+  ],
+  "warmup": "Additional raw history must cover every rolling feature and candidate expression before the first modeled timestamp; absence stays masked.",
+  "normalization": "Fit channel scales and any clipping thresholds on the training fold only; retain economically relevant scale features.",
+  "missing_values": "Canonicalize with where(observed and finite, value, 0); preserve mask. NaN multiplied by zero is not a valid sanitizer.",
+  "source_note": "Coin Metrics daily PriceUSD uses interval-start labels for closing values at the next midnight UTC. Availability is a separate timestamp and historical vintages are not certified by the current CSV.",
+  "source_urls": [
+    "https://coverage.coinmetrics.io/asset-metrics/PriceUSD",
+    "https://github.com/coinmetrics/docs-website/blob/master/market-data/market-data-faqs.md"
+  ],
+  "future_return_target": "Spearman across eligible assets of A[j,t,i] and log(P[i,t+6]/P[i,t+1]); use actual label availability.",
+  "prohibited_shortcuts": [
+    "future-fitted scaling",
+    "test-period survivor universe",
+    "same-backtest metrics as predictors of same-backtest success",
+    "post-holdout factor orientation",
+    "silently filling invalid RankIC with zero"
+  ],
+  "event_time_mapping": "For daily interval measurements, event_time equals the aligned interval_end. Preserve interval_start as vendor indexing metadata. available_at is a separate knowledge timestamp."
+}

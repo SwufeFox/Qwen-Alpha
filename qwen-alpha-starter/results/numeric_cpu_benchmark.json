@@ -1,0 +1,38 @@
+{
+  "scope": "measured training steps, resident synthetic batch, excludes I/O and eval",
+  "args": {
+    "mode": "numeric",
+    "model": "Qwen/Qwen3-0.6B",
+    "revision": null,
+    "allow_download": false,
+    "checkpointing": false,
+    "device": "cpu",
+    "task": "xor",
+    "ablate": "none",
+    "seed": 11,
+    "steps": 100,
+    "batch_size": 4,
+    "eval_samples": 512,
+    "window": 64,
+    "assets": 32,
+    "features": 8,
+    "patch": 8,
+    "width": 128,
+    "latents": 32,
+    "lr": 0.001,
+    "output": "results/numeric_cpu_benchmark.json",
+    "threads": 2,
+    "warmup": 3,
+    "measure": 10
+  },
+  "parameters": {
+    "total": 602626,
+    "trainable": 602626
+  },
+  "seconds_per_step": 0.07554668069999479,
+  "samples_per_second": 52.94739574177315,
+  "peak_allocated_bytes": null,
+  "peak_reserved_bytes": null,
+  "device_name": "CPU",
+  "torch": "2.7.1+cpu"
+}

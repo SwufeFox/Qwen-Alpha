@@ -1,0 +1,3 @@
+# Frozen inputs, source snapshots, and results retain their original line endings.
+* -text
+*.pdf binary

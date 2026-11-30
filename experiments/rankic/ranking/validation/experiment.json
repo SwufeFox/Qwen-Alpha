@@ -1,0 +1,153 @@
+{
+  "phase": "validation",
+  "claim_scope": "exploratory, reused validation periods",
+  "code_sha256": "255d4fdac5a2dc38d07716251f54ae802c105934c3a54c81226548ccceea098a",
+  "parent_code_sha256": "3bf2efefe78491167085c70ddc14e0d1ffebe49bf610f8fa7e1d3e1db838937f",
+  "factor_inventory_sha256": "49613cdf080017c584bfce3e255ce878fee0b978e3bc7db08861eb7d043929c1",
+  "methods": [
+    "factor_train_median",
+    "static_pairwise",
+    "context_intercept",
+    "context_pairwise"
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "device": "cpu"
+  },
+  "config": {
+    "data": {
+      "start": "2022-01-01",
+      "end": "2026-05-20",
+      "assets": [
+        "btc",
+        "eth",
+        "ltc",
+        "xrp",
+        "bch",
+        "etc",
+        "xmr",
+        "zec",
+        "dash",
+        "doge",
+        "ada",
+        "xlm",
+        "eos",
+        "xtz",
+        "link",
+        "dcr",
+        "dot",
+        "uni",
+        "aave",
+        "dgb",
+        "neo",
+        "zrx",
+        "algo",
+        "sushi",
+        "trx",
+        "yfi",
+        "bat",
+        "comp",
+        "mkr",
+        "icp",
+        "crv",
+        "snx"
+      ],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "test_start": "2025-08-01",
+      "holdout_families": [
+        "drawdown"
+      ],
+      "gap_days": 0,
+      "max_train_dates": null,
+      "max_eval_dates": null
+    },
+    "encoder": {
+      "window": 64,
+      "patch": 8,
+      "width": 128,
+      "heads": 4,
+      "temporal_layers": 2,
+      "latents": 32
+    },
+    "training": {
+      "epochs": 4,
+      "holdout_epochs": 5,
+      "patience": 2,
+      "microbatch": 2,
+      "batch_size": 32,
+      "learning_rate": 0.0003,
+      "projector_lr": 0.001,
+      "weight_decay": 0.01,
+      "huber_delta": 0.1,
+      "ridge_penalty": 10.0,
+      "checkpointing": true,
+      "gpu_hours": 20.0,
+      "save_checkpoints": true
+    },
+    "inference": {
+      "block_length": 20,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    },
+    "qwen": {
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "text": {
+      "small_window": 16,
+      "small_assets": 4,
+      "decimals": 2,
+      "max_full_tokens": 8192
+    },
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "methods": [
+      [
+        "mean",
+        "joint"
+      ],
+      [
+        "ridge",
+        "joint"
+      ],
+      [
+        "numeric_mlp",
+        "joint"
+      ],
+      [
+        "numeric_transformer",
+        "joint"
+      ],
+      [
+        "numeric_transformer",
+        "market"
+      ],
+      [
+        "numeric_transformer",
+        "alpha"
+      ]
+    ]
+  },
+  "top_k": 3,
+  "ridge_penalty": 0.005,
+  "decision_eligibility": "A candidate needs a complete, nonconstant signal over the fixed universe at decision time. Drawdown-family candidates are reserved and excluded.",
+  "label_coverage": "Score a date only when all decision-eligible candidates have mature forward IC targets on the full fixed universe. Report dropped dates by boundary and reason.",
+  "rank_ties": "Sort by descending score and then by ascending candidate name. Skip exact target ties in pairwise training.",
+  "comparison_gate": "Both fold improvements above zero and pooled 95% paired-date-block CI lower bound above zero with adequate blocks."
+}

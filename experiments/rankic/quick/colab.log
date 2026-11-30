@@ -1,0 +1,1353 @@
+[colab] Creating session 'qwen-alpha-quick-c2d733'...
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:534 in _make_request                                         │
+│                                                                             │
+│    531 │   │                                                                │
+│    532 │   │   # Receive the response from the server                       │
+│    533 │   │   try:                                                         │
+│ >  534 │   │   │   response = conn.getresponse()                            │
+│    535 │   │   except (BaseSSLError, OSError) as e:                         │
+│    536 │   │   │   self._raise_timeout(err=e, url=url,                      │
+│        timeout_value=read_timeout)                                          │
+│    537 │   │   │   raise                                                    │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nection.py:571 in getresponse                                               │
+│                                                                             │
+│    568 │   │   _shutdown = getattr(self.sock, "shutdown", None)             │
+│    569 │   │                                                                │
+│    570 │   │   # Get the response from http.client.HTTPConnection           │
+│ >  571 │   │   httplib_response = super().getresponse()                     │
+│    572 │   │                                                                │
+│    573 │   │   try:                                                         │
+│    574 │   │   │   assert_header_parsing(httplib_response.msg)              │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\http\client.py:1459 in getresponse                           │
+│                                                                             │
+│   1456 │   │                                                                │
+│   1457 │   │   try:                                                         │
+│   1458 │   │   │   try:                                                     │
+│ > 1459 │   │   │   │   response.begin()                                     │
+│   1460 │   │   │   except ConnectionError:                                  │
+│   1461 │   │   │   │   self.close()                                         │
+│   1462 │   │   │   │   raise                                                │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\http\client.py:336 in begin                                  │
+│                                                                             │
+│    333 │   │                                                                │
+│    334 │   │   # read until we get a non-100 response                       │
+│    335 │   │   while True:                                                  │
+│ >  336 │   │   │   version, status, reason = self._read_status()            │
+│    337 │   │   │   if status != CONTINUE:                                   │
+│    338 │   │   │   │   break                                                │
+│    339 │   │   │   # skip the header from the 100 response                  │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\http\client.py:297 in _read_status                           │
+│                                                                             │
+│    294 │   │   self.will_close = _UNKNOWN      # conn will close at end of  │
+│        response                                                             │
+│    295 │                                                                    │
+│    296 │   def _read_status(self):                                          │
+│ >  297 │   │   line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")     │
+│    298 │   │   if len(line) > _MAXLINE:                                     │
+│    299 │   │   │   raise LineTooLong("status line")                         │
+│    300 │   │   if self.debuglevel > 0:                                      │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\socket.py:723 in readinto                                    │
+│                                                                             │
+│   720 │   │   if self._timeout_occurred:                                    │
+│   721 │   │   │   raise OSError("cannot read from timed out object")        │
+│   722 │   │   try:                                                          │
+│ > 723 │   │   │   return self._sock.recv_into(b)                            │
+│   724 │   │   except timeout:                                               │
+│   725 │   │   │   self._timeout_occurred = True                             │
+│   726 │   │   │   raise                                                     │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1304 in recv_into                                     │
+│                                                                             │
+│   1301 │   │   │   │   raise ValueError(                                    │
+│   1302 │   │   │   │     "non-zero flags not allowed in calls to            │
+│        recv_into() on %s" %                                                 │
+│   1303 │   │   │   │     self.__class__)                                    │
+│ > 1304 │   │   │   return self.read(nbytes, buffer)                         │
+│   1305 │   │   else:                                                        │
+│   1306 │   │   │   return super().recv_into(buffer, nbytes, flags)          │
+│   1307                                                                      │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1138 in read                                          │
+│                                                                             │
+│   1135 │   │   │   raise ValueError("Read on closed or unwrapped SSL        │
+│        socket.")                                                            │
+│   1136 │   │   try:                                                         │
+│   1137 │   │   │   if buffer is not None:                                   │
+│ > 1138 │   │   │   │   return self._sslobj.read(len, buffer)                │
+│   1139 │   │   │   else:                                                    │
+│   1140 │   │   │   │   return self._sslobj.read(len)                        │
+│   1141 │   │   except SSLError as x:                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\adapters.py: │
+│ 696 in send                                                                 │
+│                                                                             │
+│   693 │   │   │   resolved_timeout = TimeoutSauce(connect=timeout,          │
+│       read=timeout)                                                         │
+│   694 │   │                                                                 │
+│   695 │   │   try:                                                          │
+│ > 696 │   │   │   resp = conn.urlopen(                                      │
+│   697 │   │   │   │   method=request.method,                                │
+│   698 │   │   │   │   url=url,                                              │
+│   699 │   │   │   │   body=request.body,  # type: ignore[arg-type]  #       │
+│       urllib3 stubs don't accept Iterable[bytes | str]                      │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:841 in urlopen                                               │
+│                                                                             │
+│    838 │   │   │   elif isinstance(new_e, (OSError, HTTPException)):        │
+│    839 │   │   │   │   new_e = ProtocolError("Connection aborted.", new_e)  │
+│    840 │   │   │                                                            │
+│ >  841 │   │   │   retries = retries.increment(                             │
+│    842 │   │   │   │   method, url, error=new_e, _pool=self,                │
+│        _stacktrace=sys.exc_info()[2]                                        │
+│    843 │   │   │   )                                                        │
+│    844 │   │   │   retries.sleep()                                          │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\retry.py:490 in increment                                                 │
+│                                                                             │
+│   487 │   │   elif error and self._is_read_error(error):                    │
+│   488 │   │   │   # Read retry?                                             │
+│   489 │   │   │   if read is False or method is None or not                 │
+│       self._is_method_retryable(method):                                    │
+│ > 490 │   │   │   │   raise reraise(type(error), error, _stacktrace)        │
+│   491 │   │   │   elif read is not None:                                    │
+│   492 │   │   │   │   read -= 1                                             │
+│   493                                                                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\util.py:39 in reraise                                                     │
+│                                                                             │
+│   36 │   try:                                                               │
+│   37 │   │   if value.__traceback__ is not tb:                              │
+│   38 │   │   │   raise value.with_traceback(tb)                             │
+│ > 39 │   │   raise value                                                    │
+│   40 │   finally:                                                           │
+│   41 │   │   value = None  # type: ignore[assignment]                       │
+│   42 │   │   tb = None                                                      │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:787 in urlopen                                               │
+│                                                                             │
+│    784 │   │   │   response_conn = conn if not release_conn else None       │
+│    785 │   │   │                                                            │
+│    786 │   │   │   # Make the request on the HTTPConnection object          │
+│ >  787 │   │   │   response = self._make_request(                           │
+│    788 │   │   │   │   conn,                                                │
+│    789 │   │   │   │   method,                                              │
+│    790 │   │   │   │   url,                                                 │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:536 in _make_request                                         │
+│                                                                             │
+│    533 │   │   try:                                                         │
+│    534 │   │   │   response = conn.getresponse()                            │
+│    535 │   │   except (BaseSSLError, OSError) as e:                         │
+│ >  536 │   │   │   self._raise_timeout(err=e, url=url,                      │
+│        timeout_value=read_timeout)                                          │
+│    537 │   │   │   raise                                                    │
+│    538 │   │                                                                │
+│    539 │   │   # Set properties that are used by the pooling layer.         │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:367 in _raise_timeout                                        │
+│                                                                             │
+│    364 │   │   """Is the error actually a timeout? Will raise a ReadTimeout │
+│        or pass"""                                                           │
+│    365 │   │                                                                │
+│    366 │   │   if isinstance(err, SocketTimeout):                           │
+│ >  367 │   │   │   raise ReadTimeoutError(                                  │
+│    368 │   │   │   │   self, url, f"Read timed out. (read                   │
+│        timeout={timeout_value})"                                            │
+│    369 │   │   │   ) from err                                               │
+│    370                                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+ReadTimeoutError: HTTPSConnectionPool(host='colab.research.google.com', 
+port=443): Read timed out. (read timeout=55.0)
+
+During handling of the above exception, another exception occurred:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\commands\se │
+│ ssion.py:167 in new                                                         │
+│                                                                             │
+│   164 │                                                                     │
+│   165 │   typer.echo(f"[colab] Creating session '{name}'...")               │
+│   166 │   try:                                                              │
+│ > 167 │   │   res = state.client.assign(                                    │
+│   168 │   │   │   uuid.uuid4(), variant=variant, accelerator=accelerator,   │
+│       shape=shape                                                           │
+│   169 │   │   )                                                             │
+│   170 │   except TooManyAssignmentsError:                                   │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\client.py:2 │
+│ 89 in assign                                                                │
+│                                                                             │
+│   286 │   │   backoff = max(0.0, float(os.getenv("COLAB_CLI_RETRY_BACKOFF", │
+│       "10")))                                                               │
+│   287 │   │   for attempt in range(retries + 1):                            │
+│   288 │   │   │   try:                                                      │
+│ > 289 │   │   │   │   res = self._post_assignment(                          │
+│   290 │   │   │   │   │   notebook_hash, assignment.token, variant,         │
+│       accelerator, shape                                                    │
+│   291 │   │   │   │   )                                                     │
+│   292 │   │   │   │   break                                                 │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\client.py:3 │
+│ 58 in _post_assignment                                                      │
+│                                                                             │
+│   355 │   ) -> PostAssignmentResponse:                                      │
+│   356 │   │   url = self._build_assign_url(notebook_hash, variant,          │
+│       accelerator, shape)                                                   │
+│   357 │   │   headers = {COLAB_XSRF_TOKEN_HEADER["key"]: xsrf_token}        │
+│ > 358 │   │   return self._issue_request(                                   │
+│   359 │   │   │   url, method="POST", headers=headers,                      │
+│       schema=PostAssignmentResponse                                         │
+│   360 │   │   )                                                             │
+│   361                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\client.py:2 │
+│ 29 in _issue_request                                                        │
+│                                                                             │
+│   226 │   │   self.logger.debug(f"Request: {method} {endpoint}")            │
+│   227 │   │   self.logger.debug(f"Params: {params}")                        │
+│   228 │   │                                                                 │
+│ > 229 │   │   response = self.session.request(                              │
+│   230 │   │   │   method, endpoint, headers=request_headers, params=params, │
+│       **kwargs                                                              │
+│   231 │   │   )                                                             │
+│   232                                                                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\google\auth │
+│ \transport\requests.py:629 in request                                       │
+│                                                                             │
+│   626 │   │                                                                 │
+│   627 │   │   with TimeoutGuard(remaining_time) as guard:                   │
+│   628 │   │   │   _helpers.request_log(_LOGGER, method, url, data, headers) │
+│ > 629 │   │   │   response = super(AuthorizedSession, self).request(        │
+│   630 │   │   │   │   method,                                               │
+│   631 │   │   │   │   url,                                                  │
+│   632 │   │   │   │   data=data,                                            │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\sessions.py: │
+│ 651 in request                                                              │
+│                                                                             │
+│   648 │   │   │   "allow_redirects": allow_redirects,                       │
+│   649 │   │   }                                                             │
+│   650 │   │   send_kwargs.update(settings)                                  │
+│ > 651 │   │   resp = self.send(prep, **send_kwargs)                         │
+│   652 │   │                                                                 │
+│   653 │   │   return resp                                                   │
+│   654                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\sessions.py: │
+│ 784 in send                                                                 │
+│                                                                             │
+│   781 │   │   start = preferred_clock()                                     │
+│   782 │   │                                                                 │
+│   783 │   │   # Send the request                                            │
+│ > 784 │   │   r = adapter.send(request, **kwargs)                           │
+│   785 │   │                                                                 │
+│   786 │   │   # Total elapsed time of the request (approximately)           │
+│   787 │   │   elapsed = preferred_clock() - start                           │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\adapters.py: │
+│ 742 in send                                                                 │
+│                                                                             │
+│   739 │   │   │   │   # This branch is for urllib3 versions earlier than    │
+│       v1.22                                                                 │
+│   740 │   │   │   │   raise SSLError(e, request=request)                    │
+│   741 │   │   │   elif isinstance(e, ReadTimeoutError):                     │
+│ > 742 │   │   │   │   raise ReadTimeout(e, request=request)                 │
+│   743 │   │   │   elif isinstance(e, _InvalidHeader):                       │
+│   744 │   │   │   │   raise InvalidHeader(e, request=request)               │
+│   745 │   │   │   else:                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+ReadTimeout: HTTPSConnectionPool(host='colab.research.google.com', port=443): 
+Read timed out. (read timeout=55.0)
+Run issue: SSLError
+CLI L4: Colab did not assign the requested L4.
+Final CLI attempt: L4 allocation did not complete (ColabRequestError HTTP 503).
+G4 run: G4 was not allocated (ColabRequestError HTTP 503).
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:773 in urlopen                                               │
+│                                                                             │
+│    770 │   │   │   # Is this a closed/new connection that requires CONNECT  │
+│        tunnelling?                                                          │
+│    771 │   │   │   if self.proxy is not None and http_tunnel_required and   │
+│        conn.is_closed:                                                      │
+│    772 │   │   │   │   try:                                                 │
+│ >  773 │   │   │   │   │   self._prepare_proxy(conn)                        │
+│    774 │   │   │   │   except (BaseSSLError, OSError, SocketTimeout) as e:  │
+│    775 │   │   │   │   │   self._raise_timeout(                             │
+│    776 │   │   │   │   │   │   err=e, url=self.proxy.url,                   │
+│        timeout_value=conn.timeout                                           │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:1042 in _prepare_proxy                                       │
+│                                                                             │
+│   1039 │   │   │   port=self.port,                                          │
+│   1040 │   │   │   headers=self.proxy_headers,                              │
+│   1041 │   │   )                                                            │
+│ > 1042 │   │   conn.connect()                                               │
+│   1043 │                                                                    │
+│   1044 │   def _new_conn(self) -> BaseHTTPSConnection:                      │
+│   1045 │   │   """                                                          │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nection.py:796 in connect                                                   │
+│                                                                             │
+│    793 │   │   │   # Remove trailing '.' from fqdn hostnames to allow       │
+│        certificate validation                                               │
+│    794 │   │   │   server_hostname_rm_dot = server_hostname.rstrip(".")     │
+│    795 │   │   │                                                            │
+│ >  796 │   │   │   sock_and_verified = _ssl_wrap_socket_and_match_hostname( │
+│    797 │   │   │   │   sock=sock,                                           │
+│    798 │   │   │   │   cert_reqs=self.cert_reqs,                            │
+│    799 │   │   │   │   ssl_version=self.ssl_version,                        │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nection.py:975 in _ssl_wrap_socket_and_match_hostname                       │
+│                                                                             │
+│    972 │   │   if is_ipaddress(normalized):                                 │
+│    973 │   │   │   server_hostname = normalized                             │
+│    974 │                                                                    │
+│ >  975 │   ssl_sock = ssl_wrap_socket(                                      │
+│    976 │   │   sock=sock,                                                   │
+│    977 │   │   keyfile=key_file,                                            │
+│    978 │   │   certfile=cert_file,                                          │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\ssl_.py:483 in ssl_wrap_socket                                            │
+│                                                                             │
+│   480 │                                                                     │
+│   481 │   context.set_alpn_protocols(ALPN_PROTOCOLS)                        │
+│   482 │                                                                     │
+│ > 483 │   ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls,       │
+│       server_hostname)                                                      │
+│   484 │   return ssl_sock                                                   │
+│   485                                                                       │
+│   486                                                                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\ssl_.py:527 in _ssl_wrap_socket_impl                                      │
+│                                                                             │
+│   524 │   │                                                                 │
+│       SSLTransport._validate_ssl_context_for_tls_in_tls(ssl_context)        │
+│   525 │   │   return SSLTransport(sock, ssl_context, server_hostname)       │
+│   526 │                                                                     │
+│ > 527 │   return ssl_context.wrap_socket(sock,                              │
+│       server_hostname=server_hostname)                                      │
+│   528                                                                       │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:455 in wrap_socket                                    │
+│                                                                             │
+│    452 │   │   │   │   │   server_hostname=None, session=None):             │
+│    453 │   │   # SSLSocket class handles server_hostname encoding before it │
+│        calls                                                                │
+│    454 │   │   # ctx._wrap_socket()                                         │
+│ >  455 │   │   return self.sslsocket_class._create(                         │
+│    456 │   │   │   sock=sock,                                               │
+│    457 │   │   │   server_side=server_side,                                 │
+│    458 │   │   │   do_handshake_on_connect=do_handshake_on_connect,         │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1076 in _create                                       │
+│                                                                             │
+│   1073 │   │   │   │   │   if timeout == 0.0:                               │
+│   1074 │   │   │   │   │   │   # non-blocking                               │
+│   1075 │   │   │   │   │   │   raise ValueError("do_handshake_on_connect    │
+│        should not be specified for non-blocking sockets")                   │
+│ > 1076 │   │   │   │   │   self.do_handshake()                              │
+│   1077 │   │   except:                                                      │
+│   1078 │   │   │   try:                                                     │
+│   1079 │   │   │   │   self.close()                                         │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1372 in do_handshake                                  │
+│                                                                             │
+│   1369 │   │   try:                                                         │
+│   1370 │   │   │   if timeout == 0.0 and block:                             │
+│   1371 │   │   │   │   self.settimeout(None)                                │
+│ > 1372 │   │   │   self._sslobj.do_handshake()                              │
+│   1373 │   │   finally:                                                     │
+│   1374 │   │   │   self.settimeout(timeout)                                 │
+│   1375                                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+ConnectionAbortedError: [WinError 10053] 
+你的主机中的软件中止了一个已建立的连接。
+
+During handling of the above exception, another exception occurred:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\adapters.py: │
+│ 696 in send                                                                 │
+│                                                                             │
+│   693 │   │   │   resolved_timeout = TimeoutSauce(connect=timeout,          │
+│       read=timeout)                                                         │
+│   694 │   │                                                                 │
+│   695 │   │   try:                                                          │
+│ > 696 │   │   │   resp = conn.urlopen(                                      │
+│   697 │   │   │   │   method=request.method,                                │
+│   698 │   │   │   │   url=url,                                              │
+│   699 │   │   │   │   body=request.body,  # type: ignore[arg-type]  #       │
+│       urllib3 stubs don't accept Iterable[bytes | str]                      │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:841 in urlopen                                               │
+│                                                                             │
+│    838 │   │   │   elif isinstance(new_e, (OSError, HTTPException)):        │
+│    839 │   │   │   │   new_e = ProtocolError("Connection aborted.", new_e)  │
+│    840 │   │   │                                                            │
+│ >  841 │   │   │   retries = retries.increment(                             │
+│    842 │   │   │   │   method, url, error=new_e, _pool=self,                │
+│        _stacktrace=sys.exc_info()[2]                                        │
+│    843 │   │   │   )                                                        │
+│    844 │   │   │   retries.sleep()                                          │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\retry.py:490 in increment                                                 │
+│                                                                             │
+│   487 │   │   elif error and self._is_read_error(error):                    │
+│   488 │   │   │   # Read retry?                                             │
+│   489 │   │   │   if read is False or method is None or not                 │
+│       self._is_method_retryable(method):                                    │
+│ > 490 │   │   │   │   raise reraise(type(error), error, _stacktrace)        │
+│   491 │   │   │   elif read is not None:                                    │
+│   492 │   │   │   │   read -= 1                                             │
+│   493                                                                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\util.py:38 in reraise                                                     │
+│                                                                             │
+│   35 ) -> typing.NoReturn:                                                  │
+│   36 │   try:                                                               │
+│   37 │   │   if value.__traceback__ is not tb:                              │
+│ > 38 │   │   │   raise value.with_traceback(tb)                             │
+│   39 │   │   raise value                                                    │
+│   40 │   finally:                                                           │
+│   41 │   │   value = None  # type: ignore[assignment]                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:773 in urlopen                                               │
+│                                                                             │
+│    770 │   │   │   # Is this a closed/new connection that requires CONNECT  │
+│        tunnelling?                                                          │
+│    771 │   │   │   if self.proxy is not None and http_tunnel_required and   │
+│        conn.is_closed:                                                      │
+│    772 │   │   │   │   try:                                                 │
+│ >  773 │   │   │   │   │   self._prepare_proxy(conn)                        │
+│    774 │   │   │   │   except (BaseSSLError, OSError, SocketTimeout) as e:  │
+│    775 │   │   │   │   │   self._raise_timeout(                             │
+│    776 │   │   │   │   │   │   err=e, url=self.proxy.url,                   │
+│        timeout_value=conn.timeout                                           │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:1042 in _prepare_proxy                                       │
+│                                                                             │
+│   1039 │   │   │   port=self.port,                                          │
+│   1040 │   │   │   headers=self.proxy_headers,                              │
+│   1041 │   │   )                                                            │
+│ > 1042 │   │   conn.connect()                                               │
+│   1043 │                                                                    │
+│   1044 │   def _new_conn(self) -> BaseHTTPSConnection:                      │
+│   1045 │   │   """                                                          │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nection.py:796 in connect                                                   │
+│                                                                             │
+│    793 │   │   │   # Remove trailing '.' from fqdn hostnames to allow       │
+│        certificate validation                                               │
+│    794 │   │   │   server_hostname_rm_dot = server_hostname.rstrip(".")     │
+│    795 │   │   │                                                            │
+│ >  796 │   │   │   sock_and_verified = _ssl_wrap_socket_and_match_hostname( │
+│    797 │   │   │   │   sock=sock,                                           │
+│    798 │   │   │   │   cert_reqs=self.cert_reqs,                            │
+│    799 │   │   │   │   ssl_version=self.ssl_version,                        │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nection.py:975 in _ssl_wrap_socket_and_match_hostname                       │
+│                                                                             │
+│    972 │   │   if is_ipaddress(normalized):                                 │
+│    973 │   │   │   server_hostname = normalized                             │
+│    974 │                                                                    │
+│ >  975 │   ssl_sock = ssl_wrap_socket(                                      │
+│    976 │   │   sock=sock,                                                   │
+│    977 │   │   keyfile=key_file,                                            │
+│    978 │   │   certfile=cert_file,                                          │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\ssl_.py:483 in ssl_wrap_socket                                            │
+│                                                                             │
+│   480 │                                                                     │
+│   481 │   context.set_alpn_protocols(ALPN_PROTOCOLS)                        │
+│   482 │                                                                     │
+│ > 483 │   ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls,       │
+│       server_hostname)                                                      │
+│   484 │   return ssl_sock                                                   │
+│   485                                                                       │
+│   486                                                                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\ssl_.py:527 in _ssl_wrap_socket_impl                                      │
+│                                                                             │
+│   524 │   │                                                                 │
+│       SSLTransport._validate_ssl_context_for_tls_in_tls(ssl_context)        │
+│   525 │   │   return SSLTransport(sock, ssl_context, server_hostname)       │
+│   526 │                                                                     │
+│ > 527 │   return ssl_context.wrap_socket(sock,                              │
+│       server_hostname=server_hostname)                                      │
+│   528                                                                       │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:455 in wrap_socket                                    │
+│                                                                             │
+│    452 │   │   │   │   │   server_hostname=None, session=None):             │
+│    453 │   │   # SSLSocket class handles server_hostname encoding before it │
+│        calls                                                                │
+│    454 │   │   # ctx._wrap_socket()                                         │
+│ >  455 │   │   return self.sslsocket_class._create(                         │
+│    456 │   │   │   sock=sock,                                               │
+│    457 │   │   │   server_side=server_side,                                 │
+│    458 │   │   │   do_handshake_on_connect=do_handshake_on_connect,         │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1076 in _create                                       │
+│                                                                             │
+│   1073 │   │   │   │   │   if timeout == 0.0:                               │
+│   1074 │   │   │   │   │   │   # non-blocking                               │
+│   1075 │   │   │   │   │   │   raise ValueError("do_handshake_on_connect    │
+│        should not be specified for non-blocking sockets")                   │
+│ > 1076 │   │   │   │   │   self.do_handshake()                              │
+│   1077 │   │   except:                                                      │
+│   1078 │   │   │   try:                                                     │
+│   1079 │   │   │   │   self.close()                                         │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1372 in do_handshake                                  │
+│                                                                             │
+│   1369 │   │   try:                                                         │
+│   1370 │   │   │   if timeout == 0.0 and block:                             │
+│   1371 │   │   │   │   self.settimeout(None)                                │
+│ > 1372 │   │   │   self._sslobj.do_handshake()                              │
+│   1373 │   │   finally:                                                     │
+│   1374 │   │   │   self.settimeout(timeout)                                 │
+│   1375                                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+ProtocolError: ('Connection aborted.', ConnectionAbortedError(10053, 
+'你的主机中的软件中止了一个已建立的连接。', None, 10053, None))
+
+During handling of the above exception, another exception occurred:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\commands\ex │
+│ ecution.py:235 in exec_command                                              │
+│                                                                             │
+│   232 │   │   │   )                                                         │
+│   233 │   │   │   state.prune_session(name)                                 │
+│   234 │   │   │   raise typer.Exit(1)                                       │
+│ > 235 │   │   raise e                                                       │
+│   236 │                                                                     │
+│   237 │   try:                                                              │
+│   238 │   │   is_nb = file and file.endswith(".ipynb")                      │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\commands\ex │
+│ ecution.py:225 in exec_command                                              │
+│                                                                             │
+│   222 │   )                                                                 │
+│   223 │   try:                                                              │
+│   224 │   │   # Ensure we are in /content which is the standard Colab       │
+│       working directory                                                     │
+│ > 225 │   │   runtime.execute_code(                                         │
+│   226 │   │   │   "import os; os.makedirs('/content', exist_ok=True);       │
+│       os.chdir('/content')"                                                 │
+│   227 │   │   )                                                             │
+│   228 │   except Exception as e:                                            │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 259 in execute_code                                                         │
+│                                                                             │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                        │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                 │
+│   258 │   │   │                                                             │
+│ > 259 │   │   │   reply = self._execute_streaming(code,                     │
+│       wrapped_output_hook, timeout)                                         │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status": │
+│       "error"}                                                              │
+│   261 │   │                                                                 │
+│   262 │   │   # If there's an error status but no error in outputs,         │
+│       synthesize one                                                        │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 298 in _execute_streaming                                                   │
+│                                                                             │
+│   295 │   │   """                                                           │
+│   296 │   │   if timeout is not None and timeout <= 0:                      │
+│   297 │   │   │   timeout = None                                            │
+│ > 298 │   │   client = self.kernel_client._manager.client                   │
+│   299 │   │   msg_id = client.execute(code, allow_stdin=False)              │
+│   300 │   │                                                                 │
+│   301 │   │   def next_message(get_msg, waiting_for):                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 177 in kernel_client                                                        │
+│                                                                             │
+│   174 │   │   │   │   │   else:                                             │
+│   175 │   │   │   │   │   │   raise last_err                                │
+│   176 │   │   │   │   except Exception as e:                                │
+│ > 177 │   │   │   │   │   raise e                                           │
+│   178 │   │                                                                 │
+│   179 │   │   return self._kernel_client                                    │
+│   180                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 143 in kernel_client                                                        │
+│                                                                             │
+│   140 │   │   │   │   │   # from automatically deleting the kernel when the │
+│       client is closed or deleted.                                          │
+│   141 │   │   │   │   │   self._kernel_client._own_kernel = False           │
+│   142 │   │   │   │   │                                                     │
+│ > 143 │   │   │   │   │   self._kernel_client.start()                       │
+│   144 │   │   │   │   │   self._apply_ws_hook()                             │
+│   145 │   │   │   │   │                                                     │
+│   146 │   │   │   │   │   # Capture IDs if we started fresh                 │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\jupyter_kernel_client │
+│ \client.py:414 in start                                                     │
+│                                                                             │
+│   411 │   │   """                                                           │
+│   412 │   │   self.log.info("Starting the kernel client…")                  │
+│   413 │   │   if not self._manager.has_kernel:                              │
+│ > 414 │   │   │   self._manager.start_kernel(name=name, path=path,          │
+│       timeout=timeout)                                                      │
+│   415 │   │                                                                 │
+│   416 │   │   self._manager.client.start_channels()                         │
+│   417                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\jupyter_kernel_client │
+│ \manager.py:238 in start_kernel                                             │
+│                                                                             │
+│   235 │   │   │   │   "A kernel is already started. Shutdown it before      │
+│       starting a new one."                                                  │
+│   236 │   │   │   )                                                         │
+│   237 │   │                                                                 │
+│ > 238 │   │   response = fetch(                                             │
+│   239 │   │   │   f"{self.server_url}/api/kernels",                         │
+│   240 │   │   │   token=self.token,                                         │
+│   241 │   │   │   method="POST",                                            │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\jupyter_kernel_client │
+│ \manager.py:44 in fetch                                                     │
+│                                                                             │
+│    41 │   │   headers["Authorization"] = f"Bearer {token}"                  │
+│    42 │   if "timeout" not in kwargs:                                       │
+│    43 │   │   kwargs["timeout"] = REQUEST_TIMEOUT                           │
+│ >  44 │   response = f(request, headers=headers, **kwargs)                  │
+│    45 │   response.raise_for_status()                                       │
+│    46 │   return response                                                   │
+│    47                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\api.py:134   │
+│ in post                                                                     │
+│                                                                             │
+│   131 │   :rtype: requests.Response                                         │
+│   132 │   """                                                               │
+│   133 │                                                                     │
+│ > 134 │   return request("post", url, data=data, json=json, **kwargs)       │
+│   135                                                                       │
+│   136                                                                       │
+│   137 def put(                                                              │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\api.py:71 in │
+│ request                                                                     │
+│                                                                             │
+│    68 │   # avoid leaving sockets open which can trigger a ResourceWarning  │
+│       in some                                                               │
+│    69 │   # cases, and look like a memory leak in others.                   │
+│    70 │   with sessions.Session() as session:                               │
+│ >  71 │   │   return session.request(method=method, url=url, **kwargs)      │
+│    72                                                                       │
+│    73                                                                       │
+│    74 def get(                                                              │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\sessions.py: │
+│ 651 in request                                                              │
+│                                                                             │
+│   648 │   │   │   "allow_redirects": allow_redirects,                       │
+│   649 │   │   }                                                             │
+│   650 │   │   send_kwargs.update(settings)                                  │
+│ > 651 │   │   resp = self.send(prep, **send_kwargs)                         │
+│   652 │   │                                                                 │
+│   653 │   │   return resp                                                   │
+│   654                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\sessions.py: │
+│ 784 in send                                                                 │
+│                                                                             │
+│   781 │   │   start = preferred_clock()                                     │
+│   782 │   │                                                                 │
+│   783 │   │   # Send the request                                            │
+│ > 784 │   │   r = adapter.send(request, **kwargs)                           │
+│   785 │   │                                                                 │
+│   786 │   │   # Total elapsed time of the request (approximately)           │
+│   787 │   │   elapsed = preferred_clock() - start                           │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\adapters.py: │
+│ 711 in send                                                                 │
+│                                                                             │
+│   708 │   │   │   )                                                         │
+│   709 │   │                                                                 │
+│   710 │   │   except (ProtocolError, OSError) as err:                       │
+│ > 711 │   │   │   raise ConnectionError(err, request=request)               │
+│   712 │   │                                                                 │
+│   713 │   │   except MaxRetryError as e:                                    │
+│   714 │   │   │   if isinstance(e.reason, ConnectTimeoutError):             │
+└─────────────────────────────────────────────────────────────────────────────┘
+ConnectionError: ('Connection aborted.', ConnectionAbortedError(10053, 
+'你的主机中的软件中止了一个已建立的连接。', None, 10053, None))
+[colab] Download failed: ('Connection aborted.', ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None))
+T4: ConnectionError
+T4: T4 allocation did not complete. HTTP 503
+A100: A100 allocation did not complete. HTTP 503
+T4: T4 allocation did not complete. HTTP 503
+T4: T4 allocation did not complete. HTTP 503
+T4: T4 allocation did not complete. HTTP 503
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:787 in urlopen                                               │
+│                                                                             │
+│    784 │   │   │   response_conn = conn if not release_conn else None       │
+│    785 │   │   │                                                            │
+│    786 │   │   │   # Make the request on the HTTPConnection object          │
+│ >  787 │   │   │   response = self._make_request(                           │
+│    788 │   │   │   │   conn,                                                │
+│    789 │   │   │   │   method,                                              │
+│    790 │   │   │   │   url,                                                 │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:488 in _make_request                                         │
+│                                                                             │
+│    485 │   │   │   │   new_e, (OSError, NewConnectionError, TimeoutError,   │
+│        SSLError)                                                            │
+│    486 │   │   │   ) and (conn and conn.proxy and not                       │
+│        conn.has_connected_to_proxy):                                        │
+│    487 │   │   │   │   new_e = _wrap_proxy_error(new_e, conn.proxy.scheme)  │
+│ >  488 │   │   │   raise new_e                                              │
+│    489 │   │                                                                │
+│    490 │   │   # conn.request() calls http.client.*.request, not the method │
+│        in                                                                   │
+│    491 │   │   # urllib3.request. It also calls makefile (recv) on the      │
+│        socket.                                                              │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:464 in _make_request                                         │
+│                                                                             │
+│    461 │   │   try:                                                         │
+│    462 │   │   │   # Trigger any extra validation we need to do.            │
+│    463 │   │   │   try:                                                     │
+│ >  464 │   │   │   │   self._validate_conn(conn)                            │
+│    465 │   │   │   except (SocketTimeout, BaseSSLError) as e:               │
+│    466 │   │   │   │   self._raise_timeout(err=e, url=url,                  │
+│        timeout_value=conn.timeout)                                          │
+│    467 │   │   │   │   raise                                                │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:1093 in _validate_conn                                       │
+│                                                                             │
+│   1090 │   │                                                                │
+│   1091 │   │   # Force connect early to allow us to validate the            │
+│        connection.                                                          │
+│   1092 │   │   if conn.is_closed:                                           │
+│ > 1093 │   │   │   conn.connect()                                           │
+│   1094 │   │                                                                │
+│   1095 │   │   # TODO revise this, see                                      │
+│        https://github.com/urllib3/urllib3/issues/2791                       │
+│   1096 │   │   if not conn.is_verified and not conn.proxy_is_verified:      │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nection.py:796 in connect                                                   │
+│                                                                             │
+│    793 │   │   │   # Remove trailing '.' from fqdn hostnames to allow       │
+│        certificate validation                                               │
+│    794 │   │   │   server_hostname_rm_dot = server_hostname.rstrip(".")     │
+│    795 │   │   │                                                            │
+│ >  796 │   │   │   sock_and_verified = _ssl_wrap_socket_and_match_hostname( │
+│    797 │   │   │   │   sock=sock,                                           │
+│    798 │   │   │   │   cert_reqs=self.cert_reqs,                            │
+│    799 │   │   │   │   ssl_version=self.ssl_version,                        │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nection.py:975 in _ssl_wrap_socket_and_match_hostname                       │
+│                                                                             │
+│    972 │   │   if is_ipaddress(normalized):                                 │
+│    973 │   │   │   server_hostname = normalized                             │
+│    974 │                                                                    │
+│ >  975 │   ssl_sock = ssl_wrap_socket(                                      │
+│    976 │   │   sock=sock,                                                   │
+│    977 │   │   keyfile=key_file,                                            │
+│    978 │   │   certfile=cert_file,                                          │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\ssl_.py:483 in ssl_wrap_socket                                            │
+│                                                                             │
+│   480 │                                                                     │
+│   481 │   context.set_alpn_protocols(ALPN_PROTOCOLS)                        │
+│   482 │                                                                     │
+│ > 483 │   ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls,       │
+│       server_hostname)                                                      │
+│   484 │   return ssl_sock                                                   │
+│   485                                                                       │
+│   486                                                                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\ssl_.py:527 in _ssl_wrap_socket_impl                                      │
+│                                                                             │
+│   524 │   │                                                                 │
+│       SSLTransport._validate_ssl_context_for_tls_in_tls(ssl_context)        │
+│   525 │   │   return SSLTransport(sock, ssl_context, server_hostname)       │
+│   526 │                                                                     │
+│ > 527 │   return ssl_context.wrap_socket(sock,                              │
+│       server_hostname=server_hostname)                                      │
+│   528                                                                       │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:455 in wrap_socket                                    │
+│                                                                             │
+│    452 │   │   │   │   │   server_hostname=None, session=None):             │
+│    453 │   │   # SSLSocket class handles server_hostname encoding before it │
+│        calls                                                                │
+│    454 │   │   # ctx._wrap_socket()                                         │
+│ >  455 │   │   return self.sslsocket_class._create(                         │
+│    456 │   │   │   sock=sock,                                               │
+│    457 │   │   │   server_side=server_side,                                 │
+│    458 │   │   │   do_handshake_on_connect=do_handshake_on_connect,         │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1076 in _create                                       │
+│                                                                             │
+│   1073 │   │   │   │   │   if timeout == 0.0:                               │
+│   1074 │   │   │   │   │   │   # non-blocking                               │
+│   1075 │   │   │   │   │   │   raise ValueError("do_handshake_on_connect    │
+│        should not be specified for non-blocking sockets")                   │
+│ > 1076 │   │   │   │   │   self.do_handshake()                              │
+│   1077 │   │   except:                                                      │
+│   1078 │   │   │   try:                                                     │
+│   1079 │   │   │   │   self.close()                                         │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1372 in do_handshake                                  │
+│                                                                             │
+│   1369 │   │   try:                                                         │
+│   1370 │   │   │   if timeout == 0.0 and block:                             │
+│   1371 │   │   │   │   self.settimeout(None)                                │
+│ > 1372 │   │   │   self._sslobj.do_handshake()                              │
+│   1373 │   │   finally:                                                     │
+│   1374 │   │   │   self.settimeout(timeout)                                 │
+│   1375                                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+ConnectionAbortedError: [WinError 10053] 
+你的主机中的软件中止了一个已建立的连接。
+
+During handling of the above exception, another exception occurred:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\adapters.py: │
+│ 696 in send                                                                 │
+│                                                                             │
+│   693 │   │   │   resolved_timeout = TimeoutSauce(connect=timeout,          │
+│       read=timeout)                                                         │
+│   694 │   │                                                                 │
+│   695 │   │   try:                                                          │
+│ > 696 │   │   │   resp = conn.urlopen(                                      │
+│   697 │   │   │   │   method=request.method,                                │
+│   698 │   │   │   │   url=url,                                              │
+│   699 │   │   │   │   body=request.body,  # type: ignore[arg-type]  #       │
+│       urllib3 stubs don't accept Iterable[bytes | str]                      │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:841 in urlopen                                               │
+│                                                                             │
+│    838 │   │   │   elif isinstance(new_e, (OSError, HTTPException)):        │
+│    839 │   │   │   │   new_e = ProtocolError("Connection aborted.", new_e)  │
+│    840 │   │   │                                                            │
+│ >  841 │   │   │   retries = retries.increment(                             │
+│    842 │   │   │   │   method, url, error=new_e, _pool=self,                │
+│        _stacktrace=sys.exc_info()[2]                                        │
+│    843 │   │   │   )                                                        │
+│    844 │   │   │   retries.sleep()                                          │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\retry.py:490 in increment                                                 │
+│                                                                             │
+│   487 │   │   elif error and self._is_read_error(error):                    │
+│   488 │   │   │   # Read retry?                                             │
+│   489 │   │   │   if read is False or method is None or not                 │
+│       self._is_method_retryable(method):                                    │
+│ > 490 │   │   │   │   raise reraise(type(error), error, _stacktrace)        │
+│   491 │   │   │   elif read is not None:                                    │
+│   492 │   │   │   │   read -= 1                                             │
+│   493                                                                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\util.py:38 in reraise                                                     │
+│                                                                             │
+│   35 ) -> typing.NoReturn:                                                  │
+│   36 │   try:                                                               │
+│   37 │   │   if value.__traceback__ is not tb:                              │
+│ > 38 │   │   │   raise value.with_traceback(tb)                             │
+│   39 │   │   raise value                                                    │
+│   40 │   finally:                                                           │
+│   41 │   │   value = None  # type: ignore[assignment]                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:787 in urlopen                                               │
+│                                                                             │
+│    784 │   │   │   response_conn = conn if not release_conn else None       │
+│    785 │   │   │                                                            │
+│    786 │   │   │   # Make the request on the HTTPConnection object          │
+│ >  787 │   │   │   response = self._make_request(                           │
+│    788 │   │   │   │   conn,                                                │
+│    789 │   │   │   │   method,                                              │
+│    790 │   │   │   │   url,                                                 │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:488 in _make_request                                         │
+│                                                                             │
+│    485 │   │   │   │   new_e, (OSError, NewConnectionError, TimeoutError,   │
+│        SSLError)                                                            │
+│    486 │   │   │   ) and (conn and conn.proxy and not                       │
+│        conn.has_connected_to_proxy):                                        │
+│    487 │   │   │   │   new_e = _wrap_proxy_error(new_e, conn.proxy.scheme)  │
+│ >  488 │   │   │   raise new_e                                              │
+│    489 │   │                                                                │
+│    490 │   │   # conn.request() calls http.client.*.request, not the method │
+│        in                                                                   │
+│    491 │   │   # urllib3.request. It also calls makefile (recv) on the      │
+│        socket.                                                              │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:464 in _make_request                                         │
+│                                                                             │
+│    461 │   │   try:                                                         │
+│    462 │   │   │   # Trigger any extra validation we need to do.            │
+│    463 │   │   │   try:                                                     │
+│ >  464 │   │   │   │   self._validate_conn(conn)                            │
+│    465 │   │   │   except (SocketTimeout, BaseSSLError) as e:               │
+│    466 │   │   │   │   self._raise_timeout(err=e, url=url,                  │
+│        timeout_value=conn.timeout)                                          │
+│    467 │   │   │   │   raise                                                │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nectionpool.py:1093 in _validate_conn                                       │
+│                                                                             │
+│   1090 │   │                                                                │
+│   1091 │   │   # Force connect early to allow us to validate the            │
+│        connection.                                                          │
+│   1092 │   │   if conn.is_closed:                                           │
+│ > 1093 │   │   │   conn.connect()                                           │
+│   1094 │   │                                                                │
+│   1095 │   │   # TODO revise this, see                                      │
+│        https://github.com/urllib3/urllib3/issues/2791                       │
+│   1096 │   │   if not conn.is_verified and not conn.proxy_is_verified:      │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nection.py:796 in connect                                                   │
+│                                                                             │
+│    793 │   │   │   # Remove trailing '.' from fqdn hostnames to allow       │
+│        certificate validation                                               │
+│    794 │   │   │   server_hostname_rm_dot = server_hostname.rstrip(".")     │
+│    795 │   │   │                                                            │
+│ >  796 │   │   │   sock_and_verified = _ssl_wrap_socket_and_match_hostname( │
+│    797 │   │   │   │   sock=sock,                                           │
+│    798 │   │   │   │   cert_reqs=self.cert_reqs,                            │
+│    799 │   │   │   │   ssl_version=self.ssl_version,                        │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\con │
+│ nection.py:975 in _ssl_wrap_socket_and_match_hostname                       │
+│                                                                             │
+│    972 │   │   if is_ipaddress(normalized):                                 │
+│    973 │   │   │   server_hostname = normalized                             │
+│    974 │                                                                    │
+│ >  975 │   ssl_sock = ssl_wrap_socket(                                      │
+│    976 │   │   sock=sock,                                                   │
+│    977 │   │   keyfile=key_file,                                            │
+│    978 │   │   certfile=cert_file,                                          │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\ssl_.py:483 in ssl_wrap_socket                                            │
+│                                                                             │
+│   480 │                                                                     │
+│   481 │   context.set_alpn_protocols(ALPN_PROTOCOLS)                        │
+│   482 │                                                                     │
+│ > 483 │   ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls,       │
+│       server_hostname)                                                      │
+│   484 │   return ssl_sock                                                   │
+│   485                                                                       │
+│   486                                                                       │
+│                                                                             │
+│ C:\Users\Hileb\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_ │
+│ qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\urllib3\uti │
+│ l\ssl_.py:527 in _ssl_wrap_socket_impl                                      │
+│                                                                             │
+│   524 │   │                                                                 │
+│       SSLTransport._validate_ssl_context_for_tls_in_tls(ssl_context)        │
+│   525 │   │   return SSLTransport(sock, ssl_context, server_hostname)       │
+│   526 │                                                                     │
+│ > 527 │   return ssl_context.wrap_socket(sock,                              │
+│       server_hostname=server_hostname)                                      │
+│   528                                                                       │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:455 in wrap_socket                                    │
+│                                                                             │
+│    452 │   │   │   │   │   server_hostname=None, session=None):             │
+│    453 │   │   # SSLSocket class handles server_hostname encoding before it │
+│        calls                                                                │
+│    454 │   │   # ctx._wrap_socket()                                         │
+│ >  455 │   │   return self.sslsocket_class._create(                         │
+│    456 │   │   │   sock=sock,                                               │
+│    457 │   │   │   server_side=server_side,                                 │
+│    458 │   │   │   do_handshake_on_connect=do_handshake_on_connect,         │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1076 in _create                                       │
+│                                                                             │
+│   1073 │   │   │   │   │   if timeout == 0.0:                               │
+│   1074 │   │   │   │   │   │   # non-blocking                               │
+│   1075 │   │   │   │   │   │   raise ValueError("do_handshake_on_connect    │
+│        should not be specified for non-blocking sockets")                   │
+│ > 1076 │   │   │   │   │   self.do_handshake()                              │
+│   1077 │   │   except:                                                      │
+│   1078 │   │   │   try:                                                     │
+│   1079 │   │   │   │   self.close()                                         │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\ssl.py:1372 in do_handshake                                  │
+│                                                                             │
+│   1369 │   │   try:                                                         │
+│   1370 │   │   │   if timeout == 0.0 and block:                             │
+│   1371 │   │   │   │   self.settimeout(None)                                │
+│ > 1372 │   │   │   self._sslobj.do_handshake()                              │
+│   1373 │   │   finally:                                                     │
+│   1374 │   │   │   self.settimeout(timeout)                                 │
+│   1375                                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+ProtocolError: ('Connection aborted.', ConnectionAbortedError(10053, 
+'你的主机中的软件中止了一个已建立的连接。', None, 10053, None))
+
+During handling of the above exception, another exception occurred:
+
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\commands\ex │
+│ ecution.py:235 in exec_command                                              │
+│                                                                             │
+│   232 │   │   │   )                                                         │
+│   233 │   │   │   state.prune_session(name)                                 │
+│   234 │   │   │   raise typer.Exit(1)                                       │
+│ > 235 │   │   raise e                                                       │
+│   236 │                                                                     │
+│   237 │   try:                                                              │
+│   238 │   │   is_nb = file and file.endswith(".ipynb")                      │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\commands\ex │
+│ ecution.py:225 in exec_command                                              │
+│                                                                             │
+│   222 │   )                                                                 │
+│   223 │   try:                                                              │
+│   224 │   │   # Ensure we are in /content which is the standard Colab       │
+│       working directory                                                     │
+│ > 225 │   │   runtime.execute_code(                                         │
+│   226 │   │   │   "import os; os.makedirs('/content', exist_ok=True);       │
+│       os.chdir('/content')"                                                 │
+│   227 │   │   )                                                             │
+│   228 │   except Exception as e:                                            │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 259 in execute_code                                                         │
+│                                                                             │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                        │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                 │
+│   258 │   │   │                                                             │
+│ > 259 │   │   │   reply = self._execute_streaming(code,                     │
+│       wrapped_output_hook, timeout)                                         │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status": │
+│       "error"}                                                              │
+│   261 │   │                                                                 │
+│   262 │   │   # If there's an error status but no error in outputs,         │
+│       synthesize one                                                        │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 298 in _execute_streaming                                                   │
+│                                                                             │
+│   295 │   │   """                                                           │
+│   296 │   │   if timeout is not None and timeout <= 0:                      │
+│   297 │   │   │   timeout = None                                            │
+│ > 298 │   │   client = self.kernel_client._manager.client                   │
+│   299 │   │   msg_id = client.execute(code, allow_stdin=False)              │
+│   300 │   │                                                                 │
+│   301 │   │   def next_message(get_msg, waiting_for):                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 177 in kernel_client                                                        │
+│                                                                             │
+│   174 │   │   │   │   │   else:                                             │
+│   175 │   │   │   │   │   │   raise last_err                                │
+│   176 │   │   │   │   except Exception as e:                                │
+│ > 177 │   │   │   │   │   raise e                                           │
+│   178 │   │                                                                 │
+│   179 │   │   return self._kernel_client                                    │
+│   180                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 143 in kernel_client                                                        │
+│                                                                             │
+│   140 │   │   │   │   │   # from automatically deleting the kernel when the │
+│       client is closed or deleted.                                          │
+│   141 │   │   │   │   │   self._kernel_client._own_kernel = False           │
+│   142 │   │   │   │   │                                                     │
+│ > 143 │   │   │   │   │   self._kernel_client.start()                       │
+│   144 │   │   │   │   │   self._apply_ws_hook()                             │
+│   145 │   │   │   │   │                                                     │
+│   146 │   │   │   │   │   # Capture IDs if we started fresh                 │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\jupyter_kernel_client │
+│ \client.py:414 in start                                                     │
+│                                                                             │
+│   411 │   │   """                                                           │
+│   412 │   │   self.log.info("Starting the kernel client…")                  │
+│   413 │   │   if not self._manager.has_kernel:                              │
+│ > 414 │   │   │   self._manager.start_kernel(name=name, path=path,          │
+│       timeout=timeout)                                                      │
+│   415 │   │                                                                 │
+│   416 │   │   self._manager.client.start_channels()                         │
+│   417                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\jupyter_kernel_client │
+│ \manager.py:238 in start_kernel                                             │
+│                                                                             │
+│   235 │   │   │   │   "A kernel is already started. Shutdown it before      │
+│       starting a new one."                                                  │
+│   236 │   │   │   )                                                         │
+│   237 │   │                                                                 │
+│ > 238 │   │   response = fetch(                                             │
+│   239 │   │   │   f"{self.server_url}/api/kernels",                         │
+│   240 │   │   │   token=self.token,                                         │
+│   241 │   │   │   method="POST",                                            │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\jupyter_kernel_client │
+│ \manager.py:44 in fetch                                                     │
+│                                                                             │
+│    41 │   │   headers["Authorization"] = f"Bearer {token}"                  │
+│    42 │   if "timeout" not in kwargs:                                       │
+│    43 │   │   kwargs["timeout"] = REQUEST_TIMEOUT                           │
+│ >  44 │   response = f(request, headers=headers, **kwargs)                  │
+│    45 │   response.raise_for_status()                                       │
+│    46 │   return response                                                   │
+│    47                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\api.py:134   │
+│ in post                                                                     │
+│                                                                             │
+│   131 │   :rtype: requests.Response                                         │
+│   132 │   """                                                               │
+│   133 │                                                                     │
+│ > 134 │   return request("post", url, data=data, json=json, **kwargs)       │
+│   135                                                                       │
+│   136                                                                       │
+│   137 def put(                                                              │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\api.py:71 in │
+│ request                                                                     │
+│                                                                             │
+│    68 │   # avoid leaving sockets open which can trigger a ResourceWarning  │
+│       in some                                                               │
+│    69 │   # cases, and look like a memory leak in others.                   │
+│    70 │   with sessions.Session() as session:                               │
+│ >  71 │   │   return session.request(method=method, url=url, **kwargs)      │
+│    72                                                                       │
+│    73                                                                       │
+│    74 def get(                                                              │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\sessions.py: │
+│ 651 in request                                                              │
+│                                                                             │
+│   648 │   │   │   "allow_redirects": allow_redirects,                       │
+│   649 │   │   }                                                             │
+│   650 │   │   send_kwargs.update(settings)                                  │
+│ > 651 │   │   resp = self.send(prep, **send_kwargs)                         │
+│   652 │   │                                                                 │
+│   653 │   │   return resp                                                   │
+│   654                                                                       │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\sessions.py: │
+│ 784 in send                                                                 │
+│                                                                             │
+│   781 │   │   start = preferred_clock()                                     │
+│   782 │   │                                                                 │
+│   783 │   │   # Send the request                                            │
+│ > 784 │   │   r = adapter.send(request, **kwargs)                           │
+│   785 │   │                                                                 │
+│   786 │   │   # Total elapsed time of the request (approximately)           │
+│   787 │   │   elapsed = preferred_clock() - start                           │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\requests\adapters.py: │
+│ 711 in send                                                                 │
+│                                                                             │
+│   708 │   │   │   )                                                         │
+│   709 │   │                                                                 │
+│   710 │   │   except (ProtocolError, OSError) as err:                       │
+│ > 711 │   │   │   raise ConnectionError(err, request=request)               │
+│   712 │   │                                                                 │
+│   713 │   │   except MaxRetryError as e:                                    │
+│   714 │   │   │   if isinstance(e.reason, ConnectTimeoutError):             │
+└─────────────────────────────────────────────────────────────────────────────┘
+ConnectionError: ('Connection aborted.', ConnectionAbortedError(10053, 
+'你的主机中的软件中止了一个已建立的连接。', None, 10053, None))
+[colab] Download failed: File or directory not found: content/rankic-colab-quick-results.zip
+L4: Results download returned HTTP 404.
+L4: TransportError
+L4: L4 allocation did not complete. HTTP 503
+[qwen-colab] embedded-source
+实验代码已解包 /content/qwen-alpha
+[qwen-colab] runtime
+Tesla T4 PyTorch 2.14.1+cu130
+[qwen-colab] settings
+本轮结果目录 /content/Qwen-Alpha/rankic-colab-quick/quick-4c81a9ceea67
+[qwen-colab] controls
+|  | accuracy | bayes_accuracy                                                 
+---|---|---|---                                                                
+task | view |  |                                                               
+redundant | alpha | 1.000000 | 1.0                                             
+joint | 1.000000 | 1.0                                                         
+market | 1.000000 | 1.0                                                        
+source_containment | alpha | 1.000000 | 1.0                                    
+joint | 1.000000 | 1.0                                                         
+market | 1.000000 | 1.0                                                        
+unique | alpha | 0.498047 | 0.5                                                
+joint | 1.000000 | 1.0                                                         
+market | 1.000000 | 1.0                                                        
+xor | alpha | 0.501953 | 0.5                                                   
+joint | 1.000000 | 1.0                                                         
+market | 0.501953 | 0.5                                                        
+[qwen-colab] validation
+| model | samples_per_second | peak_allocated_mib | peak_reserved_mib |        
+projected_train_hours                                                          
+---|---|---|---|---|---                                                        
+0 | numeric_mlp | 600.328169 | 129.677246 | 188.0 | 0.000296                   
+1 | numeric_transformer | 521.468874 | 134.837402 | 200.0 | 0.001023           
+2 | random_qwen | 8.293702 | 2352.400391 | 2370.0 | 0.021435                   
+3 | pretrained_qwen | 8.584317 | 2352.400391 | 2370.0 | 0.020710               
+[qwen-colab] holdout
+[qwen-colab] results
+validation · complete · exploratory
+| fold | scope | model | view | status | mae | n_rows | n_dates | n_seeds |    
+seed_mae_sd | reason                                                           
+---|---|---|---|---|---|---|---|---|---|---|---                                
+0 | 2024-01-01 | seen | mean | joint | ok | 0.178609 | 140 | 28 | 1 | NaN | NaN
+1 | 2024-01-01 | seen | numeric_mlp | joint | ok | 0.184403 | 140 | 28 | 1 |   
+NaN | NaN                                                                      
+2 | 2024-01-01 | seen | numeric_transformer | alpha | ok | 0.177477 | 140 | 28 
+| 1 | NaN | NaN                                                                
+3 | 2024-01-01 | seen | numeric_transformer | joint | ok | 0.176631 | 140 | 28 
+| 1 | NaN | NaN                                                                
+4 | 2024-01-01 | seen | numeric_transformer | market | ok | 0.178079 | 140 | 28
+| 1 | NaN | NaN                                                                
+5 | 2024-01-01 | seen | pretrained_qwen | joint | ok | 0.180294 | 140 | 28 | 1 
+| NaN | NaN                                                                    
+6 | 2024-01-01 | seen | random_qwen | joint | ok | 0.171028 | 140 | 28 | 1 |   
+NaN | NaN                                                                      
+7 | 2024-01-01 | seen | ridge | joint | ok | 0.193629 | 140 | 28 | 1 | NaN |   
+NaN                                                                            
+| name | scope | n_dates | relative_improvement | ci | status                  
+---|---|---|---|---|---|---                                                    
+0 | pretraining_vs_numeric | seen | 28 | -0.020737 | [-0.09208980215467175,    
+0.0512748540349283] | inconclusive                                             
+1 | pretraining_vs_random | seen | 28 | -0.054176 | [-0.14765216852745683,     
+-0.006512444601891623] | inconclusive                                          
+2 | explicit_alpha | seen | 28 | 0.008130 | [-0.02054653669040208,             
+0.03792450150783971] | inconclusive                                            
+3 | market_in_addition_to_alpha | seen | 28 | 0.004768 | [-0.02407220958799124,
+0.034348290670981746] | inconclusive                                           
+[qwen-colab] Archive ready
+[colab] Download failed: ('Connection aborted.', ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None))

@@ -1,0 +1,50 @@
+{
+  "status": "proposed_not_implemented",
+  "purpose": "Candidate signal generation for evaluation; no new alpha claim",
+  "terminals": [
+    "r1",
+    "r5",
+    "r20",
+    "vol20",
+    "drawdown20",
+    "relative_r1"
+  ],
+  "unary": [
+    "neg(x)",
+    "abs(x)",
+    "rank_cs(x)",
+    "delay(x,k)",
+    "mean_ts(x,w)",
+    "std_ts(x,w)"
+  ],
+  "binary": [
+    "add(x,y)",
+    "sub(x,y)",
+    "mul(x,y)",
+    "safe_div(x,y)"
+  ],
+  "window_set": [
+    5,
+    10,
+    20
+  ],
+  "delay_set": [
+    1,
+    5
+  ],
+  "max_depth": 3,
+  "max_nodes": 15,
+  "safe_division": "If denominator magnitude is below a train-frozen epsilon, mark invalid rather than manufacture extreme ratios.",
+  "rank_ties": "average ranks; handle insufficient or constant cross-sections explicitly",
+  "seed_candidates": [
+    "rank_cs(r20)",
+    "neg(rank_cs(r5))",
+    "rank_cs(safe_div(r20,vol20))",
+    "neg(rank_cs(drawdown20))",
+    "rank_cs(relative_r1)"
+  ],
+  "family_grouping": "Group all descendants of a seed template, justified algebraic normalizations, parameter variants, and sign/scale variants before train/test family assignment.",
+  "orientation": "No sign flipping on held-out outcomes. Candidate orientation must be fixed using training/validation only.",
+  "history_accounting": "Record every candidate lookback and upstream field; same-information comparisons must expose equal histories and fields.",
+  "validity": "All functions may use only data available at decision time. Parser rejects negative delays and unsupported operators."
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-alpha-starter"
+version = "0.2.0"
+description = "Falsifiable native financial representation research starter"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+train = ["torch>=2.7.1,<3", "transformers==4.51.3"]
+ranking = ["scipy>=1.12,<2"]
+
+[tool.setuptools.packages.find]
+include = ["qwen_alpha*"]
+

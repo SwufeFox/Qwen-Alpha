@@ -1,0 +1,1692 @@
+{
+  "settings": {
+    "block_length": 20,
+    "replicates": 2000,
+    "seed": 1729,
+    "min_blocks": 20,
+    "confidence_level": 0.95,
+    "practical_threshold": 0.05,
+    "segment_rule": "consecutive_calendar_days_within_fold"
+  },
+  "metrics": [
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "direct_transformer",
+      "view": "joint",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18492433880243941,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1833246143463439,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.18294244926062234,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.18850595280035182,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.003107648895985201
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "direct_transformer",
+      "view": "joint",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20839525516051838,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20876366238714636,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.21082942437342284,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.20559267872098633,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 0.002637739405352979
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18391609966072636,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18391609966072636,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.18391609966072636,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.18391609966072636,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20526052019058194,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20526052019058194,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.20526052019058194,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.20526052019058194,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "joint",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1842399507082615,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18462276600137828,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.1840629199801225,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.18403416614328358,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.0003318393546075136
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "joint",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2052502503547906,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20522613342435392,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.20523493184103173,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.20528968579898643,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 3.4434266773021e-05
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "market",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1843751424866035,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18414998949053993,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.1847061825938222,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.1842692553754481,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.0002928254638283801
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "market",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20524088581924932,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2052676683414314,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.2052468115364942,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.2052081775798223,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 3.018481858248945e-05
+    }
+  ],
+  "family_metrics": [
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "direct_transformer",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15783423714557218,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.156181694241565,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.15632569851336914,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.1609953186817825,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.002738523628983621
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "direct_transformer",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18288616728703014,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18055923662752438,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.18023474680373539,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.18786451842983076,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 0.004314430262178726
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "direct_transformer",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.21812895500553398,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.21876366760758145,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.21768230737853692,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.21794089003048397,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0005646780608189683
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "direct_transformer",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15840659383704728,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.16506229783591522,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.15436848391102262,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.15578899976420468,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.005807603904597244
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "direct_transformer",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20946016265148576,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2073386152432163,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.21511159180903672,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.20593028090220428,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 0.004944677951710426
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "direct_transformer",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.255189194011088,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.256740168370168,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.25444386252898155,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.2543835511341142,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.001343521664499912
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15682206191038206,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15682206191038206,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.15682206191038206,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.15682206191038206,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.17993938821048397,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.17993938821048397,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.17993938821048397,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.17993938821048397,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.22294027176179762,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.22294027176179762,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.22294027176179762,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.22294027176179762,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1549682904629549,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1549682904629549,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.1549682904629549,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.1549682904629549,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2057459889892797,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2057459889892797,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.2057459889892797,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.2057459889892797,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "factor_train_median",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2540963435221148,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2540963435221148,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.2540963435221148,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.2540963435221148,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1571711678402292,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15757462666869368,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.15704763823086373,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.15689123862112986,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0003580495484995631
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.17995275952604659,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1800169697261182,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.17989584344437912,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.17994546540764209,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 6.089168378733103e-05
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.22417030712293864,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.22548829415984312,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.2235794313366117,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.2234431958723615,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0011434410336855084
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15497218763762666,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15494353247019185,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.154982288124022,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.15499074231866591,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 2.5173543995710645e-05
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20571705456147865,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2056943781575268,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.20568931372956967,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.20576747179733929,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 4.3735973311545686e-05
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2541279004518913,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2541040001789978,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.25412442989242795,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.25415527128424803,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 2.581114382657235e-05
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "market",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1572003843304516,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15708728560310087,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.15738046684199922,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.15713340054625438,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.00015765129311082795
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "market",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1799705003442488,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.17985720048927056,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.1801486767938933,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.17990562374958255,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 0.00015619327271283905
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "market",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.22476382706981893,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.22409106038178753,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.22570441574543135,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.22449600508223844,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0008393600807301447
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "market",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15498401400586218,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1549665750384126,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.15498859686406583,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.15499687011510796,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 1.5658858833925155e-05
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "market",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20572536587843118,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20580975536946552,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.20570737706305464,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.20565896520277396,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 7.698776981904914e-05
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "residual_transformer",
+      "view": "market",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2540443174550902,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2539425005603473,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.2541233296292405,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.2540671221756823,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 9.254636405697023e-05
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "residual_vs_factor_median",
+      "scope": "seen",
+      "baseline_model": "factor_train_median",
+      "baseline_view": "joint",
+      "candidate_model": "residual_transformer",
+      "candidate_view": "joint",
+      "status": "not_worth_continuing_under_budget",
+      "reason": null,
+      "baseline_rows": 13965,
+      "candidate_rows": 13965,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 13965,
+      "n_dates": 931,
+      "folds": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2023-01-01",
+          "start": "2023-01-01",
+          "end": "2023-12-25",
+          "n_dates": 359
+        },
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2025-07-25",
+          "n_dates": 572
+        }
+      ],
+      "equivalent_blocks": 45,
+      "fixed_dates": 0,
+      "baseline_mae": 0.19702996490570743,
+      "candidate_mae": 0.19714853437938384,
+      "absolute_improvement": -0.00011856947367641646,
+      "relative_improvement": -0.0006017839658711821,
+      "absolute_ci": [
+        -0.00034345061082095217,
+        0.00012736666313385128
+      ],
+      "ci": [
+        -0.0017637286623144294,
+        0.0006570801422907461
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    },
+    {
+      "name": "direct_vs_factor_median",
+      "scope": "seen",
+      "baseline_model": "factor_train_median",
+      "baseline_view": "joint",
+      "candidate_model": "direct_transformer",
+      "candidate_view": "joint",
+      "status": "not_worth_continuing_under_budget",
+      "reason": null,
+      "baseline_rows": 13965,
+      "candidate_rows": 13965,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 13965,
+      "n_dates": 931,
+      "folds": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2023-01-01",
+          "start": "2023-01-01",
+          "end": "2023-12-25",
+          "n_dates": 359
+        },
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2025-07-25",
+          "n_dates": 572
+        }
+      ],
+      "equivalent_blocks": 45,
+      "fixed_dates": 0,
+      "baseline_mae": 0.19702996490570743,
+      "candidate_mae": 0.19934470846604982,
+      "absolute_improvement": -0.0023147435603423916,
+      "relative_improvement": -0.011748180341249909,
+      "absolute_ci": [
+        -0.0036852016348546393,
+        -0.0015311470193046942
+      ],
+      "ci": [
+        -0.018947415449121215,
+        -0.0077665111527152495
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    },
+    {
+      "name": "residual_vs_direct",
+      "scope": "seen",
+      "baseline_model": "direct_transformer",
+      "baseline_view": "joint",
+      "candidate_model": "residual_transformer",
+      "candidate_view": "joint",
+      "status": "not_worth_continuing_under_budget",
+      "reason": null,
+      "baseline_rows": 13965,
+      "candidate_rows": 13965,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 13965,
+      "n_dates": 931,
+      "folds": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2023-01-01",
+          "start": "2023-01-01",
+          "end": "2023-12-25",
+          "n_dates": 359
+        },
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2025-07-25",
+          "n_dates": 572
+        }
+      ],
+      "equivalent_blocks": 45,
+      "fixed_dates": 0,
+      "baseline_mae": 0.19934470846604982,
+      "candidate_mae": 0.19714853437938384,
+      "absolute_improvement": 0.002196174086665975,
+      "relative_improvement": 0.01101696705954953,
+      "absolute_ci": [
+        0.001264741485769222,
+        0.003734678714313546
+      ],
+      "ci": [
+        0.006311136879292143,
+        0.018810695234858947
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    },
+    {
+      "name": "explicit_alpha_for_residual",
+      "scope": "seen",
+      "baseline_model": "residual_transformer",
+      "baseline_view": "market",
+      "candidate_model": "residual_transformer",
+      "candidate_view": "joint",
+      "status": "not_worth_continuing_under_budget",
+      "reason": null,
+      "baseline_rows": 13965,
+      "candidate_rows": 13965,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 13965,
+      "n_dates": 931,
+      "folds": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2023-01-01",
+          "start": "2023-01-01",
+          "end": "2023-12-25",
+          "n_dates": 359
+        },
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2025-07-25",
+          "n_dates": 572
+        }
+      ],
+      "equivalent_blocks": 45,
+      "fixed_dates": 0,
+      "baseline_mae": 0.19719491175220333,
+      "candidate_mae": 0.19714853437938384,
+      "absolute_improvement": 4.637737281948384e-05,
+      "relative_improvement": 0.00023518544371855808,
+      "absolute_ci": [
+        -6.0088659259563395e-05,
+        0.00013008100546516022
+      ],
+      "ci": [
+        -0.0003019206232934262,
+        0.0006667837407748358
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    }
+  ],
+  "by_fold": {
+    "2023-01-01": [
+      {
+        "name": "residual_vs_factor_median",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "residual_transformer",
+        "candidate_view": "joint",
+        "status": "inconclusive",
+        "reason": "17 nonoverlapping blocks, need at least 20",
+        "baseline_rows": 5385,
+        "candidate_rows": 5385,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 5385,
+        "n_dates": 359,
+        "folds": [
+          "2023-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          }
+        ],
+        "equivalent_blocks": 17,
+        "fixed_dates": 0,
+        "baseline_mae": 0.18391609966072636,
+        "candidate_mae": 0.1842399507082615,
+        "absolute_improvement": -0.0003238510475351286,
+        "relative_improvement": -0.001760862959428473,
+        "absolute_ci": [
+          -0.000806028382366674,
+          0.0002503201583039105
+        ],
+        "ci": [
+          -0.004458263400528769,
+          0.001354910569766608
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "direct_vs_factor_median",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "direct_transformer",
+        "candidate_view": "joint",
+        "status": "inconclusive",
+        "reason": "17 nonoverlapping blocks, need at least 20",
+        "baseline_rows": 5385,
+        "candidate_rows": 5385,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 5385,
+        "n_dates": 359,
+        "folds": [
+          "2023-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          }
+        ],
+        "equivalent_blocks": 17,
+        "fixed_dates": 0,
+        "baseline_mae": 0.18391609966072636,
+        "candidate_mae": 0.18492433880243941,
+        "absolute_improvement": -0.001008239141713052,
+        "relative_improvement": -0.005482060263201376,
+        "absolute_ci": [
+          -0.004374540425380169,
+          0.0006430680006539062
+        ],
+        "ci": [
+          -0.023611560772584264,
+          0.0035661453034105907
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "residual_vs_direct",
+        "scope": "seen",
+        "baseline_model": "direct_transformer",
+        "baseline_view": "joint",
+        "candidate_model": "residual_transformer",
+        "candidate_view": "joint",
+        "status": "inconclusive",
+        "reason": "17 nonoverlapping blocks, need at least 20",
+        "baseline_rows": 5385,
+        "candidate_rows": 5385,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 5385,
+        "n_dates": 359,
+        "folds": [
+          "2023-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          }
+        ],
+        "equivalent_blocks": 17,
+        "fixed_dates": 0,
+        "baseline_mae": 0.18492433880243941,
+        "candidate_mae": 0.1842399507082615,
+        "absolute_improvement": 0.0006843880941779235,
+        "relative_improvement": 0.003700908699254981,
+        "absolute_ci": [
+          -0.0013783829729958742,
+          0.004509045256326845
+        ],
+        "ci": [
+          -0.007602548004809217,
+          0.023698136778755673
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "explicit_alpha_for_residual",
+        "scope": "seen",
+        "baseline_model": "residual_transformer",
+        "baseline_view": "market",
+        "candidate_model": "residual_transformer",
+        "candidate_view": "joint",
+        "status": "inconclusive",
+        "reason": "17 nonoverlapping blocks, need at least 20",
+        "baseline_rows": 5385,
+        "candidate_rows": 5385,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 5385,
+        "n_dates": 359,
+        "folds": [
+          "2023-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2023-01-01",
+            "start": "2023-01-01",
+            "end": "2023-12-25",
+            "n_dates": 359
+          }
+        ],
+        "equivalent_blocks": 17,
+        "fixed_dates": 0,
+        "baseline_mae": 0.1843751424866035,
+        "candidate_mae": 0.1842399507082615,
+        "absolute_improvement": 0.00013519177834200868,
+        "relative_improvement": 0.0007332429768933281,
+        "absolute_ci": [
+          -9.074214015743543e-05,
+          0.00032485453993040113
+        ],
+        "ci": [
+          -0.0004933719991356503,
+          0.0017751824288459706
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      }
+    ],
+    "2024-01-01": [
+      {
+        "name": "residual_vs_factor_median",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "residual_transformer",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 8580,
+        "candidate_rows": 8580,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 8580,
+        "n_dates": 572,
+        "folds": [
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 28,
+        "fixed_dates": 0,
+        "baseline_mae": 0.20526052019058194,
+        "candidate_mae": 0.2052502503547906,
+        "absolute_improvement": 1.0269835791332227e-05,
+        "relative_improvement": 5.0033176286393544e-05,
+        "absolute_ci": [
+          -0.0001985617384525212,
+          0.0001640348975755705
+        ],
+        "ci": [
+          -0.000948458141800881,
+          0.0008051382658519654
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "direct_vs_factor_median",
+        "scope": "seen",
+        "baseline_model": "factor_train_median",
+        "baseline_view": "joint",
+        "candidate_model": "direct_transformer",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 8580,
+        "candidate_rows": 8580,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 8580,
+        "n_dates": 572,
+        "folds": [
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 28,
+        "fixed_dates": 0,
+        "baseline_mae": 0.20526052019058194,
+        "candidate_mae": 0.20839525516051838,
+        "absolute_improvement": -0.003134734969936437,
+        "relative_improvement": -0.015271982001340896,
+        "absolute_ci": [
+          -0.003760246035951879,
+          -0.002396493201102127
+        ],
+        "ci": [
+          -0.019005240186421746,
+          -0.011152658511896223
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "residual_vs_direct",
+        "scope": "seen",
+        "baseline_model": "direct_transformer",
+        "baseline_view": "joint",
+        "candidate_model": "residual_transformer",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 8580,
+        "candidate_rows": 8580,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 8580,
+        "n_dates": 572,
+        "folds": [
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 28,
+        "fixed_dates": 0,
+        "baseline_mae": 0.20839525516051838,
+        "candidate_mae": 0.2052502503547906,
+        "absolute_improvement": 0.003145004805727769,
+        "relative_improvement": 0.015091537488726891,
+        "absolute_ci": [
+          0.0023328598453626614,
+          0.0038265917177848544
+        ],
+        "ci": [
+          0.010733837364843766,
+          0.01897107019529688
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      },
+      {
+        "name": "explicit_alpha_for_residual",
+        "scope": "seen",
+        "baseline_model": "residual_transformer",
+        "baseline_view": "market",
+        "candidate_model": "residual_transformer",
+        "candidate_view": "joint",
+        "status": "not_worth_continuing_under_budget",
+        "reason": null,
+        "baseline_rows": 8580,
+        "candidate_rows": 8580,
+        "baseline_only_keys": 0,
+        "candidate_only_keys": 0,
+        "n_pairs": 8580,
+        "n_dates": 572,
+        "folds": [
+          "2024-01-01"
+        ],
+        "segments": [
+          {
+            "fold": "2024-01-01",
+            "start": "2024-01-01",
+            "end": "2025-07-25",
+            "n_dates": 572
+          }
+        ],
+        "equivalent_blocks": 28,
+        "fixed_dates": 0,
+        "baseline_mae": 0.20524088581924932,
+        "candidate_mae": 0.2052502503547906,
+        "absolute_improvement": -9.364535541289687e-06,
+        "relative_improvement": -4.562704698876035e-05,
+        "absolute_ci": [
+          -0.0001114658681710768,
+          6.793156678140048e-05
+        ],
+        "ci": [
+          -0.0005411980105388448,
+          0.00033337131242837506
+        ],
+        "undefined_relative_replicates": 0,
+        "supports_at_least_five_percent": false
+      }
+    ]
+  },
+  "status": "complete",
+  "phase": "validation",
+  "claim_scope": "exploratory reused calendar, outer dates excluded from epoch selection",
+  "expected_runs": [
+    "2023-01-01/direct_transformer-joint-11",
+    "2023-01-01/direct_transformer-joint-23",
+    "2023-01-01/direct_transformer-joint-37",
+    "2023-01-01/residual_transformer-joint-11",
+    "2023-01-01/residual_transformer-joint-23",
+    "2023-01-01/residual_transformer-joint-37",
+    "2023-01-01/residual_transformer-market-11",
+    "2023-01-01/residual_transformer-market-23",
+    "2023-01-01/residual_transformer-market-37",
+    "2024-01-01/direct_transformer-joint-11",
+    "2024-01-01/direct_transformer-joint-23",
+    "2024-01-01/direct_transformer-joint-37",
+    "2024-01-01/residual_transformer-joint-11",
+    "2024-01-01/residual_transformer-joint-23",
+    "2024-01-01/residual_transformer-joint-37",
+    "2024-01-01/residual_transformer-market-11",
+    "2024-01-01/residual_transformer-market-23",
+    "2024-01-01/residual_transformer-market-37"
+  ],
+  "completed_runs": [
+    "2023-01-01/direct_transformer-joint-11",
+    "2023-01-01/direct_transformer-joint-23",
+    "2023-01-01/direct_transformer-joint-37",
+    "2023-01-01/residual_transformer-joint-11",
+    "2023-01-01/residual_transformer-joint-23",
+    "2023-01-01/residual_transformer-joint-37",
+    "2023-01-01/residual_transformer-market-11",
+    "2023-01-01/residual_transformer-market-23",
+    "2023-01-01/residual_transformer-market-37",
+    "2024-01-01/direct_transformer-joint-11",
+    "2024-01-01/direct_transformer-joint-23",
+    "2024-01-01/direct_transformer-joint-37",
+    "2024-01-01/residual_transformer-joint-11",
+    "2024-01-01/residual_transformer-joint-23",
+    "2024-01-01/residual_transformer-joint-37",
+    "2024-01-01/residual_transformer-market-11",
+    "2024-01-01/residual_transformer-market-23",
+    "2024-01-01/residual_transformer-market-37"
+  ],
+  "experiment_sha256": "bcaa38c3a47362cc7d33a96f3a6ba11582aff254dc86ed19fd913110b7026e09",
+  "gpu_elapsed_hours": 0.09375976198277777
+}

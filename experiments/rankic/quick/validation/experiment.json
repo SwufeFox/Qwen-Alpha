@@ -1,0 +1,404 @@
+{
+  "phase": "validation",
+  "config": {
+    "data": {
+      "start": "2020-01-01",
+      "end": "2026-05-20",
+      "assets": [
+        "btc",
+        "eth",
+        "ltc",
+        "xrp",
+        "bch",
+        "etc",
+        "xmr",
+        "zec",
+        "dash",
+        "doge",
+        "ada",
+        "xlm",
+        "eos",
+        "xtz",
+        "link",
+        "dcr",
+        "dot",
+        "uni",
+        "aave",
+        "dgb",
+        "neo",
+        "zrx",
+        "algo",
+        "sushi",
+        "trx",
+        "yfi",
+        "bat",
+        "comp",
+        "mkr",
+        "icp",
+        "crv",
+        "snx"
+      ],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": [
+        "2024-01-01"
+      ],
+      "test_start": "2025-08-01",
+      "holdout_families": [
+        "drawdown"
+      ],
+      "gap_days": 0,
+      "max_train_dates": 64,
+      "max_eval_dates": 28
+    },
+    "encoder": {
+      "window": 64,
+      "patch": 8,
+      "width": 128,
+      "heads": 4,
+      "temporal_layers": 2,
+      "latents": 32
+    },
+    "training": {
+      "epochs": 2,
+      "holdout_epochs": 2,
+      "patience": 2,
+      "microbatch": 2,
+      "batch_size": 16,
+      "learning_rate": 0.0003,
+      "projector_lr": 0.001,
+      "weight_decay": 0.01,
+      "huber_delta": 0.1,
+      "ridge_penalty": 10.0,
+      "checkpointing": true,
+      "gpu_hours": 20.0,
+      "save_checkpoints": true
+    },
+    "inference": {
+      "block_length": 20,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    },
+    "qwen": {
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "text": {
+      "small_window": 16,
+      "small_assets": 4,
+      "decimals": 2,
+      "max_full_tokens": 8192
+    },
+    "seeds": [
+      11
+    ],
+    "methods": [
+      [
+        "mean",
+        "joint"
+      ],
+      [
+        "ridge",
+        "joint"
+      ],
+      [
+        "numeric_mlp",
+        "joint"
+      ],
+      [
+        "numeric_transformer",
+        "joint"
+      ],
+      [
+        "numeric_transformer",
+        "market"
+      ],
+      [
+        "numeric_transformer",
+        "alpha"
+      ],
+      [
+        "random_qwen",
+        "joint"
+      ],
+      [
+        "pretrained_qwen",
+        "joint"
+      ]
+    ]
+  },
+  "source": {
+    "kind": "coin_metrics_audit_snapshot",
+    "revision": "f1a36afb962731c387bb03982758ab0103063da5",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "license_evidence_url": "https://github.com/coinmetrics/data/blob/f1a36afb962731c387bb03982758ab0103063da5/README.md#license",
+    "price": "Daily closing PriceUSD. The vendor date is the UTC interval start, one day before interval_end.",
+    "timing_evidence_url": "https://docs.coinmetrics.io/service-and-support/faqs#what-timestamp-conventions-does-coin-metrics-use",
+    "assumed_publication_lag_hours": 1,
+    "availability": "interval_end plus the assumed publication lag. Blank prices are absent.",
+    "vintage": "The pinned audit snapshot has a single value per interval. Historical releases, revisions and actual publication times cannot be reconstructed; this is not a certified point-in-time price archive.",
+    "files": [
+      {
+        "asset": "btc",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/btc.csv",
+        "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "eth",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/eth.csv",
+        "sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "ltc",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/ltc.csv",
+        "sha256": "a47defa0eae5c5e39b7f4b4392a309d32daffb271f4cfd8e5d2c915dcc009a6e",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "xrp",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/xrp.csv",
+        "sha256": "251ed578003a742e42e3fb239af5c765903384b4cc42fee6b3872be8a5b0b568",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "bch",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/bch.csv",
+        "sha256": "ac397297b3b6481cfd70bfb1c9b36e991deb2a70c50b885f0ed3d68a79aa7423",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "etc",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/etc.csv",
+        "sha256": "01619a6fb1cc16ce61e5fc8474bd907bd2f1ad8ec831e82e36a9b2c99fad1a68",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "xmr",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/xmr.csv",
+        "sha256": "cdb385453105308e4cd690f1496789bcacef8bca2d45d6fc63e10e2ea4f367ed",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "zec",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/zec.csv",
+        "sha256": "90d78b67882d72cc6b3c554a68b330134314abe40e3e99c84e8647749a33d078",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "dash",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/dash.csv",
+        "sha256": "ff980b2017c3ad24cf0883be867b0664e42daa3a676c75954449021719acdaf9",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "doge",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/doge.csv",
+        "sha256": "ab756a42b9c1560dfdba6b1da20eb9a11e6e7263e3df53a7f85ddc45b5b3e0a1",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "ada",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/ada.csv",
+        "sha256": "be2809d07b4fc70b2fdaaf5177fabd9d04893d5db85f4280b02d0170ad99a0e8",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "xlm",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/xlm.csv",
+        "sha256": "f80c092699a51ac1d7b37f9ebe8e50d3adb03fd2411768eca30bb824211c8d56",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "eos",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/eos.csv",
+        "sha256": "f2abecacfcee7ebe38cdcb27668b480546ebcf7fb8c5ccb99e544fc9607a9ce1",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "xtz",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/xtz.csv",
+        "sha256": "5087146d124acdc07ab6378b976fb3b0487f71b88e05a31905e0bd6c00c0049b",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "link",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/link.csv",
+        "sha256": "721fd2c5f0e131357782f2a23585c16f9da5a394c1a6ab0de910f4375ad5fb34",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "dcr",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/dcr.csv",
+        "sha256": "274c5d1e2601cd9eee27271372bc8002681ca996af8e0c47ed387c3a4836ec5c",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "dot",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/dot.csv",
+        "sha256": "cdab3a1581fe214b39786ef383127420eb7dea09f4f692bd658f7359187e85af",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "uni",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/uni.csv",
+        "sha256": "33d05f333d4b8322631710b776c54b312f14542adabd551db19e9bf164df6a40",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "aave",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/aave.csv",
+        "sha256": "c70e5f897e0a8896e5fc3416e87ccef1d5c7d03010f72f56ccc901fe85c481aa",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "dgb",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/dgb.csv",
+        "sha256": "91aa8665aa7102e1b2599b1396becb6f4285da5027f002b7199130216c852381",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "neo",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/neo.csv",
+        "sha256": "e48bb6ba887eb5665d705c9ef1f4f31b729ebc430f2bac054a773dcd52a54bd8",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "zrx",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/zrx.csv",
+        "sha256": "ce7a9081ebc2be921be973ee9f3c6f82ca7bacbe23bd954fb2206fc5a299b48a",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "algo",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/algo.csv",
+        "sha256": "8c7bbe9750f6b0a736be4ec49e5746d1490259df7ef16199357e3427734fe311",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "sushi",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/sushi.csv",
+        "sha256": "df8cf5e9018844722ea44ed372d33507a2cfe087ee59cedc0fda34772d219e5a",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "trx",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/trx.csv",
+        "sha256": "5f7fb5591c2cc39911059bd28137b5e02e1e0368f46430e0e1116a06a536390b",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "yfi",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/yfi.csv",
+        "sha256": "b8dfbe7959404bcf96ef0c24a4691d87e43139ade655ae7eb00cc733ad58fc2c",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "bat",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/bat.csv",
+        "sha256": "36682dd079e2d6524cf6720715d90c46445484ffa5b68d08e6d5612890c5245d",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "comp",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/comp.csv",
+        "sha256": "dd8705c855983e37b5da07702c768d6c4fc31078eb1f408449dd38561c2bdc6c",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "mkr",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/mkr.csv",
+        "sha256": "2a353e8ab3a84ef4970c608cc51521e764ea0cbf58f26f702189e1c6914fdcad",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "icp",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/icp.csv",
+        "sha256": "312fd009cc92e77590eb964d432a8a2fe592c76aa7d492228987c70e86df36d7",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "crv",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/crv.csv",
+        "sha256": "43a60e9f30dbc62ba069af2690f60b1b32843cd83fd342505785bd6d14d58094",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      },
+      {
+        "asset": "snx",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/snx.csv",
+        "sha256": "5b2b35bc074466b779ff41c0920ad121adcde93f27a08a5e50e7b6ded5d94cec",
+        "price_field": "PriceUSD",
+        "interval_end_day_offset": 1
+      }
+    ],
+    "universe": {
+      "kind": "fixed_convenience_universe",
+      "policy": "Every configured asset is eligible at each decision. Missing prices are handled separately. The convenience list is not a historical listing archive and may reflect selection or survivorship bias."
+    }
+  },
+  "code_sha256": "49349f10fa71cacfea6b5e27b17c34316f37c6b863f6f5ba23c97c6389943c32",
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3",
+    "cuda": "13.0",
+    "device": "cuda",
+    "gpu": "Tesla T4"
+  },
+  "folds": [
+    {
+      "fold": "2024-01-01",
+      "train": {
+        "samples": 320,
+        "dates": 64
+      },
+      "evaluate": {
+        "seen": {
+          "samples": 140,
+          "dates": 28
+        }
+      }
+    }
+  ],
+  "lock_sha256": null
+}

@@ -1,0 +1,15 @@
+test_exact_xor_has_zero_unimodal_information (test_data.DataProperties.test_exact_xor_has_zero_unimodal_information) ... ok
+test_future_and_late_publication_are_invisible (test_data.DataProperties.test_future_and_late_publication_are_invisible) ... ok
+test_labels_do_not_cross_validation_cut (test_data.DataProperties.test_labels_do_not_cross_validation_cut) ... ok
+test_synthetic_control_seed_is_reproducible (test_data.DataProperties.test_synthetic_control_seed_is_reproducible) ... ok
+test_unmatured_label_is_excluded_even_if_interval_ended (test_data.DataProperties.test_unmatured_label_is_excluded_even_if_interval_ended) ... ok
+test_all_missing_sample_has_canonical_output (test_torch.EncoderProperties.test_all_missing_sample_has_canonical_output) ... ok
+test_asset_permutation_invariance (test_torch.EncoderProperties.test_asset_permutation_invariance) ... ok
+test_frozen_tiny_qwen_passes_gradient_to_projector (test_torch.EncoderProperties.test_frozen_tiny_qwen_passes_gradient_to_projector) ... ok
+test_missing_nan_and_zero_are_equivalent (test_torch.EncoderProperties.test_missing_nan_and_zero_are_equivalent) ... ok
+test_padding_assets_do_not_change_representation (test_torch.EncoderProperties.test_padding_assets_do_not_change_representation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.523s
+
+OK

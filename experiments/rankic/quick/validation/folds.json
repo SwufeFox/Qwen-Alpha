@@ -1,0 +1,15 @@
+[
+  {
+    "fold": "2024-01-01",
+    "train": {
+      "samples": 320,
+      "dates": 64
+    },
+    "evaluate": {
+      "seen": {
+        "samples": 140,
+        "dates": 28
+      }
+    }
+  }
+]

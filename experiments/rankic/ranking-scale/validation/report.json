@@ -1,0 +1,715 @@
+{
+  "status": "complete",
+  "phase": "validation",
+  "experiment_sha256": "3f919e4afadf9a67118e48273c0c89e5d9e56e046fc1abd3e25b43e656cc26f0",
+  "expected_runs": [
+    "2023-01-01/quarter/0",
+    "2023-01-01/quarter/1",
+    "2023-01-01/quarter/2",
+    "2023-01-01/quarter/3",
+    "2023-01-01/half/0",
+    "2023-01-01/half/1",
+    "2023-01-01/original/0",
+    "2023-01-01/extended/0",
+    "2024-01-01/quarter/0",
+    "2024-01-01/quarter/1",
+    "2024-01-01/quarter/2",
+    "2024-01-01/quarter/3",
+    "2024-01-01/half/0",
+    "2024-01-01/half/1",
+    "2024-01-01/original/0",
+    "2024-01-01/extended/0"
+  ],
+  "completed_runs": [
+    "2023-01-01/quarter/0",
+    "2023-01-01/quarter/1",
+    "2023-01-01/quarter/2",
+    "2023-01-01/quarter/3",
+    "2023-01-01/half/0",
+    "2023-01-01/half/1",
+    "2023-01-01/original/0",
+    "2023-01-01/extended/0",
+    "2024-01-01/quarter/0",
+    "2024-01-01/quarter/1",
+    "2024-01-01/quarter/2",
+    "2024-01-01/quarter/3",
+    "2024-01-01/half/0",
+    "2024-01-01/half/1",
+    "2024-01-01/original/0",
+    "2024-01-01/extended/0"
+  ],
+  "coverage": {
+    "2023-01-01": {
+      "train": {
+        "first_calendar_date": "2021-01-01",
+        "stop_calendar_date_exclusive": "2023-01-01",
+        "calendar_dates": 730,
+        "eligible_dates": 579,
+        "complete_label_dates": 573,
+        "insufficient_eligible_dates": 151,
+        "full_labels_unavailable_dates": 6
+      },
+      "validation": {
+        "first_calendar_date": "2023-01-01",
+        "stop_calendar_date_exclusive": "2024-01-01",
+        "calendar_dates": 365,
+        "eligible_dates": 365,
+        "complete_label_dates": 359,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      },
+      "original_train_dates": 359,
+      "extended_train_dates": 573,
+      "first_eligible_train_date": "2021-06-01"
+    },
+    "2024-01-01": {
+      "train": {
+        "first_calendar_date": "2021-01-01",
+        "stop_calendar_date_exclusive": "2024-01-01",
+        "calendar_dates": 1095,
+        "eligible_dates": 944,
+        "complete_label_dates": 938,
+        "insufficient_eligible_dates": 151,
+        "full_labels_unavailable_dates": 6
+      },
+      "validation": {
+        "first_calendar_date": "2024-01-01",
+        "stop_calendar_date_exclusive": "2025-08-01",
+        "calendar_dates": 578,
+        "eligible_dates": 578,
+        "complete_label_dates": 572,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      },
+      "original_train_dates": 724,
+      "extended_train_dates": 938,
+      "first_eligible_train_date": "2021-06-01"
+    }
+  },
+  "pooled": {
+    "n_dates": 931,
+    "mean_rankic": {
+      "quarter": {
+        "factor_train_median": 0.060113202879717435,
+        "static_pairwise": 0.05944571961278676,
+        "context_intercept": 0.05944571961278676,
+        "context_pairwise": 0.05756190022068908
+      },
+      "half": {
+        "factor_train_median": 0.061799150858257164,
+        "static_pairwise": 0.059761364150754344,
+        "context_intercept": 0.059761364150754344,
+        "context_pairwise": 0.0563916363003327
+      },
+      "original": {
+        "factor_train_median": 0.06494346482046862,
+        "static_pairwise": 0.059761364150754344,
+        "context_intercept": 0.059761364150754344,
+        "context_pairwise": 0.057701365370253374
+      },
+      "extended": {
+        "factor_train_median": 0.059761364150754344,
+        "static_pairwise": 0.059761364150754344,
+        "context_intercept": 0.059761364150754344,
+        "context_pairwise": 0.05894548286943281
+      }
+    },
+    "scale_contrasts": [
+      {
+        "smaller": "quarter",
+        "larger": "half",
+        "context_rankic": {
+          "delta": -0.001170263920356382,
+          "ci": [
+            -0.003964694513448828,
+            0.0025971431802090084
+          ],
+          "n_dates": 931,
+          "equivalent_blocks": 45,
+          "inference_supported": true
+        },
+        "median_rankic": {
+          "delta": 0.0016859479785397155,
+          "ci": [
+            -0.0029587792228678044,
+            0.005317713518017254
+          ],
+          "n_dates": 931,
+          "equivalent_blocks": 45,
+          "inference_supported": true
+        },
+        "context_minus_median": {
+          "delta": -0.0028562118988960973,
+          "ci": [
+            -0.007530577131076563,
+            0.003046234085262147
+          ],
+          "n_dates": 931,
+          "equivalent_blocks": 45,
+          "inference_supported": true
+        }
+      },
+      {
+        "smaller": "half",
+        "larger": "original",
+        "context_rankic": {
+          "delta": 0.0013097290699206818,
+          "ci": [
+            -0.0011397232875492553,
+            0.003947723199710477
+          ],
+          "n_dates": 931,
+          "equivalent_blocks": 45,
+          "inference_supported": true
+        },
+        "median_rankic": {
+          "delta": 0.003144313962211466,
+          "ci": [
+            -0.0028568361689923667,
+            0.009404627801978
+          ],
+          "n_dates": 931,
+          "equivalent_blocks": 45,
+          "inference_supported": true
+        },
+        "context_minus_median": {
+          "delta": -0.0018345848922907853,
+          "ci": [
+            -0.007848048735239458,
+            0.0039508582846843054
+          ],
+          "n_dates": 931,
+          "equivalent_blocks": 45,
+          "inference_supported": true
+        }
+      },
+      {
+        "smaller": "original",
+        "larger": "extended",
+        "context_rankic": {
+          "delta": 0.001244117499179431,
+          "ci": [
+            -0.006690704694899183,
+            0.008062454162443881
+          ],
+          "n_dates": 931,
+          "equivalent_blocks": 45,
+          "inference_supported": true
+        },
+        "median_rankic": {
+          "delta": -0.005182100669714276,
+          "ci": [
+            -0.020798225240024785,
+            0.0067976222713329575
+          ],
+          "n_dates": 931,
+          "equivalent_blocks": 45,
+          "inference_supported": true
+        },
+        "context_minus_median": {
+          "delta": 0.006426218168893707,
+          "ci": [
+            -0.0036348924620641016,
+            0.020147764737911782
+          ],
+          "n_dates": 931,
+          "equivalent_blocks": 45,
+          "inference_supported": true
+        }
+      }
+    ],
+    "extended_comparisons": [
+      {
+        "name": "context_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "context_pairwise",
+        "n_dates": 931,
+        "baseline_top3_rankic": 0.05976136415075431,
+        "candidate_top3_rankic": 0.058945482869432825,
+        "rankic_improvement": -0.0008158812813214844,
+        "ci": [
+          -0.01854042760174956,
+          0.025687736503091637
+        ],
+        "equivalent_blocks": 45,
+        "inference_supported": true,
+        "changed_dates": 864,
+        "change_rate": 0.9280343716433942,
+        "mean_selected_overlap": 0.38131041890440387
+      },
+      {
+        "name": "static_pairwise_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "static_pairwise",
+        "n_dates": 931,
+        "baseline_top3_rankic": 0.05976136415075431,
+        "candidate_top3_rankic": 0.05976136415075431,
+        "rankic_improvement": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "equivalent_blocks": 45,
+        "inference_supported": true,
+        "changed_dates": 0,
+        "change_rate": 0.0,
+        "mean_selected_overlap": 1.0
+      },
+      {
+        "name": "context_vs_static_pairwise",
+        "baseline": "static_pairwise",
+        "candidate": "context_pairwise",
+        "n_dates": 931,
+        "baseline_top3_rankic": 0.05976136415075431,
+        "candidate_top3_rankic": 0.058945482869432825,
+        "rankic_improvement": -0.0008158812813214844,
+        "ci": [
+          -0.01854042760174956,
+          0.025687736503091637
+        ],
+        "equivalent_blocks": 45,
+        "inference_supported": true,
+        "changed_dates": 864,
+        "change_rate": 0.9280343716433942,
+        "mean_selected_overlap": 0.38131041890440387
+      },
+      {
+        "name": "context_vs_own_intercept",
+        "baseline": "context_intercept",
+        "candidate": "context_pairwise",
+        "n_dates": 931,
+        "baseline_top3_rankic": 0.05976136415075431,
+        "candidate_top3_rankic": 0.058945482869432825,
+        "rankic_improvement": -0.0008158812813214844,
+        "ci": [
+          -0.01854042760174956,
+          0.025687736503091637
+        ],
+        "equivalent_blocks": 45,
+        "inference_supported": true,
+        "changed_dates": 864,
+        "change_rate": 0.9280343716433942,
+        "mean_selected_overlap": 0.38131041890440387
+      }
+    ]
+  },
+  "by_fold": {
+    "2023-01-01": {
+      "n_dates": 359,
+      "mean_rankic": {
+        "quarter": {
+          "factor_train_median": 0.06339855354378508,
+          "static_pairwise": 0.06953254136736371,
+          "context_intercept": 0.06953254136736371,
+          "context_pairwise": 0.05411992667437667
+        },
+        "half": {
+          "factor_train_median": 0.062673414260181,
+          "static_pairwise": 0.06993025337130146,
+          "context_intercept": 0.06993025337130146,
+          "context_pairwise": 0.05287765165896414
+        },
+        "original": {
+          "factor_train_median": 0.06295455259075534,
+          "static_pairwise": 0.06993025337130146,
+          "context_intercept": 0.06993025337130146,
+          "context_pairwise": 0.05084858886357536
+        },
+        "extended": {
+          "factor_train_median": 0.06993025337130146,
+          "static_pairwise": 0.06993025337130146,
+          "context_intercept": 0.06993025337130146,
+          "context_pairwise": 0.06047208365697169
+        }
+      },
+      "scale_contrasts": [
+        {
+          "smaller": "quarter",
+          "larger": "half",
+          "context_rankic": {
+            "delta": -0.0012422750154125338,
+            "ci": [
+              -0.00360238997984051,
+              0.001751078776131432
+            ],
+            "n_dates": 359,
+            "equivalent_blocks": 17,
+            "inference_supported": false
+          },
+          "median_rankic": {
+            "delta": -0.0007251392836040883,
+            "ci": [
+              -0.009190486057153306,
+              0.004817641285253542
+            ],
+            "n_dates": 359,
+            "equivalent_blocks": 17,
+            "inference_supported": false
+          },
+          "context_minus_median": {
+            "delta": -0.0005171357318084451,
+            "ci": [
+              -0.007488794001777429,
+              0.009821019922156678
+            ],
+            "n_dates": 359,
+            "equivalent_blocks": 17,
+            "inference_supported": false
+          }
+        },
+        {
+          "smaller": "half",
+          "larger": "original",
+          "context_rankic": {
+            "delta": -0.002029062795388783,
+            "ci": [
+              -0.005811593647132976,
+              0.0018775297275540612
+            ],
+            "n_dates": 359,
+            "equivalent_blocks": 17,
+            "inference_supported": false
+          },
+          "median_rankic": {
+            "delta": 0.00028113833057435766,
+            "ci": [
+              -0.0013515569328391283,
+              0.0017684696635466273
+            ],
+            "n_dates": 359,
+            "equivalent_blocks": 17,
+            "inference_supported": false
+          },
+          "context_minus_median": {
+            "delta": -0.002310201125963142,
+            "ci": [
+              -0.006031284044530933,
+              0.0016818133683858115
+            ],
+            "n_dates": 359,
+            "equivalent_blocks": 17,
+            "inference_supported": false
+          }
+        },
+        {
+          "smaller": "original",
+          "larger": "extended",
+          "context_rankic": {
+            "delta": 0.00962349479339633,
+            "ci": [
+              -0.00012116677952198785,
+              0.01780804209366286
+            ],
+            "n_dates": 359,
+            "equivalent_blocks": 17,
+            "inference_supported": false
+          },
+          "median_rankic": {
+            "delta": 0.006975700780546107,
+            "ci": [
+              -0.015937136945869974,
+              0.01998061792261152
+            ],
+            "n_dates": 359,
+            "equivalent_blocks": 17,
+            "inference_supported": false
+          },
+          "context_minus_median": {
+            "delta": 0.0026477940128502224,
+            "ci": [
+              -0.008854252648583177,
+              0.023388271364974664
+            ],
+            "n_dates": 359,
+            "equivalent_blocks": 17,
+            "inference_supported": false
+          }
+        }
+      ],
+      "extended_comparisons": [
+        {
+          "name": "context_vs_factor_median",
+          "baseline": "factor_train_median",
+          "candidate": "context_pairwise",
+          "n_dates": 359,
+          "baseline_top3_rankic": 0.06993025337130152,
+          "candidate_top3_rankic": 0.06047208365697165,
+          "rankic_improvement": -0.009458169714329868,
+          "ci": [
+            -0.035444944207654344,
+            0.03505723699705201
+          ],
+          "equivalent_blocks": 17,
+          "inference_supported": false,
+          "changed_dates": 337,
+          "change_rate": 0.9387186629526463,
+          "mean_selected_overlap": 0.233983286908078
+        },
+        {
+          "name": "static_pairwise_vs_factor_median",
+          "baseline": "factor_train_median",
+          "candidate": "static_pairwise",
+          "n_dates": 359,
+          "baseline_top3_rankic": 0.06993025337130152,
+          "candidate_top3_rankic": 0.06993025337130152,
+          "rankic_improvement": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent_blocks": 17,
+          "inference_supported": false,
+          "changed_dates": 0,
+          "change_rate": 0.0,
+          "mean_selected_overlap": 1.0
+        },
+        {
+          "name": "context_vs_static_pairwise",
+          "baseline": "static_pairwise",
+          "candidate": "context_pairwise",
+          "n_dates": 359,
+          "baseline_top3_rankic": 0.06993025337130152,
+          "candidate_top3_rankic": 0.06047208365697165,
+          "rankic_improvement": -0.009458169714329868,
+          "ci": [
+            -0.035444944207654344,
+            0.03505723699705201
+          ],
+          "equivalent_blocks": 17,
+          "inference_supported": false,
+          "changed_dates": 337,
+          "change_rate": 0.9387186629526463,
+          "mean_selected_overlap": 0.233983286908078
+        },
+        {
+          "name": "context_vs_own_intercept",
+          "baseline": "context_intercept",
+          "candidate": "context_pairwise",
+          "n_dates": 359,
+          "baseline_top3_rankic": 0.06993025337130152,
+          "candidate_top3_rankic": 0.06047208365697165,
+          "rankic_improvement": -0.009458169714329868,
+          "ci": [
+            -0.035444944207654344,
+            0.03505723699705201
+          ],
+          "equivalent_blocks": 17,
+          "inference_supported": false,
+          "changed_dates": 337,
+          "change_rate": 0.9387186629526463,
+          "mean_selected_overlap": 0.233983286908078
+        }
+      ]
+    },
+    "2024-01-01": {
+      "n_dates": 572,
+      "mean_rankic": {
+        "quarter": {
+          "factor_train_median": 0.058051243284612045,
+          "static_pairwise": 0.053115004560526057,
+          "context_intercept": 0.053115004560526057,
+          "context_pairwise": 0.059722159841539
+        },
+        "half": {
+          "factor_train_median": 0.06125044358327348,
+          "static_pairwise": 0.05337914172037601,
+          "context_intercept": 0.05337914172037601,
+          "context_pairwise": 0.05859709169587694
+        },
+        "original": {
+          "factor_train_median": 0.06619175064296348,
+          "static_pairwise": 0.05337914172037601,
+          "context_intercept": 0.05337914172037601,
+          "context_pairwise": 0.0620023212546894
+        },
+        "extended": {
+          "factor_train_median": 0.05337914172037601,
+          "static_pairwise": 0.05337914172037601,
+          "context_intercept": 0.05337914172037601,
+          "context_pairwise": 0.05798735405347746
+        }
+      },
+      "scale_contrasts": [
+        {
+          "smaller": "quarter",
+          "larger": "half",
+          "context_rankic": {
+            "delta": -0.0011250681456620487,
+            "ci": [
+              -0.005487496045148743,
+              0.004420777707664652
+            ],
+            "n_dates": 572,
+            "equivalent_blocks": 28,
+            "inference_supported": true
+          },
+          "median_rankic": {
+            "delta": 0.0031992002986614386,
+            "ci": [
+              -0.0016518912758595869,
+              0.008401649783135528
+            ],
+            "n_dates": 572,
+            "equivalent_blocks": 28,
+            "inference_supported": true
+          },
+          "context_minus_median": {
+            "delta": -0.004324268444323487,
+            "ci": [
+              -0.01081950858699375,
+              0.002407213709431736
+            ],
+            "n_dates": 572,
+            "equivalent_blocks": 28,
+            "inference_supported": true
+          }
+        },
+        {
+          "smaller": "half",
+          "larger": "original",
+          "context_rankic": {
+            "delta": 0.0034052295588124617,
+            "ci": [
+              -0.00010640090728730462,
+              0.007057205715660301
+            ],
+            "n_dates": 572,
+            "equivalent_blocks": 28,
+            "inference_supported": true
+          },
+          "median_rankic": {
+            "delta": 0.00494130705969,
+            "ci": [
+              -0.004360158249532081,
+              0.015563691485255831
+            ],
+            "n_dates": 572,
+            "equivalent_blocks": 28,
+            "inference_supported": true
+          },
+          "context_minus_median": {
+            "delta": -0.00153607750087754,
+            "ci": [
+              -0.010757600006523834,
+              0.007285768171843208
+            ],
+            "n_dates": 572,
+            "equivalent_blocks": 28,
+            "inference_supported": true
+          }
+        },
+        {
+          "smaller": "original",
+          "larger": "extended",
+          "context_rankic": {
+            "delta": -0.0040149672012119424,
+            "ci": [
+              -0.016561217896795585,
+              0.006179487516378057
+            ],
+            "n_dates": 572,
+            "equivalent_blocks": 28,
+            "inference_supported": true
+          },
+          "median_rankic": {
+            "delta": -0.012812608922587487,
+            "ci": [
+              -0.034319608801839374,
+              0.005903788785674588
+            ],
+            "n_dates": 572,
+            "equivalent_blocks": 28,
+            "inference_supported": true
+          },
+          "context_minus_median": {
+            "delta": 0.008797641721375545,
+            "ci": [
+              -0.007467694545143602,
+              0.02652575977134482
+            ],
+            "n_dates": 572,
+            "equivalent_blocks": 28,
+            "inference_supported": true
+          }
+        }
+      ],
+      "extended_comparisons": [
+        {
+          "name": "context_vs_factor_median",
+          "baseline": "factor_train_median",
+          "candidate": "context_pairwise",
+          "n_dates": 572,
+          "baseline_top3_rankic": 0.05337914172037603,
+          "candidate_top3_rankic": 0.05798735405347748,
+          "rankic_improvement": 0.00460821233310145,
+          "ci": [
+            -0.022070446894811798,
+            0.034189972548688836
+          ],
+          "equivalent_blocks": 28,
+          "inference_supported": true,
+          "changed_dates": 527,
+          "change_rate": 0.9213286713286714,
+          "mean_selected_overlap": 0.47377622377622375
+        },
+        {
+          "name": "static_pairwise_vs_factor_median",
+          "baseline": "factor_train_median",
+          "candidate": "static_pairwise",
+          "n_dates": 572,
+          "baseline_top3_rankic": 0.05337914172037603,
+          "candidate_top3_rankic": 0.05337914172037603,
+          "rankic_improvement": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "equivalent_blocks": 28,
+          "inference_supported": true,
+          "changed_dates": 0,
+          "change_rate": 0.0,
+          "mean_selected_overlap": 1.0
+        },
+        {
+          "name": "context_vs_static_pairwise",
+          "baseline": "static_pairwise",
+          "candidate": "context_pairwise",
+          "n_dates": 572,
+          "baseline_top3_rankic": 0.05337914172037603,
+          "candidate_top3_rankic": 0.05798735405347748,
+          "rankic_improvement": 0.00460821233310145,
+          "ci": [
+            -0.022070446894811798,
+            0.034189972548688836
+          ],
+          "equivalent_blocks": 28,
+          "inference_supported": true,
+          "changed_dates": 527,
+          "change_rate": 0.9213286713286714,
+          "mean_selected_overlap": 0.47377622377622375
+        },
+        {
+          "name": "context_vs_own_intercept",
+          "baseline": "context_intercept",
+          "candidate": "context_pairwise",
+          "n_dates": 572,
+          "baseline_top3_rankic": 0.05337914172037603,
+          "candidate_top3_rankic": 0.05798735405347748,
+          "rankic_improvement": 0.00460821233310145,
+          "ci": [
+            -0.022070446894811798,
+            0.034189972548688836
+          ],
+          "equivalent_blocks": 28,
+          "inference_supported": true,
+          "changed_dates": 527,
+          "change_rate": 0.9213286713286714,
+          "mean_selected_overlap": 0.47377622377622375
+        }
+      ]
+    }
+  },
+  "supports_history_expansion": false,
+  "supports_more_model_compute": false,
+  "elapsed_seconds": 55.73799611200002
+}

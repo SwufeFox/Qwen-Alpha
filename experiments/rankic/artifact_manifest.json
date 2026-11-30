@@ -1,0 +1,2114 @@
+{
+  "schema_version": 1,
+  "experiments": {
+    "quick": {
+      "original_file": "rankic-colab-quick-results.zip",
+      "bytes": 26501259,
+      "sha256": "4c640d8332e168cc18ea6c16ed44cd1b25b2435800737c473c0bde7d703d45ec",
+      "text_files": [
+        {
+          "member": "quick-4c81a9ceea67/config.json",
+          "path": "experiments/rankic/quick/config.json",
+          "bytes": 2105,
+          "sha256": "4c81a9ceea67a1ab838f0c15edfc3401747722fb63ca75f2e4ae4a71ec7b2791"
+        },
+        {
+          "member": "quick-4c81a9ceea67/gpu_budget.jsonl",
+          "path": "experiments/rankic/quick/gpu_budget.jsonl",
+          "bytes": 1536,
+          "sha256": "9b0b62f10e69bf37137a6be526e513e2eb60655b27d800f9590434e8c92e186f"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/report.json",
+          "path": "experiments/rankic/quick/validation/report.json",
+          "bytes": 21008,
+          "sha256": "fa341c69d0f84055ee4af602b8bf110ef3d839f71a06765e7e19be8f65b4fc2f"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/data_manifest.json",
+          "path": "experiments/rankic/quick/validation/data_manifest.json",
+          "bytes": 20797,
+          "sha256": "9e81190e3187c71a724d0029c6f325f592f5f70e9e5de157dc44110637265725"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/events.jsonl",
+          "path": "experiments/rankic/quick/validation/events.jsonl",
+          "bytes": 2113,
+          "sha256": "38ec32179a90f8a6ac3dd66ca0d6ed4fe233362fc44d4e04b5ef7c0fa1f798ea"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/predictions.csv",
+          "path": "experiments/rankic/quick/validation/predictions.csv",
+          "bytes": 184282,
+          "sha256": "e90085197ee49fcbc8e04d8559111ff7f9788a1768051e4ea48c4ab62b579be5"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/metrics.csv",
+          "path": "experiments/rankic/quick/validation/metrics.csv",
+          "bytes": 640,
+          "sha256": "1cebef671b42e181e2c12a535cc68b04daa5abea039df2b3488850c1fe882f66"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/experiment.json",
+          "path": "experiments/rankic/quick/validation/experiment.json",
+          "bytes": 14484,
+          "sha256": "fcafbc023ef329d06fe64d086c4f16c08975f5346085f16cb22a76870fbcabb7"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/folds.json",
+          "path": "experiments/rankic/quick/validation/folds.json",
+          "bytes": 192,
+          "sha256": "6ed3ed694b2567bb05745c6e3ddf192d90eb6d8d073d4daa499140ffe95e0aa4"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/normalization.json",
+          "path": "experiments/rankic/quick/validation/runs/2024-01-01/normalization.json",
+          "bytes": 591,
+          "sha256": "461be1bdd0b15ab1d1316c9e6fa38c52d1f7eb175ddb3954ad2fa17ca1eb55e5"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/numeric_transformer-market-11/result.json",
+          "path": "experiments/rankic/quick/validation/runs/2024-01-01/numeric_transformer-market-11/result.json",
+          "bytes": 60915,
+          "sha256": "316d86357c91ff5056a9951cc6667a7be0f397dd6bb617f1a014142f4ffdda26"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/random_qwen-joint-11/result.json",
+          "path": "experiments/rankic/quick/validation/runs/2024-01-01/random_qwen-joint-11/result.json",
+          "bytes": 59624,
+          "sha256": "e1cfa6b537ade6961dc1b28c5fb48fb932edabb874c8ab3dc8f13865c952a88b"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/numeric_transformer-alpha-11/result.json",
+          "path": "experiments/rankic/quick/validation/runs/2024-01-01/numeric_transformer-alpha-11/result.json",
+          "bytes": 60787,
+          "sha256": "3fee74f0569cd09a7d790601140534f523eda721b543f3b9d263671233dc79a4"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/ridge-joint-11/result.json",
+          "path": "experiments/rankic/quick/validation/runs/2024-01-01/ridge-joint-11/result.json",
+          "bytes": 63144,
+          "sha256": "ad6187f56fefe54f0bec839d034aac18907fc9cf1115cd58aada5a474d7f60ce"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/numeric_transformer-joint-11/result.json",
+          "path": "experiments/rankic/quick/validation/runs/2024-01-01/numeric_transformer-joint-11/result.json",
+          "bytes": 60769,
+          "sha256": "55734f61a2e29fa4f075b06b72fbaefcb226296a27180026e0b44c863f4f30fc"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/mean-joint-11/result.json",
+          "path": "experiments/rankic/quick/validation/runs/2024-01-01/mean-joint-11/result.json",
+          "bytes": 58035,
+          "sha256": "2b1e9e9047f7c911ffd28ff2a1dc7d49c08c40085fb2fcfec2d275c00bd879fd"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/pretrained_qwen-joint-11/result.json",
+          "path": "experiments/rankic/quick/validation/runs/2024-01-01/pretrained_qwen-joint-11/result.json",
+          "bytes": 60049,
+          "sha256": "f91112a6e44f644e1fb204fcee3d033e31f2c0731a16810d62e99cbfc313bf76"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/numeric_mlp-joint-11/result.json",
+          "path": "experiments/rankic/quick/validation/runs/2024-01-01/numeric_mlp-joint-11/result.json",
+          "bytes": 59675,
+          "sha256": "fb773120c1dc523e8a4692413782022a013602a9759969452336249a007c5361"
+        },
+        {
+          "member": "quick-4c81a9ceea67/gpu-benchmark/benchmark.json",
+          "path": "experiments/rankic/quick/gpu-benchmark/benchmark.json",
+          "bytes": 3188,
+          "sha256": "806868af4c1623fe89dcfa3a65382ec74e7283a8f5f759a22ec3777b84fb45f2"
+        },
+        {
+          "member": "controls-quick/source_containment-joint-11.json",
+          "path": "experiments/rankic/quick/controls-quick/source_containment-joint-11.json",
+          "bytes": 17589,
+          "sha256": "eca56e2c916c8461556205c44f1933ee557180188eaf0f19d093aef07957788a"
+        },
+        {
+          "member": "controls-quick/xor-joint-11.json",
+          "path": "experiments/rankic/quick/controls-quick/xor-joint-11.json",
+          "bytes": 17413,
+          "sha256": "fd6b714ce64c70fa5ebb171333ffa5c48f8c7ad6f1f4c8ebc52009b428ff3bc9"
+        },
+        {
+          "member": "controls-quick/source_containment-market-11.json",
+          "path": "experiments/rankic/quick/controls-quick/source_containment-market-11.json",
+          "bytes": 17444,
+          "sha256": "9e57ca6232b20ac365d868ef67cb06fda4edcad74c0f40c772dc1a9ccb1e69f6"
+        },
+        {
+          "member": "controls-quick/source_containment-alpha-11.json",
+          "path": "experiments/rankic/quick/controls-quick/source_containment-alpha-11.json",
+          "bytes": 17762,
+          "sha256": "c80b6d7eb578d511ef071dddd0b415b7adb5867a315b80a2d2bff36a408241dc"
+        },
+        {
+          "member": "controls-quick/unique-alpha-11.json",
+          "path": "experiments/rankic/quick/controls-quick/unique-alpha-11.json",
+          "bytes": 17222,
+          "sha256": "c063304c8c74feeaac23a4909fc7e75ae5403ee5e64fa3588c5074f501c277c2"
+        },
+        {
+          "member": "controls-quick/xor-alpha-11.json",
+          "path": "experiments/rankic/quick/controls-quick/xor-alpha-11.json",
+          "bytes": 16967,
+          "sha256": "5b2b4bcb7665632c0f4145589a3c70a6d7c841f03bf9ac1e398d6d5dfcc40edb"
+        },
+        {
+          "member": "controls-quick/redundant-joint-11.json",
+          "path": "experiments/rankic/quick/controls-quick/redundant-joint-11.json",
+          "bytes": 17566,
+          "sha256": "b58193bf7d2f212bc1d0e8d1701fd39d03e1cf41506d7e9d8b1f67a65c3c9016"
+        },
+        {
+          "member": "controls-quick/null-market-11.json",
+          "path": "experiments/rankic/quick/controls-quick/null-market-11.json",
+          "bytes": 16900,
+          "sha256": "5c34ef41fc77bc31f0f6916b62cf2d33d4760a956f73eceaa063164b2ac0a786"
+        },
+        {
+          "member": "controls-quick/null-alpha-11.json",
+          "path": "experiments/rankic/quick/controls-quick/null-alpha-11.json",
+          "bytes": 16969,
+          "sha256": "307bd44a98f56bc2950ced9b1b022732afadc96bedebe62fc18f45dc0ee52c14"
+        },
+        {
+          "member": "controls-quick/xor-market-11.json",
+          "path": "experiments/rankic/quick/controls-quick/xor-market-11.json",
+          "bytes": 16902,
+          "sha256": "664fd9288a20b3dd8e6e96ee511c4261b89dee514d1709c61b698ed445a404d5"
+        },
+        {
+          "member": "controls-quick/redundant-market-11.json",
+          "path": "experiments/rankic/quick/controls-quick/redundant-market-11.json",
+          "bytes": 17592,
+          "sha256": "a1aad7c169edb70fa319103628b6343b0159b87d8da71456a7d645ec1a3a5633"
+        },
+        {
+          "member": "controls-quick/null-joint-11.json",
+          "path": "experiments/rankic/quick/controls-quick/null-joint-11.json",
+          "bytes": 16902,
+          "sha256": "314e1631bf875ed1149116dc16be2887a6c8bc2f7aa5bd02aab1bbf1d6727d0c"
+        },
+        {
+          "member": "controls-quick/unique-market-11.json",
+          "path": "experiments/rankic/quick/controls-quick/unique-market-11.json",
+          "bytes": 17586,
+          "sha256": "bb0aeb671894ad9e9e6f6cb287cdb0e017d09576be4caae78bddf2d07d676fdb"
+        },
+        {
+          "member": "controls-quick/unique-joint-11.json",
+          "path": "experiments/rankic/quick/controls-quick/unique-joint-11.json",
+          "bytes": 17606,
+          "sha256": "e962ff004b4b9ceea2a25f7bc2afd2da9d6603fe5e8f69f35a1aaeef443eea9d"
+        },
+        {
+          "member": "controls-quick/controls.csv",
+          "path": "experiments/rankic/quick/controls-quick/controls.csv",
+          "bytes": 1207,
+          "sha256": "030aa8dfe9811bcf672503a9602b380e05e4dc46adcfb2c5fbd6aa4b11ce06de"
+        },
+        {
+          "member": "controls-quick/redundant-alpha-11.json",
+          "path": "experiments/rankic/quick/controls-quick/redundant-alpha-11.json",
+          "bytes": 17496,
+          "sha256": "8003298f9ed62f4ee8fb6ccb3e14806271a23f6b04c81bd55f5333308ca55037"
+        }
+      ],
+      "checkpoint_members": [
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/numeric_transformer-market-11/trainable.pt",
+          "bytes": 4033173,
+          "sha256": "a566dd4a1cd001639a517cb3a71c3b05df2c5aade994d67229500aec2bf8b278"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/random_qwen-joint-11/trainable.pt",
+          "bytes": 7104233,
+          "sha256": "0730bd75f307426017e12af5ad7060b92e7eb409f6f7ff8a01900ce7c0c30990"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/numeric_transformer-alpha-11/trainable.pt",
+          "bytes": 4033173,
+          "sha256": "a80325f451c73a72070fca0f9f05196efac5d3cc04849f2c21fb351e7bb9fb38"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/numeric_transformer-joint-11/trainable.pt",
+          "bytes": 4033173,
+          "sha256": "3c8bc2c053c0660ad1849f5fd87efbb4bde3185dd376b707d490984405492799"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/pretrained_qwen-joint-11/trainable.pt",
+          "bytes": 7104233,
+          "sha256": "f99ad812e36cf1437ac190ba0914bb6bba3dbd05004167897ea7c119c897fe19"
+        },
+        {
+          "member": "quick-4c81a9ceea67/validation/runs/2024-01-01/numeric_mlp-joint-11/trainable.pt",
+          "bytes": 2439333,
+          "sha256": "8b7f5c60508d611510ce4152948783315c0329a8cd8fade731c8ca32711fc10e"
+        }
+      ],
+      "source_archives": [],
+      "log": {
+        "path": "experiments/rankic/quick/colab.log",
+        "bytes": 117948,
+        "sha256": "b7fe5f4ead76c0d900e0640bb81abb5fa4c0ef1ba0131e8beca8ff537780f25b"
+      }
+    },
+    "numeric": {
+      "original_file": "rankic-colab-numeric-study-results.zip",
+      "bytes": 84179388,
+      "sha256": "dc63a5d3477cb59aa9085aa2923a70080abc9b43fcb5369ca25cb2085f8e65f7",
+      "text_files": [
+        {
+          "member": "remote_failure.txt",
+          "path": "experiments/rankic/numeric/remote_failure.txt",
+          "bytes": 322,
+          "sha256": "6aed8d50ba4742f0f0a992dcb6db661386a9b1ea0ef85ddf5849375ecef642a7"
+        },
+        {
+          "member": "study-85477665475d/config.json",
+          "path": "experiments/rankic/numeric/config.json",
+          "bytes": 2045,
+          "sha256": "85477665475d4fa62775b819ae06175245eca0e3b206caa5a51ae06f74f54851"
+        },
+        {
+          "member": "study-85477665475d/gpu_budget.jsonl",
+          "path": "experiments/rankic/numeric/gpu_budget.jsonl",
+          "bytes": 4118,
+          "sha256": "59996c672ea11e3154d2ef45c4e30b1c422512520ebe1cf1842140d4e00169bc"
+        },
+        {
+          "member": "study-85477665475d/validation/experiment.json",
+          "path": "experiments/rankic/numeric/validation/experiment.json",
+          "bytes": 14637,
+          "sha256": "4bba91a83aa8e9d6e6fa8ba365f3527aaf3d087a0b0ca0bcf9b8ab1a37b6ba32"
+        },
+        {
+          "member": "study-85477665475d/validation/data_manifest.json",
+          "path": "experiments/rankic/numeric/validation/data_manifest.json",
+          "bytes": 20778,
+          "sha256": "d88d5ce8a38f3670a2de569bf5bb0d959c57c1f1f6131ec4f5b2522a1abbcdc7"
+        },
+        {
+          "member": "study-85477665475d/validation/report.json",
+          "path": "experiments/rankic/numeric/validation/report.json",
+          "bytes": 42051,
+          "sha256": "5bebf2b148710ceb2d2387c76868644e7f0183dfcb2e5032d7ffb7e4734051c0"
+        },
+        {
+          "member": "study-85477665475d/validation/events.jsonl",
+          "path": "experiments/rankic/numeric/validation/events.jsonl",
+          "bytes": 9452,
+          "sha256": "d508d6e39b2119c839da06d3309072f02683eddf0e3603fdbe092c926b604060"
+        },
+        {
+          "member": "study-85477665475d/validation/predictions.csv",
+          "path": "experiments/rankic/numeric/validation/predictions.csv",
+          "bytes": 13742222,
+          "sha256": "a4f22ad8e7b798cc8b937f3ac9170ba7fb34a24e1844f8a4792008309b28df3a"
+        },
+        {
+          "member": "study-85477665475d/validation/folds.json",
+          "path": "experiments/rankic/numeric/validation/folds.json",
+          "bytes": 389,
+          "sha256": "7cf163d3411556a7bf932558c7a934a7929d7320a90d60265d15948a8c4f373e"
+        },
+        {
+          "member": "study-85477665475d/validation/metrics.csv",
+          "path": "experiments/rankic/numeric/validation/metrics.csv",
+          "bytes": 1127,
+          "sha256": "c1c91f1642a5f5a10548d7192b50752f20b3cb54db5f638564052734a9d40132"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/normalization.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/normalization.json",
+          "bytes": 590,
+          "sha256": "630d120d4acd0843ebe0578f2f3ea6628ab2107618c601ff55b4fc1e53a90198"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-joint-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_transformer-joint-23/result.json",
+          "bytes": 766119,
+          "sha256": "8b5978dae6796da3a7574f048e59824f4a31f549812d01a72972f8a338167746"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-market-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_transformer-market-11/result.json",
+          "bytes": 768004,
+          "sha256": "19cd6b13d74e785ffee16a2b810ef1d2dd022288a834e01b1eb1b8d4162286ee"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-joint-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_transformer-joint-11/result.json",
+          "bytes": 765938,
+          "sha256": "f46d3e2546eced8f2e0076c7ee31626506fdca9f4ecaf2c4bf32f00992f12755"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/ridge-joint-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/ridge-joint-37/result.json",
+          "bytes": 744162,
+          "sha256": "7938f11e736f8203089cc7179dba902ff3c1aa6e32d861949c69d61e8f31b1a4"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/mean-joint-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/mean-joint-37/result.json",
+          "bytes": 736691,
+          "sha256": "fc003e836f88cc519bd707228fae5a6869a050a4abe352817ff1a094b4d05675"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-alpha-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_transformer-alpha-23/result.json",
+          "bytes": 766028,
+          "sha256": "fd16cc57d5e48a0fdc929757a135876be4e0332b53c2399c1347209526857f1b"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_mlp-joint-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_mlp-joint-23/result.json",
+          "bytes": 751594,
+          "sha256": "436370458c958dc80f563088049a7d7b0d4c29130d50415dd6db4bbfe277cf2e"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_mlp-joint-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_mlp-joint-37/result.json",
+          "bytes": 751603,
+          "sha256": "1db9585fcf7a8d1042ae49e6f701270c412b0abb7a10847419710f922c216329"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_mlp-joint-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_mlp-joint-11/result.json",
+          "bytes": 751417,
+          "sha256": "321ee1d19c33fcffffe4ca12be393a5c6a2858fec609d29c867084a1f4170d17"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/mean-joint-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/mean-joint-11/result.json",
+          "bytes": 736680,
+          "sha256": "3b8880064f44ee54a4f090c3672473ae063f20d631a977d0332b42dae3178e26"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-alpha-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_transformer-alpha-11/result.json",
+          "bytes": 766423,
+          "sha256": "29129c730df31655b8adddecaedbafa9564beeb68d7dcae26ac6bcd7ddc91e10"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-market-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_transformer-market-23/result.json",
+          "bytes": 768002,
+          "sha256": "02d738504343c42015cfd9945f666364ea8ea9b390ac3938ff1c2233ed00e1f9"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/ridge-joint-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/ridge-joint-11/result.json",
+          "bytes": 744148,
+          "sha256": "ae6ca2941206c6411a13be2135ff2e9631e34ad3e2108aa9a9ce668cf62a3926"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/mean-joint-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/mean-joint-23/result.json",
+          "bytes": 736691,
+          "sha256": "982d27b22f169199185b3d25a48024f1977242b07b67b60830ea76c6e576dca0"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-joint-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_transformer-joint-37/result.json",
+          "bytes": 765972,
+          "sha256": "f46c3d91bbe9c13a792eef79fbcd467124b41cba241df6a1bfb1f83c43a98c0e"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/ridge-joint-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/ridge-joint-23/result.json",
+          "bytes": 744162,
+          "sha256": "48ac64bfae25f5b8342bfa4fef0d4cce53154b5e4f2f0b8cb476451a8c067077"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-market-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_transformer-market-37/result.json",
+          "bytes": 767635,
+          "sha256": "ad61441bba2344e027299e91590a316a3aea147b78ff74e2b99fae02523eb1a7"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-alpha-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2023-01-01/numeric_transformer-alpha-37/result.json",
+          "bytes": 765837,
+          "sha256": "447f00ebbac4292e3ca907d5618c616eea93387976aa50c2775646a53feb531c"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/normalization.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/normalization.json",
+          "bytes": 594,
+          "sha256": "61deaa5c4605b6bdfcb90ef33c27c2bfa4b6ca76172394380119d6784d2c4c6c"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-joint-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_transformer-joint-23/result.json",
+          "bytes": 1220354,
+          "sha256": "e2484179fdb0000f7afbfa96c9440e62bbaebc29b0b808a18d98105540ed430b"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-market-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_transformer-market-11/result.json",
+          "bytes": 1222077,
+          "sha256": "06a0b1c554f6a3dfb80709ceea654316fce5e32c60140347bd133a41270da04c"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-joint-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_transformer-joint-11/result.json",
+          "bytes": 1219454,
+          "sha256": "3f57c942284311d6678c13c41a95485e878d578da3761322fd742981f9817a90"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/ridge-joint-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/ridge-joint-37/result.json",
+          "bytes": 1183990,
+          "sha256": "61873095f3ae098974f522f97bc231833962d51509eda7ec118b395942be9c49"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/mean-joint-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/mean-joint-37/result.json",
+          "bytes": 1176307,
+          "sha256": "3d5490c60bb32b145cf705d0d507fe51c38c72b22706765a6dcbae65b1b3cf49"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-alpha-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_transformer-alpha-23/result.json",
+          "bytes": 1220847,
+          "sha256": "1182f97ddc43c3e117f7f0d61596f7c8379c7285455a9825ccba019a72438520"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_mlp-joint-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_mlp-joint-23/result.json",
+          "bytes": 1196452,
+          "sha256": "1ff33aa700cf4262b7a94b0545544e66bc57f10e859616aa533ba0e22e023a10"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_mlp-joint-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_mlp-joint-37/result.json",
+          "bytes": 1196458,
+          "sha256": "c6280e9edc81a4db231194debce8a371bd7c9bb9056a2a35c8c22b8450f52eb5"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_mlp-joint-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_mlp-joint-11/result.json",
+          "bytes": 1197002,
+          "sha256": "b9cc6633e8b5970d8ad69b1feb121887e22ed9b90d7f33302fa0a47b56bffd8d"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/mean-joint-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/mean-joint-11/result.json",
+          "bytes": 1176296,
+          "sha256": "d45631698270c714525ff604ba08df324e3c64a45d5e92e7651b37db7cbba1af"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-alpha-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_transformer-alpha-11/result.json",
+          "bytes": 1219165,
+          "sha256": "cd648dcb775d3c44e5810d22d81a32c5b9958e3d5267bf8640ac184c459dbf2d"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-market-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_transformer-market-23/result.json",
+          "bytes": 1223133,
+          "sha256": "2ff2b7bfa84a567741735208930416cead1e47a93f65a5524426af859971a7e5"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/ridge-joint-11/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/ridge-joint-11/result.json",
+          "bytes": 1183975,
+          "sha256": "571f5a8c4e4d7f7f114537d94bdddc92a6d2556eea9d1f38d83e8b2d586c936a"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/mean-joint-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/mean-joint-23/result.json",
+          "bytes": 1176307,
+          "sha256": "20e542a1dfdb96108d91e3cee7e4f31dedf2443e7acddce2e350bebd23b7e79f"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-joint-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_transformer-joint-37/result.json",
+          "bytes": 1220755,
+          "sha256": "bcd3c6012b459ef3c1c22e3b04a26fa0854dd09b76277937b12d0f448d4a521c"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/ridge-joint-23/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/ridge-joint-23/result.json",
+          "bytes": 1183990,
+          "sha256": "67b1e5ee67519cdbd6fef235b80417421ca6321c90c18cc494f513ced3a62494"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-market-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_transformer-market-37/result.json",
+          "bytes": 1223134,
+          "sha256": "357e9ccb1ad4a2062554e88be4f28f330e9345805f4f365465e5f6c355a3510c"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-alpha-37/result.json",
+          "path": "experiments/rankic/numeric/validation/runs/2024-01-01/numeric_transformer-alpha-37/result.json",
+          "bytes": 1220664,
+          "sha256": "d4cb50f397d9b11e7c840f3390ddf576bb338539ebe8747575c80ffe6cd083ab"
+        },
+        {
+          "member": "study-85477665475d/validation/numeric_baseline_comparisons.json",
+          "path": "experiments/rankic/numeric/validation/numeric_baseline_comparisons.json",
+          "bytes": 20156,
+          "sha256": "361adf538e89f65ff8c24b6b4a4e2715542e159b6ec634c8d6d0216b16c06849"
+        }
+      ],
+      "checkpoint_members": [
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-joint-23/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "0be079ff91f67d5b7be3d9f065b47af08072a1af8669e381da9481163d287eab"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-market-11/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "54469aec7293ed5b56099c9dc244740a4c52b0ba46e9c73565a59004bd0bc93d"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-joint-11/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "870da210c7c4ce1627193d9913656723d17f91e4f28d879a25f8e637abbe824c"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-alpha-23/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "6b24d1adf57365b59ebbbe571dc7dc2efedc8333c9974b8534d96239ff36d07e"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_mlp-joint-23/trainable.pt",
+          "bytes": 2439205,
+          "sha256": "87d35c7d12ae064cb6822d561a684d7a4be64d916429dcc7d38223b9aabaf4ce"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_mlp-joint-37/trainable.pt",
+          "bytes": 2439205,
+          "sha256": "8e2204d310bef23903404ec56ba8c100c04da927c25bd4aac2976b5cd9ac8356"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_mlp-joint-11/trainable.pt",
+          "bytes": 2439205,
+          "sha256": "6e4c1aa780ad97d40495164326a6c2c524e2057a3c0aa425ba27d793c0d3f233"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-alpha-11/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "ad6186db47a8afb08f32712958cda46ebe1aadddc36c8f9126bd7c4a101517cf"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-market-23/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "c3dc8f53321b30bd4d6cd1e38f53bb70ff61fa386e8dee34e5e087a6627b0040"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-joint-37/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "3870c52448af8e819920d5f2b370423fd4a3c4424023e1281f620cc52a84c201"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-market-37/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "88437e26a340e50aed753a05b9edf1142454a1fc04faf0375a73a69ad6ca72cb"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2023-01-01/numeric_transformer-alpha-37/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "5cc372674f579a65c0328ccc46721b06a0d345e94b45b5611f43cdfafe7d8578"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-joint-23/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "f540fcd4127cb0422079a9d5405fc505b29c8d68dfd1c66e4a326cb99576ba6e"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-market-11/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "510473b0cef566d4243ed5f42cb668be46cb25ffa994d37de85364f80f3a01c5"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-joint-11/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "2627ad569abc0e5336f10693901bddc4c6cd9c887964c30d1f45b358721fcd95"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-alpha-23/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "7d00f6ff05e4c798e76d9e843fe8814b137d13c22e856660becb4c420d458577"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_mlp-joint-23/trainable.pt",
+          "bytes": 2439205,
+          "sha256": "c25d037814c49518b6f4343835e1a363b6cc0893eefb8409a96493f201bfdc0b"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_mlp-joint-37/trainable.pt",
+          "bytes": 2439205,
+          "sha256": "0123747d2a93c9172be59c5394dbba9e8fb00ae2147b5946b0e6ec0bd7f94335"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_mlp-joint-11/trainable.pt",
+          "bytes": 2439205,
+          "sha256": "1e98b2687556cd4e37dc64f909c7db824f55acbe1f86d2dbac7fa31370578e09"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-alpha-11/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "ad86d0932ed05e945f6787b792a90f8cdd95e2c5b0eea20ffe5d23eda311368f"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-market-23/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "b3f00a60a7f7e4843e60e414a3131035ecfade7576d141dbcf0ea4cb94b34269"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-joint-37/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "99225ee00e0ac87f7115618b3445680dcb927bbbd06899c65af1edbee007ec1a"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-market-37/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "9951144237fb6417b0c89fa0126b7d8cfced5ddd14c5d1f17aca415ffcb1c193"
+        },
+        {
+          "member": "study-85477665475d/validation/runs/2024-01-01/numeric_transformer-alpha-37/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "e43a1bd3b9c273ff9c727964d43276db30e2e6089a57f43ec37fc1a26c4bff2d"
+        }
+      ],
+      "source_archives": [],
+      "log": {
+        "path": "experiments/rankic/numeric/colab.log",
+        "bytes": 98431,
+        "sha256": "54938e58bc06d69a4b509dbc9d4f4454b819d4b5ee26e08ee025e04e152d8831"
+      }
+    },
+    "historical-baselines": {
+      "original_file": "rankic-colab-historical-baselines-results.zip",
+      "bytes": 808465,
+      "sha256": "c29fc86118e644c388b1bb3eb2f8b90fb425ff97e92bfba5dc3609e114e76045",
+      "text_files": [
+        {
+          "member": "evaluate_qwen_rankic_history.py",
+          "path": "experiments/rankic/historical-baselines/evaluate_qwen_rankic_history.py",
+          "bytes": 9951,
+          "sha256": "16c9e499169058911eae4a6d7b9f07fba0a2b5c7f66836f0c7113ba3f7a94e07"
+        },
+        {
+          "member": "experiment.json",
+          "path": "experiments/rankic/historical-baselines/experiment.json",
+          "bytes": 14637,
+          "sha256": "4bba91a83aa8e9d6e6fa8ba365f3527aaf3d087a0b0ca0bcf9b8ab1a37b6ba32"
+        },
+        {
+          "member": "historical_predictions.csv",
+          "path": "experiments/rankic/historical-baselines/historical_predictions.csv",
+          "bytes": 6048954,
+          "sha256": "65b3f8cd525613e773ef2755b059982afd8ec6b55247dfe2a080e14b3587d1bf"
+        },
+        {
+          "member": "saved_predictions.csv",
+          "path": "experiments/rankic/historical-baselines/saved_predictions.csv",
+          "bytes": 4537864,
+          "sha256": "8fb7b295ebfd292a408b47a8ecf8f538fb79160d2b4db2a6ace53cb0b06b5b2d"
+        },
+        {
+          "member": "rolling_history_support.csv",
+          "path": "experiments/rankic/historical-baselines/rolling_history_support.csv",
+          "bytes": 224420,
+          "sha256": "008ac0867de086b6fe0fae3a9eb6a1108085facd6ff38d858b588ea45da131f8"
+        },
+        {
+          "member": "historical_baselines_report.json",
+          "path": "experiments/rankic/historical-baselines/historical_baselines_report.json",
+          "bytes": 106719,
+          "sha256": "5abccb2aa4e99000f13551c669ba77e3efe4ec6f2b97d2a2f86c9ad7600db4ec"
+        },
+        {
+          "member": "data_manifest.json",
+          "path": "experiments/rankic/historical-baselines/data_manifest.json",
+          "bytes": 20778,
+          "sha256": "d88d5ce8a38f3670a2de569bf5bb0d959c57c1f1f6131ec4f5b2522a1abbcdc7"
+        }
+      ],
+      "checkpoint_members": [],
+      "source_archives": [],
+      "log": {
+        "path": "experiments/rankic/historical-baselines/colab.log",
+        "bytes": 257,
+        "sha256": "7053afa5558bdf2a01853b318040dc098aa15150bdd3b34c95ac90a503ee8021"
+      }
+    },
+    "residual": {
+      "original_file": "rankic-colab-residual-study-results.zip",
+      "bytes": 69047592,
+      "sha256": "994a5d6dce430959a29cb12dcfcd1dd140f29ddba1cb7e0aa3507f902e5edb7c",
+      "text_files": [
+        {
+          "member": "parent_experiment.json",
+          "path": "experiments/rankic/residual/parent_experiment.json",
+          "bytes": 14637,
+          "sha256": "4bba91a83aa8e9d6e6fa8ba365f3527aaf3d087a0b0ca0bcf9b8ab1a37b6ba32"
+        },
+        {
+          "member": "source.zip!/pyproject.toml",
+          "path": "experiments/rankic/residual/source/pyproject.toml",
+          "bytes": 425,
+          "sha256": "15a62a208fa0dfd3919f8df3c153bbdfd8d072cc0b0f5efe3c6b4da8d98717e1"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/__init__.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/__init__.py",
+          "bytes": 115,
+          "sha256": "764e5bf3f10e0ed3abbaa77b499a60c1790477c335827ca1b7ff19f031a83f26"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/backbone.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/backbone.py",
+          "bytes": 4356,
+          "sha256": "e6b896c27718670f2c5b68382d5d49e3beb02d8f9e7aaf7220ba542f49d34133"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/benchmark.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/benchmark.py",
+          "bytes": 2772,
+          "sha256": "8071e431e7cd66b0555485439a6943de5ca26ee63fa68b271bbd5e377f195197"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/controls.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/controls.py",
+          "bytes": 3008,
+          "sha256": "668b25b1621204bab7754573cf8d35d0edecf7f2fe0cf157f6c617f993f3f40f"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/data.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/data.py",
+          "bytes": 5338,
+          "sha256": "6192328f7320aa04205db5d224454a0fc96f2711722a2e82b8d0da77fd8d643d"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/encoder.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/encoder.py",
+          "bytes": 5006,
+          "sha256": "84a21e8f6c53a738597d69c0c400b6e5015b5729a4dd2e4418ec12d573b122cd"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/market.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/market.py",
+          "bytes": 28169,
+          "sha256": "5281e08ba83703154d0a86ee3d5c2afe15ac8cfb831594a934b55ac1e69852fa"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/rankic.py",
+          "bytes": 22425,
+          "sha256": "a54e95fdf45fa0a6b88c49d3f05bf6193038b34b616a0f57823b1404d5c545fd"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_data.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/rankic_data.py",
+          "bytes": 5540,
+          "sha256": "3849be7a87be2819fdba47128090fa19e734371d950b25c9d0b4941b819a2939"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_fit.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/rankic_fit.py",
+          "bytes": 12679,
+          "sha256": "16818031ec318224ff913b303addace46fc9c72dd8de79da3d21d3f1979144f6"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_models.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/rankic_models.py",
+          "bytes": 8776,
+          "sha256": "d3a81180453a7145bb6f75bf4a205be58ce5fd3fb6e7d18f8847cde3b50208ec"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/reporting.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/reporting.py",
+          "bytes": 14833,
+          "sha256": "7e612bff252b7e61fda229bcd9fd9985d1e777cb13ee807bf42647ac8086e559"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/residual_study.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/residual_study.py",
+          "bytes": 9814,
+          "sha256": "2cada16c23fff7e96ee2a31205cc45a8bd3bcfa6f65bec2d272e186b96df354b"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/train.py",
+          "path": "experiments/rankic/residual/source/qwen_alpha/train.py",
+          "bytes": 6018,
+          "sha256": "0995f442f9cb0b4a685232cc29e3759f77694b06a953832fe3dd0d227b77dc4f"
+        },
+        {
+          "member": "source.zip!/tests/test_data.py",
+          "path": "experiments/rankic/residual/source/tests/test_data.py",
+          "bytes": 2059,
+          "sha256": "eeabfe067247ab23e6f9b5e387cabdf166941c3d9a30ae7cb63c3b94f2d8bba8"
+        },
+        {
+          "member": "source.zip!/tests/test_market.py",
+          "path": "experiments/rankic/residual/source/tests/test_market.py",
+          "bytes": 10148,
+          "sha256": "b3b857088e86b002f10e7a12fa98be2616f38bf2402aa78fbb9ad3c1d2067210"
+        },
+        {
+          "member": "source.zip!/tests/test_rankic_data.py",
+          "path": "experiments/rankic/residual/source/tests/test_rankic_data.py",
+          "bytes": 3686,
+          "sha256": "6a77b6b4ac0bc6dc87c581dafdf7a678f95d6e154ab1be8f85eba0b97e9c5130"
+        },
+        {
+          "member": "source.zip!/tests/test_reporting.py",
+          "path": "experiments/rankic/residual/source/tests/test_reporting.py",
+          "bytes": 7295,
+          "sha256": "86598b59c51a9ae3a06292326afcb6cea0213a7cb44cf1dfaed4ea494c63a1f5"
+        },
+        {
+          "member": "source.zip!/tests/test_residual_study.py",
+          "path": "experiments/rankic/residual/source/tests/test_residual_study.py",
+          "bytes": 1981,
+          "sha256": "20c4ca29db1355bd4511be3bdc353f58b63391e3788a8d9eee27dc9aeb1ab0dd"
+        },
+        {
+          "member": "source.zip!/tests/test_torch.py",
+          "path": "experiments/rankic/residual/source/tests/test_torch.py",
+          "bytes": 2917,
+          "sha256": "abc94d507083d5b6ef8f681ed3a33acd108082890a6831512523c462e395ccda"
+        },
+        {
+          "member": "source.zip!/configs/colab_rankic.json",
+          "path": "experiments/rankic/residual/source/configs/colab_rankic.json",
+          "bytes": 1756,
+          "sha256": "8ae160c7d0bb93e331a2c383233313bd6764a0d29183add7aa39d1146c5b5953"
+        },
+        {
+          "member": "source.zip!/configs/prototype.json",
+          "path": "experiments/rankic/residual/source/configs/prototype.json",
+          "bytes": 388,
+          "sha256": "ca5b581a6c29e06b662a8287b9793ae7c4899bf4165fda940ad4e3daf9fdbd70"
+        },
+        {
+          "member": "source.zip!/protocol/candidate_grammar.json",
+          "path": "experiments/rankic/residual/source/protocol/candidate_grammar.json",
+          "bytes": 1532,
+          "sha256": "66d46866ef831adf606fe7687847fa23568a0af3934474b7506953b9b281eb83"
+        },
+        {
+          "member": "source.zip!/protocol/data_contract.json",
+          "path": "experiments/rankic/residual/source/protocol/data_contract.json",
+          "bytes": 3175,
+          "sha256": "9e19e16ecb92c350f6a2fed31e15aa2f93ad4373a5136c8315499d27dfadf1b9"
+        },
+        {
+          "member": "source.zip!/protocol/proposed_preregistration.json",
+          "path": "experiments/rankic/residual/source/protocol/proposed_preregistration.json",
+          "bytes": 15123,
+          "sha256": "d2375ab75042481654efc440711e952981a02495115dc84f337afb93473ecf17"
+        },
+        {
+          "member": "parent_data_manifest.json",
+          "path": "experiments/rankic/residual/parent_data_manifest.json",
+          "bytes": 20778,
+          "sha256": "d88d5ce8a38f3670a2de569bf5bb0d959c57c1f1f6131ec4f5b2522a1abbcdc7"
+        },
+        {
+          "member": "validation/predictions.csv",
+          "path": "experiments/rankic/residual/validation/predictions.csv",
+          "bytes": 9523057,
+          "sha256": "2da0966df12cce40cb6fca61307b7dae2dfece5d8d6390186061ac6d5c715a8f"
+        },
+        {
+          "member": "validation/data_manifest.json",
+          "path": "experiments/rankic/residual/validation/data_manifest.json",
+          "bytes": 20778,
+          "sha256": "d88d5ce8a38f3670a2de569bf5bb0d959c57c1f1f6131ec4f5b2522a1abbcdc7"
+        },
+        {
+          "member": "validation/report.json",
+          "path": "experiments/rankic/residual/validation/report.json",
+          "bytes": 42459,
+          "sha256": "01a4331a0866d61e4c1b60a75813c3f10a64465f8228564351510815480228f7"
+        },
+        {
+          "member": "validation/experiment.json",
+          "path": "experiments/rankic/residual/validation/experiment.json",
+          "bytes": 4359,
+          "sha256": "f11998a0270f0dcfeefc00eb84cad77ffffd716fc9484a0a568b9ffb390a088d"
+        },
+        {
+          "member": "validation/runs/2023-01-01/direct_transformer-joint-23/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2023-01-01/direct_transformer-joint-23/result.json",
+          "bytes": 765553,
+          "sha256": "0c34f4980d4f29087dc55ba67ca4bc4615a103c6d52f98960ae2bffd259002d5"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-joint-23/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2023-01-01/residual_transformer-joint-23/result.json",
+          "bytes": 770387,
+          "sha256": "c71648c09ca12cfc5bb5ad392120a1df18955b362a8a677338784b2be5a2ea83"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-joint-11/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2023-01-01/residual_transformer-joint-11/result.json",
+          "bytes": 770640,
+          "sha256": "fc0c46f469f6bbc01a39ce70313ca16d569093a02c18a3c1430f09b3cd6b185f"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-market-37/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2023-01-01/residual_transformer-market-37/result.json",
+          "bytes": 772383,
+          "sha256": "aef9139c6fa922df50b70bf4d5eb16bceb0ad78e171d1049c9933ec8ebc0b579"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-joint-37/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2023-01-01/residual_transformer-joint-37/result.json",
+          "bytes": 770372,
+          "sha256": "c974dcef6b073c082ae72cc9f20706f703ebbb460fc09bcbf310a3bdae8a45ba"
+        },
+        {
+          "member": "validation/runs/2023-01-01/direct_transformer-joint-11/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2023-01-01/direct_transformer-joint-11/result.json",
+          "bytes": 765319,
+          "sha256": "5030fc8c34e330e7056e83733110f525b7fa8ea9080e9865902bcbfb328f58be"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-market-11/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2023-01-01/residual_transformer-market-11/result.json",
+          "bytes": 772036,
+          "sha256": "e507069c2cff4826923deb70740800fed36cf8fa2ccb0db72038d93d7f2ae7ca"
+        },
+        {
+          "member": "validation/runs/2023-01-01/direct_transformer-joint-37/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2023-01-01/direct_transformer-joint-37/result.json",
+          "bytes": 765614,
+          "sha256": "76b5a0363ef47ad628fc41729f1e797dab761de77c6ce7cb99b64ed36d51e067"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-market-23/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2023-01-01/residual_transformer-market-23/result.json",
+          "bytes": 772622,
+          "sha256": "f1f93bfa6af8917487e48846c1317ceb953a32e2f3aef7faff863dd16b54d67b"
+        },
+        {
+          "member": "validation/runs/2024-01-01/direct_transformer-joint-23/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2024-01-01/direct_transformer-joint-23/result.json",
+          "bytes": 1217282,
+          "sha256": "240c775fb55b690888f65cf69cacf25da709b519f93ddb680917b04926b2b04d"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-joint-23/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2024-01-01/residual_transformer-joint-23/result.json",
+          "bytes": 1225215,
+          "sha256": "a4c046650b68e3525b4685f5666ff87609b4f139e5b0864c7eae5ceae3c7229f"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-joint-11/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2024-01-01/residual_transformer-joint-11/result.json",
+          "bytes": 1225094,
+          "sha256": "43966e0748de8dac4eb6108e82b64bcd2fc33c1fd44cbca050a03ae52e34f8ca"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-market-37/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2024-01-01/residual_transformer-market-37/result.json",
+          "bytes": 1227752,
+          "sha256": "1575a8b1b9f9f7887620ecad4d1d7c4252a533656814170c37c018993305cc29"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-joint-37/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2024-01-01/residual_transformer-joint-37/result.json",
+          "bytes": 1224817,
+          "sha256": "d4c0190b3fa518c460602f6b089e214b05c39ba45ce56afdc66d14d48061ea5b"
+        },
+        {
+          "member": "validation/runs/2024-01-01/direct_transformer-joint-11/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2024-01-01/direct_transformer-joint-11/result.json",
+          "bytes": 1216129,
+          "sha256": "30e7926e14c39ecbbca943683edd2820350ced81c4cc22a7e09b5f0c2dbda8e9"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-market-11/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2024-01-01/residual_transformer-market-11/result.json",
+          "bytes": 1228092,
+          "sha256": "22159191ca61d9da658ed32c14b30dcd944fea3c2ed3a49197d1705d384e9f4a"
+        },
+        {
+          "member": "validation/runs/2024-01-01/direct_transformer-joint-37/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2024-01-01/direct_transformer-joint-37/result.json",
+          "bytes": 1217614,
+          "sha256": "ec8fb0ecc529493109c8dc2d6a29ec74abda671d33bbb1d2d532662231f92fea"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-market-23/result.json",
+          "path": "experiments/rankic/residual/validation/runs/2024-01-01/residual_transformer-market-23/result.json",
+          "bytes": 1228094,
+          "sha256": "e26ed736883b0f2a3f1bc3372598c0b71d7ab9fc0121efa74c26ff79b7dbc2c9"
+        }
+      ],
+      "checkpoint_members": [
+        {
+          "member": "validation/runs/2023-01-01/direct_transformer-joint-23/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "a3a5058eba949acc2386e0968ab8310ac5513a4de362c734886cd2f6968f1d5b"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-joint-23/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "89866c1f254f22c5664aa5cfaeb5233bd4d6d574528ffd2fd7a1b9a87a409541"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-joint-11/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "a15839afa0dadfe936b1e4323f895bf597e365fa38358d9ea6bc60b5aa43c16f"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-market-37/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "ad466a5700a961900b28cb80e957d9ada2267e85844f403ca17e1e7a487b6e67"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-joint-37/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "6807bdd279bba3fc87d26691777583878a746d1fbd7c6922986d7fe9da67673d"
+        },
+        {
+          "member": "validation/runs/2023-01-01/direct_transformer-joint-11/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "98571047db484f92c66f8f3ad5aa2becc3ae517c26a2a9e9aa3f39aa7af3a381"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-market-11/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "2f48e84b90e1b14812cded22dbb0dcfa77c13939e8c09226c1bb8a2236d26aac"
+        },
+        {
+          "member": "validation/runs/2023-01-01/direct_transformer-joint-37/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "9b14a42f276316bf28775d5df1edc90f7f8a8651eee619c52b432f291199e87f"
+        },
+        {
+          "member": "validation/runs/2023-01-01/residual_transformer-market-23/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "59964d49c7f8f9ec42df561a092abac1ae9e787593ceccff6f43788e787409a5"
+        },
+        {
+          "member": "validation/runs/2024-01-01/direct_transformer-joint-23/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "47ad6e5b59817449cc100a84cfbece7ffa9bc90054bd02ff2d08b6f7819453f0"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-joint-23/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "d5f66815ef4d1e18ae45575bc0c2182de244276691c42660ef108b99d1460f95"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-joint-11/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "d0fd8cf7a1891160619e8a60978b1358491df95e7bd4f15b3292c4d2583eed85"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-market-37/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "b0393bba9452657b6655187f7f8f722b2bbd8fa2a6aa2a70b1a5153db5d4fbe8"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-joint-37/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "a01786391bfdd03c023f0209dc1aad892f7dea4ad1369be439f2b845773d058b"
+        },
+        {
+          "member": "validation/runs/2024-01-01/direct_transformer-joint-11/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "e95ce21e15cb31482c952f12a645e5d9317128ecc17823631a3dfe2e14354e22"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-market-11/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "c0683f889aeff07f2015057738b68e3444d0eac3d6614ca4a7463435da607bb2"
+        },
+        {
+          "member": "validation/runs/2024-01-01/direct_transformer-joint-37/trainable.pt",
+          "bytes": 4033109,
+          "sha256": "bbf61dabc407f70e5a155f077a0395a8437f65f2b1216201ed6c4586f1afdf3b"
+        },
+        {
+          "member": "validation/runs/2024-01-01/residual_transformer-market-23/trainable.pt",
+          "bytes": 4033493,
+          "sha256": "b43bf94faa8b6b28e07eb373a1a2cb7d8bfcd552f960c02c9dcc1f9dfd2238a1"
+        }
+      ],
+      "source_archives": [
+        {
+          "member": "source.zip",
+          "bytes": 62675,
+          "sha256": "3886beffe6438b6091114a884c708a9287ed4b8dc3769141863b8b3ed86dedc5"
+        }
+      ],
+      "log": {
+        "path": "experiments/rankic/residual/colab.log",
+        "bytes": 5468,
+        "sha256": "2cc45d232cb43d0b3019945fcb81b5b7fe82896ef2ff3e1558b815f50718eaac"
+      }
+    },
+    "ranking": {
+      "original_file": "rankic-colab-ranking-study-results.zip",
+      "bytes": 1156128,
+      "sha256": "194d614f36edd0118cace0edaec197875900834ca601a4c0e530bb9d971c9865",
+      "text_files": [
+        {
+          "member": "parent_data_manifest.json",
+          "path": "experiments/rankic/ranking/parent_data_manifest.json",
+          "bytes": 20778,
+          "sha256": "d88d5ce8a38f3670a2de569bf5bb0d959c57c1f1f6131ec4f5b2522a1abbcdc7"
+        },
+        {
+          "member": "source.zip!/pyproject.toml",
+          "path": "experiments/rankic/ranking/source/pyproject.toml",
+          "bytes": 454,
+          "sha256": "272f5a988a71c1f8d109870e02a41ee21de9ef07c284c6dd0d03fe2b11953aa3"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/__init__.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/__init__.py",
+          "bytes": 115,
+          "sha256": "764e5bf3f10e0ed3abbaa77b499a60c1790477c335827ca1b7ff19f031a83f26"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/backbone.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/backbone.py",
+          "bytes": 4356,
+          "sha256": "e6b896c27718670f2c5b68382d5d49e3beb02d8f9e7aaf7220ba542f49d34133"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/benchmark.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/benchmark.py",
+          "bytes": 2772,
+          "sha256": "8071e431e7cd66b0555485439a6943de5ca26ee63fa68b271bbd5e377f195197"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/controls.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/controls.py",
+          "bytes": 3008,
+          "sha256": "668b25b1621204bab7754573cf8d35d0edecf7f2fe0cf157f6c617f993f3f40f"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/data.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/data.py",
+          "bytes": 5338,
+          "sha256": "6192328f7320aa04205db5d224454a0fc96f2711722a2e82b8d0da77fd8d643d"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/encoder.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/encoder.py",
+          "bytes": 5006,
+          "sha256": "84a21e8f6c53a738597d69c0c400b6e5015b5729a4dd2e4418ec12d573b122cd"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/market.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/market.py",
+          "bytes": 29828,
+          "sha256": "8e3c968553a07e08de67c8d47a62928afac61d5eeb3b9076464e4e746486dee6"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/rankic.py",
+          "bytes": 22425,
+          "sha256": "a54e95fdf45fa0a6b88c49d3f05bf6193038b34b616a0f57823b1404d5c545fd"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_data.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/rankic_data.py",
+          "bytes": 5540,
+          "sha256": "3849be7a87be2819fdba47128090fa19e734371d950b25c9d0b4941b819a2939"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_fit.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/rankic_fit.py",
+          "bytes": 12679,
+          "sha256": "16818031ec318224ff913b303addace46fc9c72dd8de79da3d21d3f1979144f6"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_models.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/rankic_models.py",
+          "bytes": 8776,
+          "sha256": "d3a81180453a7145bb6f75bf4a205be58ce5fd3fb6e7d18f8847cde3b50208ec"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_catalog.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/ranking_catalog.py",
+          "bytes": 9967,
+          "sha256": "8101641c1a3b71d44e04ad06d9e544440b9c9c45ccca214579d4fe6b7a06970c"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_models.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/ranking_models.py",
+          "bytes": 13243,
+          "sha256": "0dbfee2e81da44c8398eaf247c88fa390326bec4a10b3e505fda3c3c5244a796"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_study.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/ranking_study.py",
+          "bytes": 14102,
+          "sha256": "0529f2b5076a73260f91200581f0d95c8052db9d7bdb5de162fe319eb4f32254"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/reporting.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/reporting.py",
+          "bytes": 14833,
+          "sha256": "7e612bff252b7e61fda229bcd9fd9985d1e777cb13ee807bf42647ac8086e559"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/residual_study.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/residual_study.py",
+          "bytes": 9814,
+          "sha256": "2cada16c23fff7e96ee2a31205cc45a8bd3bcfa6f65bec2d272e186b96df354b"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/train.py",
+          "path": "experiments/rankic/ranking/source/qwen_alpha/train.py",
+          "bytes": 6018,
+          "sha256": "0995f442f9cb0b4a685232cc29e3759f77694b06a953832fe3dd0d227b77dc4f"
+        },
+        {
+          "member": "source.zip!/tests/test_data.py",
+          "path": "experiments/rankic/ranking/source/tests/test_data.py",
+          "bytes": 2059,
+          "sha256": "eeabfe067247ab23e6f9b5e387cabdf166941c3d9a30ae7cb63c3b94f2d8bba8"
+        },
+        {
+          "member": "source.zip!/tests/test_market.py",
+          "path": "experiments/rankic/ranking/source/tests/test_market.py",
+          "bytes": 10148,
+          "sha256": "b3b857088e86b002f10e7a12fa98be2616f38bf2402aa78fbb9ad3c1d2067210"
+        },
+        {
+          "member": "source.zip!/tests/test_rankic_data.py",
+          "path": "experiments/rankic/ranking/source/tests/test_rankic_data.py",
+          "bytes": 3686,
+          "sha256": "6a77b6b4ac0bc6dc87c581dafdf7a678f95d6e154ab1be8f85eba0b97e9c5130"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_catalog.py",
+          "path": "experiments/rankic/ranking/source/tests/test_ranking_catalog.py",
+          "bytes": 7302,
+          "sha256": "fa36fe8ebed21b9cc522ff57eea58869000e1930ebd65d0f6ed23dfc0dc4976d"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_models.py",
+          "path": "experiments/rankic/ranking/source/tests/test_ranking_models.py",
+          "bytes": 10557,
+          "sha256": "6c6903c8db3f364dad06a1345e7654ec00fa3fe8819ea68915a8951a5dec88c2"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_study.py",
+          "path": "experiments/rankic/ranking/source/tests/test_ranking_study.py",
+          "bytes": 2894,
+          "sha256": "a4fb2a7ad21ad1e99cef19240f99bd374e5232f281e5742a521497b66ebd9802"
+        },
+        {
+          "member": "source.zip!/tests/test_reporting.py",
+          "path": "experiments/rankic/ranking/source/tests/test_reporting.py",
+          "bytes": 7295,
+          "sha256": "86598b59c51a9ae3a06292326afcb6cea0213a7cb44cf1dfaed4ea494c63a1f5"
+        },
+        {
+          "member": "source.zip!/tests/test_residual_study.py",
+          "path": "experiments/rankic/ranking/source/tests/test_residual_study.py",
+          "bytes": 1981,
+          "sha256": "20c4ca29db1355bd4511be3bdc353f58b63391e3788a8d9eee27dc9aeb1ab0dd"
+        },
+        {
+          "member": "source.zip!/tests/test_torch.py",
+          "path": "experiments/rankic/ranking/source/tests/test_torch.py",
+          "bytes": 2917,
+          "sha256": "abc94d507083d5b6ef8f681ed3a33acd108082890a6831512523c462e395ccda"
+        },
+        {
+          "member": "source.zip!/configs/colab_rankic.json",
+          "path": "experiments/rankic/ranking/source/configs/colab_rankic.json",
+          "bytes": 1756,
+          "sha256": "8ae160c7d0bb93e331a2c383233313bd6764a0d29183add7aa39d1146c5b5953"
+        },
+        {
+          "member": "source.zip!/configs/prototype.json",
+          "path": "experiments/rankic/ranking/source/configs/prototype.json",
+          "bytes": 388,
+          "sha256": "ca5b581a6c29e06b662a8287b9793ae7c4899bf4165fda940ad4e3daf9fdbd70"
+        },
+        {
+          "member": "source.zip!/protocol/candidate_grammar.json",
+          "path": "experiments/rankic/ranking/source/protocol/candidate_grammar.json",
+          "bytes": 1532,
+          "sha256": "66d46866ef831adf606fe7687847fa23568a0af3934474b7506953b9b281eb83"
+        },
+        {
+          "member": "source.zip!/protocol/data_contract.json",
+          "path": "experiments/rankic/ranking/source/protocol/data_contract.json",
+          "bytes": 3175,
+          "sha256": "9e19e16ecb92c350f6a2fed31e15aa2f93ad4373a5136c8315499d27dfadf1b9"
+        },
+        {
+          "member": "source.zip!/protocol/proposed_preregistration.json",
+          "path": "experiments/rankic/ranking/source/protocol/proposed_preregistration.json",
+          "bytes": 15123,
+          "sha256": "d2375ab75042481654efc440711e952981a02495115dc84f337afb93473ecf17"
+        },
+        {
+          "member": "parent_experiment.json",
+          "path": "experiments/rankic/ranking/parent_experiment.json",
+          "bytes": 4359,
+          "sha256": "f11998a0270f0dcfeefc00eb84cad77ffffd716fc9484a0a568b9ffb390a088d"
+        },
+        {
+          "member": "validation/experiment.json",
+          "path": "experiments/rankic/ranking/validation/experiment.json",
+          "bytes": 3567,
+          "sha256": "a0080c0efeee8a2b84660591a9563bf15d46c10e24f08ed619cc777b3a2631c1"
+        },
+        {
+          "member": "validation/report.json",
+          "path": "experiments/rankic/ranking/validation/report.json",
+          "bytes": 10318,
+          "sha256": "5d051cc51f2feb94fc8782a5c125cc50db6517a65c8bd77dd6aa43f5003c2686"
+        },
+        {
+          "member": "validation/data_manifest.json",
+          "path": "experiments/rankic/ranking/validation/data_manifest.json",
+          "bytes": 50290,
+          "sha256": "ada19589f7387eb8cb13e721608f364de326affc76d9e0f2d7eae6d6bd097ea5"
+        },
+        {
+          "member": "validation/ranker_parameters.json",
+          "path": "experiments/rankic/ranking/validation/ranker_parameters.json",
+          "bytes": 242151,
+          "sha256": "a356f74fb4fe26199fa64657d02b53ec9b1048520e936935e30fd74e77f0b225"
+        },
+        {
+          "member": "validation/rankings.csv",
+          "path": "experiments/rankic/ranking/validation/rankings.csv",
+          "bytes": 13603905,
+          "sha256": "092a310c5c2b4377304e585c8ff3e2213bb5b486a33c855aa8e2fc15bd16d101"
+        },
+        {
+          "member": "validation/top3_by_date.csv",
+          "path": "experiments/rankic/ranking/validation/top3_by_date.csv",
+          "bytes": 529221,
+          "sha256": "5f934709cc251626fcba9d7e02d7323381366c498af2dcd119d58414beefa7a1"
+        }
+      ],
+      "checkpoint_members": [],
+      "source_archives": [
+        {
+          "member": "source.zip",
+          "bytes": 81690,
+          "sha256": "b68ae45191cd7f263f0fbf9c71d24b19483cf884504f6d8cbdf36f9cacbc9571"
+        }
+      ],
+      "log": {
+        "path": "experiments/rankic/ranking/colab.log",
+        "bytes": 3144,
+        "sha256": "e1a67caf6a9ca269e3da3a5ffe0d3415c653f8d06932e595245c58048166081d"
+      }
+    },
+    "ranking-scale": {
+      "original_file": "rankic-colab-ranking-scale-study-results.zip",
+      "bytes": 841342,
+      "sha256": "59059531431126edd4f05ea792fd7159fb76e0023a4e2a70bcd91505c7d79a09",
+      "text_files": [
+        {
+          "member": "parent_data_manifest.json",
+          "path": "experiments/rankic/ranking-scale/parent_data_manifest.json",
+          "bytes": 50290,
+          "sha256": "ada19589f7387eb8cb13e721608f364de326affc76d9e0f2d7eae6d6bd097ea5"
+        },
+        {
+          "member": "source.zip!/pyproject.toml",
+          "path": "experiments/rankic/ranking-scale/source/pyproject.toml",
+          "bytes": 454,
+          "sha256": "272f5a988a71c1f8d109870e02a41ee21de9ef07c284c6dd0d03fe2b11953aa3"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/__init__.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/__init__.py",
+          "bytes": 115,
+          "sha256": "764e5bf3f10e0ed3abbaa77b499a60c1790477c335827ca1b7ff19f031a83f26"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/backbone.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/backbone.py",
+          "bytes": 4356,
+          "sha256": "e6b896c27718670f2c5b68382d5d49e3beb02d8f9e7aaf7220ba542f49d34133"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/benchmark.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/benchmark.py",
+          "bytes": 2772,
+          "sha256": "8071e431e7cd66b0555485439a6943de5ca26ee63fa68b271bbd5e377f195197"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/controls.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/controls.py",
+          "bytes": 3008,
+          "sha256": "668b25b1621204bab7754573cf8d35d0edecf7f2fe0cf157f6c617f993f3f40f"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/data.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/data.py",
+          "bytes": 5338,
+          "sha256": "6192328f7320aa04205db5d224454a0fc96f2711722a2e82b8d0da77fd8d643d"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/encoder.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/encoder.py",
+          "bytes": 5006,
+          "sha256": "84a21e8f6c53a738597d69c0c400b6e5015b5729a4dd2e4418ec12d573b122cd"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/market.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/market.py",
+          "bytes": 29828,
+          "sha256": "8e3c968553a07e08de67c8d47a62928afac61d5eeb3b9076464e4e746486dee6"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/rankic.py",
+          "bytes": 22425,
+          "sha256": "a54e95fdf45fa0a6b88c49d3f05bf6193038b34b616a0f57823b1404d5c545fd"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_data.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/rankic_data.py",
+          "bytes": 5540,
+          "sha256": "3849be7a87be2819fdba47128090fa19e734371d950b25c9d0b4941b819a2939"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_fit.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/rankic_fit.py",
+          "bytes": 12679,
+          "sha256": "16818031ec318224ff913b303addace46fc9c72dd8de79da3d21d3f1979144f6"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_models.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/rankic_models.py",
+          "bytes": 8776,
+          "sha256": "d3a81180453a7145bb6f75bf4a205be58ce5fd3fb6e7d18f8847cde3b50208ec"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_catalog.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/ranking_catalog.py",
+          "bytes": 9967,
+          "sha256": "8101641c1a3b71d44e04ad06d9e544440b9c9c45ccca214579d4fe6b7a06970c"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_models.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/ranking_models.py",
+          "bytes": 13243,
+          "sha256": "0dbfee2e81da44c8398eaf247c88fa390326bec4a10b3e505fda3c3c5244a796"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_scale.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/ranking_scale.py",
+          "bytes": 12078,
+          "sha256": "e37b73ac4785ac9a3b83535682017224ff2a680934bdfdc82f9e8a5572da7b56"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_study.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/ranking_study.py",
+          "bytes": 14145,
+          "sha256": "c04ec1a0886105b41a94d53484a40c0985d43ae4e24a210bc4e62b610a74c7cb"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/reporting.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/reporting.py",
+          "bytes": 14833,
+          "sha256": "7e612bff252b7e61fda229bcd9fd9985d1e777cb13ee807bf42647ac8086e559"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/residual_study.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/residual_study.py",
+          "bytes": 9814,
+          "sha256": "2cada16c23fff7e96ee2a31205cc45a8bd3bcfa6f65bec2d272e186b96df354b"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/train.py",
+          "path": "experiments/rankic/ranking-scale/source/qwen_alpha/train.py",
+          "bytes": 6018,
+          "sha256": "0995f442f9cb0b4a685232cc29e3759f77694b06a953832fe3dd0d227b77dc4f"
+        },
+        {
+          "member": "source.zip!/tests/test_data.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_data.py",
+          "bytes": 2059,
+          "sha256": "eeabfe067247ab23e6f9b5e387cabdf166941c3d9a30ae7cb63c3b94f2d8bba8"
+        },
+        {
+          "member": "source.zip!/tests/test_market.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_market.py",
+          "bytes": 10148,
+          "sha256": "b3b857088e86b002f10e7a12fa98be2616f38bf2402aa78fbb9ad3c1d2067210"
+        },
+        {
+          "member": "source.zip!/tests/test_rankic_data.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_rankic_data.py",
+          "bytes": 3686,
+          "sha256": "6a77b6b4ac0bc6dc87c581dafdf7a678f95d6e154ab1be8f85eba0b97e9c5130"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_catalog.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_ranking_catalog.py",
+          "bytes": 7302,
+          "sha256": "fa36fe8ebed21b9cc522ff57eea58869000e1930ebd65d0f6ed23dfc0dc4976d"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_models.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_ranking_models.py",
+          "bytes": 10557,
+          "sha256": "6c6903c8db3f364dad06a1345e7654ec00fa3fe8819ea68915a8951a5dec88c2"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_scale.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_ranking_scale.py",
+          "bytes": 2937,
+          "sha256": "4f67e0aeae292988bcb0aa6a6990d7d9e98938cbd349eae3944163b4cb9ad9e6"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_study.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_ranking_study.py",
+          "bytes": 2894,
+          "sha256": "a4fb2a7ad21ad1e99cef19240f99bd374e5232f281e5742a521497b66ebd9802"
+        },
+        {
+          "member": "source.zip!/tests/test_reporting.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_reporting.py",
+          "bytes": 7295,
+          "sha256": "86598b59c51a9ae3a06292326afcb6cea0213a7cb44cf1dfaed4ea494c63a1f5"
+        },
+        {
+          "member": "source.zip!/tests/test_residual_study.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_residual_study.py",
+          "bytes": 1981,
+          "sha256": "20c4ca29db1355bd4511be3bdc353f58b63391e3788a8d9eee27dc9aeb1ab0dd"
+        },
+        {
+          "member": "source.zip!/tests/test_torch.py",
+          "path": "experiments/rankic/ranking-scale/source/tests/test_torch.py",
+          "bytes": 2917,
+          "sha256": "abc94d507083d5b6ef8f681ed3a33acd108082890a6831512523c462e395ccda"
+        },
+        {
+          "member": "source.zip!/configs/colab_rankic.json",
+          "path": "experiments/rankic/ranking-scale/source/configs/colab_rankic.json",
+          "bytes": 1756,
+          "sha256": "8ae160c7d0bb93e331a2c383233313bd6764a0d29183add7aa39d1146c5b5953"
+        },
+        {
+          "member": "source.zip!/configs/prototype.json",
+          "path": "experiments/rankic/ranking-scale/source/configs/prototype.json",
+          "bytes": 388,
+          "sha256": "ca5b581a6c29e06b662a8287b9793ae7c4899bf4165fda940ad4e3daf9fdbd70"
+        },
+        {
+          "member": "source.zip!/protocol/candidate_grammar.json",
+          "path": "experiments/rankic/ranking-scale/source/protocol/candidate_grammar.json",
+          "bytes": 1532,
+          "sha256": "66d46866ef831adf606fe7687847fa23568a0af3934474b7506953b9b281eb83"
+        },
+        {
+          "member": "source.zip!/protocol/data_contract.json",
+          "path": "experiments/rankic/ranking-scale/source/protocol/data_contract.json",
+          "bytes": 3175,
+          "sha256": "9e19e16ecb92c350f6a2fed31e15aa2f93ad4373a5136c8315499d27dfadf1b9"
+        },
+        {
+          "member": "source.zip!/protocol/proposed_preregistration.json",
+          "path": "experiments/rankic/ranking-scale/source/protocol/proposed_preregistration.json",
+          "bytes": 15123,
+          "sha256": "d2375ab75042481654efc440711e952981a02495115dc84f337afb93473ecf17"
+        },
+        {
+          "member": "parent_experiment.json",
+          "path": "experiments/rankic/ranking-scale/parent_experiment.json",
+          "bytes": 3567,
+          "sha256": "a0080c0efeee8a2b84660591a9563bf15d46c10e24f08ed619cc777b3a2631c1"
+        },
+        {
+          "member": "validation/candidate_labels.csv",
+          "path": "experiments/rankic/ranking-scale/validation/candidate_labels.csv",
+          "bytes": 1977681,
+          "sha256": "fcee9a2d84179ed10160faa60768f1169724394a8546d811f29bf00a8efcf39a"
+        },
+        {
+          "member": "validation/experiment.json",
+          "path": "experiments/rankic/ranking-scale/validation/experiment.json",
+          "bytes": 3739,
+          "sha256": "4e16ecc93284086d9fb7c33ccf3eb520ec612097b02ec87b5927405021f8501a"
+        },
+        {
+          "member": "validation/report.json",
+          "path": "experiments/rankic/ranking-scale/validation/report.json",
+          "bytes": 22112,
+          "sha256": "faf47fd3a97244b61170de518967857b09ea6480f20f2860bde9bcd0d4d9c661"
+        },
+        {
+          "member": "validation/top3_by_date.csv",
+          "path": "experiments/rankic/ranking-scale/validation/top3_by_date.csv",
+          "bytes": 3890983,
+          "sha256": "d8e41ca46f7b13f4f4176bc93ed93d279633b95c25ad6fb6a477482d7d787044"
+        },
+        {
+          "member": "validation/data_manifest.json",
+          "path": "experiments/rankic/ranking-scale/validation/data_manifest.json",
+          "bytes": 50346,
+          "sha256": "a6859cd32f79877783d759981f8b7311bc3e6b59aa57cad4e99ab30523b07f91"
+        },
+        {
+          "member": "validation/ranker_parameters.json",
+          "path": "experiments/rankic/ranking-scale/validation/ranker_parameters.json",
+          "bytes": 1474222,
+          "sha256": "9240dee0a5cfdaec5daff82486ec0bfaca87a3aa91b6a4fdd24cadc25cab1d7b"
+        }
+      ],
+      "checkpoint_members": [],
+      "source_archives": [
+        {
+          "member": "source.zip",
+          "bytes": 87020,
+          "sha256": "fe22c48a7645903e95fd9de74331d5602483100a44c34c145ecfb822ce88bd96"
+        }
+      ],
+      "log": {
+        "path": "experiments/rankic/ranking-scale/colab.log",
+        "bytes": 4423,
+        "sha256": "0b7763f187136fa1e12288385cf8c8787271bb639d3f6e1c188e53a425771558"
+      }
+    },
+    "forward-confirmation": {
+      "original_file": "rankic-colab-ranking-forward-study-results.zip",
+      "bytes": 730903,
+      "sha256": "5985b05e5bba5bde935da6445eb61c2ee4d6feb4a96c85e7ff1c9afbf8bdb987",
+      "text_files": [
+        {
+          "member": "extension.csv",
+          "path": "experiments/rankic/forward-confirmation/extension.csv",
+          "bytes": 372980,
+          "sha256": "7cfbda197822a2739a3fc3613a5035302c373a2e7012518d663a21d6eef2f5ee"
+        },
+        {
+          "member": "holdout_lock.json",
+          "path": "experiments/rankic/forward-confirmation/holdout_lock.json",
+          "bytes": 12958,
+          "sha256": "029b36c747cf1253e66daae523903a98a8ec1fbbff8468abbfd51fdfc241a94d"
+        },
+        {
+          "member": "source.zip!/pyproject.toml",
+          "path": "experiments/rankic/forward-confirmation/source/pyproject.toml",
+          "bytes": 454,
+          "sha256": "272f5a988a71c1f8d109870e02a41ee21de9ef07c284c6dd0d03fe2b11953aa3"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/__init__.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/__init__.py",
+          "bytes": 115,
+          "sha256": "764e5bf3f10e0ed3abbaa77b499a60c1790477c335827ca1b7ff19f031a83f26"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/backbone.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/backbone.py",
+          "bytes": 4356,
+          "sha256": "e6b896c27718670f2c5b68382d5d49e3beb02d8f9e7aaf7220ba542f49d34133"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/benchmark.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/benchmark.py",
+          "bytes": 2772,
+          "sha256": "8071e431e7cd66b0555485439a6943de5ca26ee63fa68b271bbd5e377f195197"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/controls.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/controls.py",
+          "bytes": 3008,
+          "sha256": "668b25b1621204bab7754573cf8d35d0edecf7f2fe0cf157f6c617f993f3f40f"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/data.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/data.py",
+          "bytes": 5338,
+          "sha256": "6192328f7320aa04205db5d224454a0fc96f2711722a2e82b8d0da77fd8d643d"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/encoder.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/encoder.py",
+          "bytes": 5006,
+          "sha256": "84a21e8f6c53a738597d69c0c400b6e5015b5729a4dd2e4418ec12d573b122cd"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/market.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/market.py",
+          "bytes": 29828,
+          "sha256": "8e3c968553a07e08de67c8d47a62928afac61d5eeb3b9076464e4e746486dee6"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/rankic.py",
+          "bytes": 22425,
+          "sha256": "a54e95fdf45fa0a6b88c49d3f05bf6193038b34b616a0f57823b1404d5c545fd"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_data.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/rankic_data.py",
+          "bytes": 5540,
+          "sha256": "3849be7a87be2819fdba47128090fa19e734371d950b25c9d0b4941b819a2939"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_fit.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/rankic_fit.py",
+          "bytes": 12679,
+          "sha256": "16818031ec318224ff913b303addace46fc9c72dd8de79da3d21d3f1979144f6"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/rankic_models.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/rankic_models.py",
+          "bytes": 8776,
+          "sha256": "d3a81180453a7145bb6f75bf4a205be58ce5fd3fb6e7d18f8847cde3b50208ec"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_catalog.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/ranking_catalog.py",
+          "bytes": 9967,
+          "sha256": "8101641c1a3b71d44e04ad06d9e544440b9c9c45ccca214579d4fe6b7a06970c"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_forward.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/ranking_forward.py",
+          "bytes": 14161,
+          "sha256": "44277cde04cbbc945813b5da590f75af4d37d57476c3d36b05a50d0b4e3c0fcf"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_models.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/ranking_models.py",
+          "bytes": 13243,
+          "sha256": "0dbfee2e81da44c8398eaf247c88fa390326bec4a10b3e505fda3c3c5244a796"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_scale.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/ranking_scale.py",
+          "bytes": 12078,
+          "sha256": "e37b73ac4785ac9a3b83535682017224ff2a680934bdfdc82f9e8a5572da7b56"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/ranking_study.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/ranking_study.py",
+          "bytes": 14145,
+          "sha256": "c04ec1a0886105b41a94d53484a40c0985d43ae4e24a210bc4e62b610a74c7cb"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/reporting.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/reporting.py",
+          "bytes": 14833,
+          "sha256": "7e612bff252b7e61fda229bcd9fd9985d1e777cb13ee807bf42647ac8086e559"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/residual_study.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/residual_study.py",
+          "bytes": 9814,
+          "sha256": "2cada16c23fff7e96ee2a31205cc45a8bd3bcfa6f65bec2d272e186b96df354b"
+        },
+        {
+          "member": "source.zip!/qwen_alpha/train.py",
+          "path": "experiments/rankic/forward-confirmation/source/qwen_alpha/train.py",
+          "bytes": 6018,
+          "sha256": "0995f442f9cb0b4a685232cc29e3759f77694b06a953832fe3dd0d227b77dc4f"
+        },
+        {
+          "member": "source.zip!/tests/test_data.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_data.py",
+          "bytes": 2059,
+          "sha256": "eeabfe067247ab23e6f9b5e387cabdf166941c3d9a30ae7cb63c3b94f2d8bba8"
+        },
+        {
+          "member": "source.zip!/tests/test_market.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_market.py",
+          "bytes": 10148,
+          "sha256": "b3b857088e86b002f10e7a12fa98be2616f38bf2402aa78fbb9ad3c1d2067210"
+        },
+        {
+          "member": "source.zip!/tests/test_rankic_data.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_rankic_data.py",
+          "bytes": 3686,
+          "sha256": "6a77b6b4ac0bc6dc87c581dafdf7a678f95d6e154ab1be8f85eba0b97e9c5130"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_catalog.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_ranking_catalog.py",
+          "bytes": 7302,
+          "sha256": "fa36fe8ebed21b9cc522ff57eea58869000e1930ebd65d0f6ed23dfc0dc4976d"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_forward.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_ranking_forward.py",
+          "bytes": 2091,
+          "sha256": "eac0664437cc1647ad0021514d4b5fc6697e2a3fd917cc1c8c04d12cf942da3b"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_models.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_ranking_models.py",
+          "bytes": 10557,
+          "sha256": "6c6903c8db3f364dad06a1345e7654ec00fa3fe8819ea68915a8951a5dec88c2"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_scale.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_ranking_scale.py",
+          "bytes": 2937,
+          "sha256": "4f67e0aeae292988bcb0aa6a6990d7d9e98938cbd349eae3944163b4cb9ad9e6"
+        },
+        {
+          "member": "source.zip!/tests/test_ranking_study.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_ranking_study.py",
+          "bytes": 2894,
+          "sha256": "a4fb2a7ad21ad1e99cef19240f99bd374e5232f281e5742a521497b66ebd9802"
+        },
+        {
+          "member": "source.zip!/tests/test_reporting.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_reporting.py",
+          "bytes": 7295,
+          "sha256": "86598b59c51a9ae3a06292326afcb6cea0213a7cb44cf1dfaed4ea494c63a1f5"
+        },
+        {
+          "member": "source.zip!/tests/test_residual_study.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_residual_study.py",
+          "bytes": 1981,
+          "sha256": "20c4ca29db1355bd4511be3bdc353f58b63391e3788a8d9eee27dc9aeb1ab0dd"
+        },
+        {
+          "member": "source.zip!/tests/test_torch.py",
+          "path": "experiments/rankic/forward-confirmation/source/tests/test_torch.py",
+          "bytes": 2917,
+          "sha256": "abc94d507083d5b6ef8f681ed3a33acd108082890a6831512523c462e395ccda"
+        },
+        {
+          "member": "source.zip!/configs/colab_rankic.json",
+          "path": "experiments/rankic/forward-confirmation/source/configs/colab_rankic.json",
+          "bytes": 1756,
+          "sha256": "8ae160c7d0bb93e331a2c383233313bd6764a0d29183add7aa39d1146c5b5953"
+        },
+        {
+          "member": "source.zip!/configs/prototype.json",
+          "path": "experiments/rankic/forward-confirmation/source/configs/prototype.json",
+          "bytes": 388,
+          "sha256": "ca5b581a6c29e06b662a8287b9793ae7c4899bf4165fda940ad4e3daf9fdbd70"
+        },
+        {
+          "member": "source.zip!/protocol/candidate_grammar.json",
+          "path": "experiments/rankic/forward-confirmation/source/protocol/candidate_grammar.json",
+          "bytes": 1532,
+          "sha256": "66d46866ef831adf606fe7687847fa23568a0af3934474b7506953b9b281eb83"
+        },
+        {
+          "member": "source.zip!/protocol/data_contract.json",
+          "path": "experiments/rankic/forward-confirmation/source/protocol/data_contract.json",
+          "bytes": 3175,
+          "sha256": "9e19e16ecb92c350f6a2fed31e15aa2f93ad4373a5136c8315499d27dfadf1b9"
+        },
+        {
+          "member": "source.zip!/protocol/proposed_preregistration.json",
+          "path": "experiments/rankic/forward-confirmation/source/protocol/proposed_preregistration.json",
+          "bytes": 15123,
+          "sha256": "d2375ab75042481654efc440711e952981a02495115dc84f337afb93473ecf17"
+        },
+        {
+          "member": "validation/top3_by_date.csv",
+          "path": "experiments/rankic/forward-confirmation/validation/top3_by_date.csv",
+          "bytes": 237922,
+          "sha256": "24b670b61eda564454c479acdaa3e178fac8b2d6c21bec5048fd1271d54a76c7"
+        },
+        {
+          "member": "validation/report.json",
+          "path": "experiments/rankic/forward-confirmation/validation/report.json",
+          "bytes": 10299,
+          "sha256": "5bfff01343139563d31785879c3e593e8fdbbc42417aa5e79ee248eb80d81ab2"
+        },
+        {
+          "member": "validation/data_manifest.json",
+          "path": "experiments/rankic/forward-confirmation/validation/data_manifest.json",
+          "bytes": 48899,
+          "sha256": "0c8c0fd26889c1739109b48cb9449f3dd28394ea0c00caca710c0005088845a7"
+        },
+        {
+          "member": "validation/rankings.csv",
+          "path": "experiments/rankic/forward-confirmation/validation/rankings.csv",
+          "bytes": 6945314,
+          "sha256": "ef81ca4ca8942e81a61a1ec51b784b8d40c5e9422a0ae9098ab32ea8d6f49ed4"
+        },
+        {
+          "member": "validation/holdout_access.jsonl",
+          "path": "experiments/rankic/forward-confirmation/validation/holdout_access.jsonl",
+          "bytes": 312,
+          "sha256": "c1dace36f0e5dea8867644c6749c45ab602e3c0e3d356fa877dbc38cfc1b7878"
+        },
+        {
+          "member": "validation/ranker_parameters.json",
+          "path": "experiments/rankic/forward-confirmation/validation/ranker_parameters.json",
+          "bytes": 458051,
+          "sha256": "31bc9d3cd1232fd1c1f0c675807ca004feadf5dc27f0dde37f7d3a84fc1e66dd"
+        }
+      ],
+      "checkpoint_members": [],
+      "source_archives": [
+        {
+          "member": "source.zip",
+          "bytes": 92741,
+          "sha256": "9b6cc2c39fdec3c2f7ce9f97c02d75f17006d42ab3721a56470ab3c17408ea4c"
+        }
+      ],
+      "log": {
+        "path": "experiments/rankic/forward-confirmation/colab.log",
+        "bytes": 8536,
+        "sha256": "32451d5731d8b5e5d55a25d63111971f3ab6874cd0cf185871146dc9c75cf1e2"
+      }
+    }
+  },
+  "forward_coverage_audit": {
+    "path": "experiments/rankic/forward-confirmation/coverage_audit.json",
+    "bytes": 10728,
+    "sha256": "20f41a88c200425fc6a2fc41693f8f540c6fbc0feaa927133817d99dfac2c2c4"
+  },
+  "starter_v0.1": {
+    "original_file": "Qwen_Alpha_Starter_v0_1.zip",
+    "bytes": 37005,
+    "sha256": "b692923be09d186c0811211b150747db85fee13af90daf65f3259682b1ae101c",
+    "text_files": [
+      {
+        "member": "qwen-alpha-starter/DELIVERY_MANIFEST.json",
+        "path": "reference/starter-v0.1/DELIVERY_MANIFEST.json",
+        "bytes": 3288,
+        "sha256": "5a422ee46329dd6c5f4bc6b27249bc9e8f714b530349f737ac9a192aeaa25033"
+      },
+      {
+        "member": "qwen-alpha-starter/README.md",
+        "path": "reference/starter-v0.1/README.md",
+        "bytes": 13315,
+        "sha256": "d80c4a40aa8df6f4bb3b0b160f125560ddfb81a22f81f31fc64f9daa9619495f"
+      },
+      {
+        "member": "qwen-alpha-starter/configs/prototype.json",
+        "path": "reference/starter-v0.1/configs/prototype.json",
+        "bytes": 388,
+        "sha256": "ca5b581a6c29e06b662a8287b9793ae7c4899bf4165fda940ad4e3daf9fdbd70"
+      },
+      {
+        "member": "qwen-alpha-starter/protocol/candidate_grammar.json",
+        "path": "reference/starter-v0.1/protocol/candidate_grammar.json",
+        "bytes": 1532,
+        "sha256": "66d46866ef831adf606fe7687847fa23568a0af3934474b7506953b9b281eb83"
+      },
+      {
+        "member": "qwen-alpha-starter/protocol/data_contract.json",
+        "path": "reference/starter-v0.1/protocol/data_contract.json",
+        "bytes": 3175,
+        "sha256": "9e19e16ecb92c350f6a2fed31e15aa2f93ad4373a5136c8315499d27dfadf1b9"
+      },
+      {
+        "member": "qwen-alpha-starter/protocol/proposed_preregistration.json",
+        "path": "reference/starter-v0.1/protocol/proposed_preregistration.json",
+        "bytes": 15123,
+        "sha256": "d2375ab75042481654efc440711e952981a02495115dc84f337afb93473ecf17"
+      },
+      {
+        "member": "qwen-alpha-starter/pyproject.toml",
+        "path": "reference/starter-v0.1/pyproject.toml",
+        "bytes": 422,
+        "sha256": "232821082131972e68cae14de819aa3f5a935aae5e6581e6ce0e9bddae639fa5"
+      },
+      {
+        "member": "qwen-alpha-starter/qwen_alpha/__init__.py",
+        "path": "reference/starter-v0.1/qwen_alpha/__init__.py",
+        "bytes": 115,
+        "sha256": "764e5bf3f10e0ed3abbaa77b499a60c1790477c335827ca1b7ff19f031a83f26"
+      },
+      {
+        "member": "qwen-alpha-starter/qwen_alpha/backbone.py",
+        "path": "reference/starter-v0.1/qwen_alpha/backbone.py",
+        "bytes": 3651,
+        "sha256": "078caac4dad84ed47a5b9d92b631dc4acc58ea10c8fc34c0874fe5a8b3515051"
+      },
+      {
+        "member": "qwen-alpha-starter/qwen_alpha/benchmark.py",
+        "path": "reference/starter-v0.1/qwen_alpha/benchmark.py",
+        "bytes": 2772,
+        "sha256": "8071e431e7cd66b0555485439a6943de5ca26ee63fa68b271bbd5e377f195197"
+      },
+      {
+        "member": "qwen-alpha-starter/qwen_alpha/data.py",
+        "path": "reference/starter-v0.1/qwen_alpha/data.py",
+        "bytes": 4896,
+        "sha256": "9e2d3925af6cb1bc9d62bf093088a50df6784adccde26e4212d51af6957b7f99"
+      },
+      {
+        "member": "qwen-alpha-starter/qwen_alpha/encoder.py",
+        "path": "reference/starter-v0.1/qwen_alpha/encoder.py",
+        "bytes": 5006,
+        "sha256": "84a21e8f6c53a738597d69c0c400b6e5015b5729a4dd2e4418ec12d573b122cd"
+      },
+      {
+        "member": "qwen-alpha-starter/qwen_alpha/train.py",
+        "path": "reference/starter-v0.1/qwen_alpha/train.py",
+        "bytes": 5537,
+        "sha256": "98cff93940e7b2cc934c4e18ee457a7b2d8787702b46aa6f44c27119de607a69"
+      },
+      {
+        "member": "qwen-alpha-starter/results/numeric_cpu_benchmark.json",
+        "path": "reference/starter-v0.1/results/numeric_cpu_benchmark.json",
+        "bytes": 878,
+        "sha256": "bffd36f3011f35c192b7651c4134789948de37cd900a5f47149b1530dc2ba4bd"
+      },
+      {
+        "member": "qwen-alpha-starter/results/numeric_xor_smoke.json",
+        "path": "reference/starter-v0.1/results/numeric_xor_smoke.json",
+        "bytes": 9147,
+        "sha256": "b48cab434aa68f8f15e3c09e185e3c5ce7fa08d1a228a8cccdd201aa3e88a1da"
+      },
+      {
+        "member": "qwen-alpha-starter/results/property-tests.txt",
+        "path": "reference/starter-v0.1/results/property-tests.txt",
+        "bytes": 1363,
+        "sha256": "38dfd441afcb6433d49d46ad7c6a8801676d74907761f35ff209c61b3ec7b582"
+      },
+      {
+        "member": "qwen-alpha-starter/results/qwen_parameter_accounting.json",
+        "path": "reference/starter-v0.1/results/qwen_parameter_accounting.json",
+        "bytes": 2833,
+        "sha256": "fed3875fe70a396b4624ce94614ff9fbfd94ebe5108216c2b6acf8dbacc35b45"
+      },
+      {
+        "member": "qwen-alpha-starter/results/tiny_qwen_plumbing.json",
+        "path": "reference/starter-v0.1/results/tiny_qwen_plumbing.json",
+        "bytes": 5007,
+        "sha256": "cf800e58c6eef758a4cf7f2ebcb33791511ed11cf3aba4fa5179bd1abd0d5f3f"
+      },
+      {
+        "member": "qwen-alpha-starter/results/verification.json",
+        "path": "reference/starter-v0.1/results/verification.json",
+        "bytes": 842,
+        "sha256": "092e194811e43d62a56153fbe56ad02492ff25abe2659b7e879ce67bcab4bb4d"
+      },
+      {
+        "member": "qwen-alpha-starter/tests/test_data.py",
+        "path": "reference/starter-v0.1/tests/test_data.py",
+        "bytes": 1680,
+        "sha256": "648fdff684b27ddf2e3b71e1ad3d0658827650910b3ae8aee56be9986334ad3f"
+      },
+      {
+        "member": "qwen-alpha-starter/tests/test_torch.py",
+        "path": "reference/starter-v0.1/tests/test_torch.py",
+        "bytes": 2917,
+        "sha256": "abc94d507083d5b6ef8f681ed3a33acd108082890a6831512523c462e395ccda"
+      }
+    ],
+    "checkpoint_members": [],
+    "source_archives": []
+  },
+  "original_downloads": ".colab-downloads",
+  "checkpoint_policy": "Binary checkpoint members remain in the original local downloads. All UTF-8 archive members and nested project sources are exported as individual files."
+}

@@ -1,0 +1,81 @@
+[qwen-ranking] Preparing the frozen forward environment
+test_future_changes_leave_past_ranks_and_masks_frozen (test_ranking_catalog.RankingCatalogueTests.test_future_changes_leave_past_ranks_and_masks_frozen) ... ok
+test_populated_window_scores_use_average_cross_sectional_ranks (test_ranking_catalog.RankingCatalogueTests.test_populated_window_scores_use_average_cross_sectional_ranks) ... ok
+test_prepare_preserves_original_signals_and_labels (test_ranking_catalog.RankingCatalogueTests.test_prepare_preserves_original_signals_and_labels) ... ok
+test_strict_trailing_inputs_membership_and_division_floor (test_ranking_catalog.RankingCatalogueTests.test_strict_trailing_inputs_membership_and_division_floor) ... ok
+test_study_accepts_extended_metadata_and_rejects_changed_original_coordinates (test_ranking_catalog.RankingCatalogueTests.test_study_accepts_extended_metadata_and_rejects_changed_original_coordinates) ... ok
+test_frozen_lock_rejects_a_changed_input_or_protocol (test_ranking_forward.ForwardRankingTests.test_frozen_lock_rejects_a_changed_input_or_protocol) ... ok
+test_holdout_records_only_one_open_in_a_result_directory (test_ranking_forward.ForwardRankingTests.test_holdout_records_only_one_open_in_a_result_directory) ... ok
+test_sample_order_shared_rank_support_and_time_causality (test_ranking_models.ContextualFeatures.test_sample_order_shared_rank_support_and_time_causality) ... ok
+test_fit_contract_with_fixed_optimizer_outputs (test_ranking_models.PairwiseObjective.test_fit_contract_with_fixed_optimizer_outputs) ... ok
+test_reports_optimizer_failure_and_nonfinite_success (test_ranking_models.PairwiseObjective.test_reports_optimizer_failure_and_nonfinite_success) ... ok
+test_signed_loss_and_gradient_match_explicit_pairs (test_ranking_models.PairwiseObjective.test_signed_loss_and_gradient_match_explicit_pairs) ... ok
+test_excludes_ties_and_weights_each_informative_date_equally (test_ranking_models.TrainingPairs.test_excludes_ties_and_weights_each_informative_date_equally) ... ok
+test_reports_eval_factor_without_train_history (test_ranking_models.TrainingPairs.test_reports_eval_factor_without_train_history) ... ok
+test_requires_an_informative_training_date (test_ranking_models.TrainingPairs.test_requires_an_informative_training_date) ... ok
+test_requires_unique_dates_and_candidates (test_ranking_models.TrainingPairs.test_requires_unique_dates_and_candidates) ... ok
+test_budget_comparisons_reject_shifted_evaluation_dates (test_ranking_scale.RankingScaleTests.test_budget_comparisons_reject_shifted_evaluation_dates) ... ok
+test_scale_gain_accounts_for_baseline_learning_and_every_sampling_offset (test_ranking_scale.RankingScaleTests.test_scale_gain_accounts_for_baseline_learning_and_every_sampling_offset) ... ok
+test_smaller_budgets_cover_original_span_without_using_earlier_dates (test_ranking_scale.RankingScaleTests.test_smaller_budgets_cover_original_span_without_using_earlier_dates) ... ok
+test_missing_label_drops_the_date_instead_of_the_candidate (test_ranking_study.CandidateRankingStudy.test_missing_label_drops_the_date_instead_of_the_candidate) ... ok
+test_paired_rankic_improvement_uses_only_matched_daily_sets (test_ranking_study.CandidateRankingStudy.test_paired_rankic_improvement_uses_only_matched_daily_sets) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.345s
+
+OK
+[qwen-ranking] Opened forward holdout 4e36f140fefa695ce1f2f3bb6f021101aae1cb24683ff1da991c5df671e67bbf
+[qwen-ranking] Fold 2025-08-01: 1302 train days, 286 evaluation days
+[qwen-ranking] Fold 2026-05-20: 1594 train days, 189 evaluation days
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\commands\ex │
+│ ecution.py:266 in exec_command                                              │
+│                                                                             │
+│   263 │   │   │   )                                                         │
+│   264 │   │   │   state.store.add(s)                                        │
+│   265 │   │   │                                                             │
+│ > 266 │   │   │   outputs = runtime.execute_code(                           │
+│   267 │   │   │   │   code,                                                 │
+│   268 │   │   │   │   output_hook=lambda o: display_output(o,               │
+│       output_image),                                                        │
+│   269 │   │   │   │   timeout=timeout,                                      │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 259 in execute_code                                                         │
+│                                                                             │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                        │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                 │
+│   258 │   │   │                                                             │
+│ > 259 │   │   │   reply = self._execute_streaming(code,                     │
+│       wrapped_output_hook, timeout)                                         │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status": │
+│       "error"}                                                              │
+│   261 │   │                                                                 │
+│   262 │   │   # If there's an error status but no error in outputs,         │
+│       synthesize one                                                        │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 329 in _execute_streaming                                                   │
+│                                                                             │
+│   326 │   │   │   │   │   return msg                                        │
+│   327 │   │                                                                 │
+│   328 │   │   while True:                                                   │
+│ > 329 │   │   │   msg = next_message(client.get_iopub_msg, "output")        │
+│   330 │   │   │   output_hook(msg)                                          │
+│   331 │   │   │   if (                                                      │
+│   332 │   │   │   │   msg["header"]["msg_type"] == "status"                 │
+│                                                                             │
+│ E:\Temp\qwen-alpha-google-colab-cli\Lib\site-packages\colab_cli\runtime.py: │
+│ 305 in next_message                                                         │
+│                                                                             │
+│   302 │   │   │   deadline = (time.monotonic() + timeout) if timeout is not │
+│       None else None                                                        │
+│   303 │   │   │   while True:                                               │
+│   304 │   │   │   │   if not client.connection_ready.is_set():              │
+│ > 305 │   │   │   │   │   raise RuntimeError("Connection was lost.")        │
+│   306 │   │   │   │   wait = _WAIT_SLICE_SEC                                │
+│   307 │   │   │   │   if deadline is not None:                              │
+│   308 │   │   │   │   │   left = deadline - time.monotonic()                │
+└─────────────────────────────────────────────────────────────────────────────┘
+RuntimeError: Connection was lost.
+[colab] Download failed: ('Connection aborted.', ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None))

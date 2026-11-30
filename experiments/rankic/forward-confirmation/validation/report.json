@@ -1,0 +1,361 @@
+{
+  "status": "complete",
+  "phase": "forward_confirmation",
+  "lock_sha256": "4e36f140fefa695ce1f2f3bb6f021101aae1cb24683ff1da991c5df671e67bbf",
+  "expected_runs": [
+    "2025-08-01",
+    "2026-05-20"
+  ],
+  "completed_runs": [
+    "2025-08-01",
+    "2026-05-20"
+  ],
+  "primary_comparison": "context_vs_factor_median",
+  "n_dates": 475,
+  "top_k": 3,
+  "assets": [
+    "btc",
+    "eth",
+    "ltc",
+    "xrp",
+    "bch",
+    "etc",
+    "xmr",
+    "zec",
+    "dash",
+    "doge",
+    "ada",
+    "xlm",
+    "xtz",
+    "link",
+    "dcr",
+    "dot",
+    "uni",
+    "aave",
+    "dgb",
+    "neo",
+    "zrx",
+    "algo",
+    "sushi",
+    "trx",
+    "yfi",
+    "bat",
+    "comp",
+    "icp",
+    "crv",
+    "snx"
+  ],
+  "evaluated_candidates": [
+    "daily_reversal",
+    "low_downside_deviation_20",
+    "low_kurtosis_20",
+    "low_market_beta_20",
+    "low_market_correlation_20",
+    "low_rank_variability_20",
+    "low_relative_volatility_20",
+    "low_volatility_10",
+    "low_volatility_20",
+    "low_volatility_5",
+    "mild_tail_loss_20",
+    "mild_worst_day_20",
+    "momentum_10",
+    "momentum_20",
+    "momentum_5",
+    "near_market_1",
+    "near_market_20",
+    "near_market_5",
+    "positive_days_20",
+    "positive_skew_20",
+    "rank_acceleration_5_20",
+    "return_reversal_20",
+    "risk_adjusted_momentum_20",
+    "trend_acceleration_5_20",
+    "volatility_easing_5_20"
+  ],
+  "coverage": {
+    "2025-08-01": {
+      "train": {
+        "first_calendar_date": "2022-01-01",
+        "stop_calendar_date_exclusive": "2025-08-01",
+        "calendar_dates": 1308,
+        "eligible_dates": 1308,
+        "complete_label_dates": 1302,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      },
+      "evaluation": {
+        "first_calendar_date": "2025-08-01",
+        "stop_calendar_date_exclusive": "2026-05-20",
+        "calendar_dates": 292,
+        "eligible_dates": 292,
+        "complete_label_dates": 286,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      }
+    },
+    "2026-05-20": {
+      "train": {
+        "first_calendar_date": "2022-01-01",
+        "stop_calendar_date_exclusive": "2026-05-20",
+        "calendar_dates": 1600,
+        "eligible_dates": 1600,
+        "complete_label_dates": 1594,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      },
+      "evaluation": {
+        "first_calendar_date": "2026-05-20",
+        "stop_calendar_date_exclusive": "2026-12-01",
+        "calendar_dates": 195,
+        "eligible_dates": 195,
+        "complete_label_dates": 189,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      }
+    }
+  },
+  "environment": {
+    "device": "cpu",
+    "python_major_minor": "3.13",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "python": "3.13.18"
+  },
+  "settings": {
+    "block_length": 20,
+    "replicates": 2000,
+    "seed": 1729,
+    "min_blocks": 20
+  },
+  "comparisons": [
+    {
+      "name": "context_vs_factor_median",
+      "baseline": "factor_train_median",
+      "candidate": "context_pairwise",
+      "n_dates": 475,
+      "baseline_top3_rankic": 0.12237925209902567,
+      "candidate_top3_rankic": 0.11795000136506201,
+      "rankic_improvement": -0.004429250733963663,
+      "ci": [
+        -0.018484565337189805,
+        0.012100134466944554
+      ],
+      "equivalent_blocks": 23,
+      "inference_supported": true,
+      "changed_dates": 444,
+      "change_rate": 0.9347368421052632,
+      "mean_selected_overlap": 0.47578947368421054
+    },
+    {
+      "name": "static_pairwise_vs_factor_median",
+      "baseline": "factor_train_median",
+      "candidate": "static_pairwise",
+      "n_dates": 475,
+      "baseline_top3_rankic": 0.12237925209902567,
+      "candidate_top3_rankic": 0.12237925209902567,
+      "rankic_improvement": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "equivalent_blocks": 23,
+      "inference_supported": true,
+      "changed_dates": 0,
+      "change_rate": 0.0,
+      "mean_selected_overlap": 1.0
+    },
+    {
+      "name": "context_vs_static_pairwise",
+      "baseline": "static_pairwise",
+      "candidate": "context_pairwise",
+      "n_dates": 475,
+      "baseline_top3_rankic": 0.12237925209902567,
+      "candidate_top3_rankic": 0.11795000136506201,
+      "rankic_improvement": -0.004429250733963663,
+      "ci": [
+        -0.018484565337189805,
+        0.012100134466944554
+      ],
+      "equivalent_blocks": 23,
+      "inference_supported": true,
+      "changed_dates": 444,
+      "change_rate": 0.9347368421052632,
+      "mean_selected_overlap": 0.47578947368421054
+    },
+    {
+      "name": "context_vs_own_intercept",
+      "baseline": "context_intercept",
+      "candidate": "context_pairwise",
+      "n_dates": 475,
+      "baseline_top3_rankic": 0.12237925209902567,
+      "candidate_top3_rankic": 0.11795000136506201,
+      "rankic_improvement": -0.004429250733963663,
+      "ci": [
+        -0.018484565337189805,
+        0.012100134466944554
+      ],
+      "equivalent_blocks": 23,
+      "inference_supported": true,
+      "changed_dates": 444,
+      "change_rate": 0.9347368421052632,
+      "mean_selected_overlap": 0.47578947368421054
+    }
+  ],
+  "by_fold": {
+    "2025-08-01": [
+      {
+        "name": "context_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "context_pairwise",
+        "n_dates": 286,
+        "baseline_top3_rankic": 0.12900632935427445,
+        "candidate_top3_rankic": 0.11922467292518406,
+        "rankic_improvement": -0.009781656429090388,
+        "ci": [
+          -0.03069904738614498,
+          0.012541881443356545
+        ],
+        "equivalent_blocks": 14,
+        "inference_supported": false,
+        "changed_dates": 264,
+        "change_rate": 0.9230769230769231,
+        "mean_selected_overlap": 0.4813519813519813
+      },
+      {
+        "name": "static_pairwise_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "static_pairwise",
+        "n_dates": 286,
+        "baseline_top3_rankic": 0.12900632935427445,
+        "candidate_top3_rankic": 0.12900632935427445,
+        "rankic_improvement": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "equivalent_blocks": 14,
+        "inference_supported": false,
+        "changed_dates": 0,
+        "change_rate": 0.0,
+        "mean_selected_overlap": 1.0
+      },
+      {
+        "name": "context_vs_static_pairwise",
+        "baseline": "static_pairwise",
+        "candidate": "context_pairwise",
+        "n_dates": 286,
+        "baseline_top3_rankic": 0.12900632935427445,
+        "candidate_top3_rankic": 0.11922467292518406,
+        "rankic_improvement": -0.009781656429090388,
+        "ci": [
+          -0.03069904738614498,
+          0.012541881443356545
+        ],
+        "equivalent_blocks": 14,
+        "inference_supported": false,
+        "changed_dates": 264,
+        "change_rate": 0.9230769230769231,
+        "mean_selected_overlap": 0.4813519813519813
+      },
+      {
+        "name": "context_vs_own_intercept",
+        "baseline": "context_intercept",
+        "candidate": "context_pairwise",
+        "n_dates": 286,
+        "baseline_top3_rankic": 0.12900632935427445,
+        "candidate_top3_rankic": 0.11922467292518406,
+        "rankic_improvement": -0.009781656429090388,
+        "ci": [
+          -0.03069904738614498,
+          0.012541881443356545
+        ],
+        "equivalent_blocks": 14,
+        "inference_supported": false,
+        "changed_dates": 264,
+        "change_rate": 0.9230769230769231,
+        "mean_selected_overlap": 0.4813519813519813
+      }
+    ],
+    "2026-05-20": [
+      {
+        "name": "context_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "context_pairwise",
+        "n_dates": 189,
+        "baseline_top3_rankic": 0.11235097646409903,
+        "candidate_top3_rankic": 0.11602113328995656,
+        "rankic_improvement": 0.003670156825857529,
+        "ci": [
+          -0.012863910537809586,
+          0.02748144599014041
+        ],
+        "equivalent_blocks": 9,
+        "inference_supported": false,
+        "changed_dates": 180,
+        "change_rate": 0.9523809523809523,
+        "mean_selected_overlap": 0.4673721340388007
+      },
+      {
+        "name": "static_pairwise_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "static_pairwise",
+        "n_dates": 189,
+        "baseline_top3_rankic": 0.11235097646409903,
+        "candidate_top3_rankic": 0.11235097646409903,
+        "rankic_improvement": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "equivalent_blocks": 9,
+        "inference_supported": false,
+        "changed_dates": 0,
+        "change_rate": 0.0,
+        "mean_selected_overlap": 1.0
+      },
+      {
+        "name": "context_vs_static_pairwise",
+        "baseline": "static_pairwise",
+        "candidate": "context_pairwise",
+        "n_dates": 189,
+        "baseline_top3_rankic": 0.11235097646409903,
+        "candidate_top3_rankic": 0.11602113328995656,
+        "rankic_improvement": 0.003670156825857529,
+        "ci": [
+          -0.012863910537809586,
+          0.02748144599014041
+        ],
+        "equivalent_blocks": 9,
+        "inference_supported": false,
+        "changed_dates": 180,
+        "change_rate": 0.9523809523809523,
+        "mean_selected_overlap": 0.4673721340388007
+      },
+      {
+        "name": "context_vs_own_intercept",
+        "baseline": "context_intercept",
+        "candidate": "context_pairwise",
+        "n_dates": 189,
+        "baseline_top3_rankic": 0.11235097646409903,
+        "candidate_top3_rankic": 0.11602113328995656,
+        "rankic_improvement": 0.003670156825857529,
+        "ci": [
+          -0.012863910537809586,
+          0.02748144599014041
+        ],
+        "equivalent_blocks": 9,
+        "inference_supported": false,
+        "changed_dates": 180,
+        "change_rate": 0.9523809523809523,
+        "mean_selected_overlap": 0.4673721340388007
+      }
+    ]
+  },
+  "supports_more_model_compute": false,
+  "mean_top3_rankic": {
+    "factor_train_median": 0.12237925209902564,
+    "static_pairwise": 0.12237925209902564,
+    "context_intercept": 0.12237925209902564,
+    "context_pairwise": 0.11795000136506198
+  }
+}

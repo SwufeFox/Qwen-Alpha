@@ -1,0 +1,336 @@
+{
+  "status": "complete",
+  "phase": "validation",
+  "experiment_sha256": "8eeb78a67369ad1bfdf251de7357ab6888000de660bc0c4b1554a455dab91eaa",
+  "expected_runs": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "completed_runs": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "candidate_count": 28,
+  "catalog_family_count": 10,
+  "evaluated_candidates": [
+    "daily_reversal",
+    "low_downside_deviation_20",
+    "low_kurtosis_20",
+    "low_market_beta_20",
+    "low_market_correlation_20",
+    "low_rank_variability_20",
+    "low_relative_volatility_20",
+    "low_volatility_10",
+    "low_volatility_20",
+    "low_volatility_5",
+    "mild_tail_loss_20",
+    "mild_worst_day_20",
+    "momentum_10",
+    "momentum_20",
+    "momentum_5",
+    "near_market_1",
+    "near_market_20",
+    "near_market_5",
+    "positive_days_20",
+    "positive_skew_20",
+    "rank_acceleration_5_20",
+    "return_reversal_20",
+    "risk_adjusted_momentum_20",
+    "trend_acceleration_5_20",
+    "volatility_easing_5_20"
+  ],
+  "evaluated_families": [
+    "downside_risk",
+    "market_deviation",
+    "market_exposure",
+    "momentum",
+    "rank_stability",
+    "realized_volatility",
+    "return_shape",
+    "serial_dependence",
+    "trend_shape"
+  ],
+  "n_dates": 931,
+  "top_k": 3,
+  "supports_more_model_compute": false,
+  "mean_top3_rankic": {
+    "factor_train_median": 0.06494346482046862,
+    "static_pairwise": 0.059761364150754344,
+    "context_intercept": 0.059761364150754344,
+    "context_pairwise": 0.057701365370253374
+  },
+  "oracle_top3_mean_rankic": 0.3559286774748338,
+  "settings": {
+    "block_length": 20,
+    "replicates": 2000,
+    "seed": 1729,
+    "min_blocks": 20
+  },
+  "comparisons": [
+    {
+      "name": "context_vs_factor_median",
+      "baseline": "factor_train_median",
+      "candidate": "context_pairwise",
+      "n_dates": 931,
+      "baseline_top3_rankic": 0.06494346482046859,
+      "candidate_top3_rankic": 0.057701365370253346,
+      "rankic_improvement": -0.007242099450215242,
+      "ci": [
+        -0.020401690845380703,
+        0.01043731908060006
+      ],
+      "equivalent_blocks": 45,
+      "inference_supported": true,
+      "changed_dates": 880,
+      "change_rate": 0.9452201933404941,
+      "mean_selected_overlap": 0.43071965628356607
+    },
+    {
+      "name": "static_pairwise_vs_factor_median",
+      "baseline": "factor_train_median",
+      "candidate": "static_pairwise",
+      "n_dates": 931,
+      "baseline_top3_rankic": 0.06494346482046859,
+      "candidate_top3_rankic": 0.05976136415075431,
+      "rankic_improvement": -0.005182100669714279,
+      "ci": [
+        -0.020798225240024785,
+        0.0067976222713329575
+      ],
+      "equivalent_blocks": 45,
+      "inference_supported": true,
+      "changed_dates": 931,
+      "change_rate": 1.0,
+      "mean_selected_overlap": 0.6666666666666666
+    },
+    {
+      "name": "context_vs_static_pairwise",
+      "baseline": "static_pairwise",
+      "candidate": "context_pairwise",
+      "n_dates": 931,
+      "baseline_top3_rankic": 0.05976136415075431,
+      "candidate_top3_rankic": 0.057701365370253346,
+      "rankic_improvement": -0.002059998780500963,
+      "ci": [
+        -0.022549501999451913,
+        0.026648280423168635
+      ],
+      "equivalent_blocks": 45,
+      "inference_supported": true,
+      "changed_dates": 884,
+      "change_rate": 0.949516648764769,
+      "mean_selected_overlap": 0.33834586466165417
+    },
+    {
+      "name": "context_vs_own_intercept",
+      "baseline": "context_intercept",
+      "candidate": "context_pairwise",
+      "n_dates": 931,
+      "baseline_top3_rankic": 0.05976136415075431,
+      "candidate_top3_rankic": 0.057701365370253346,
+      "rankic_improvement": -0.002059998780500963,
+      "ci": [
+        -0.022549501999451913,
+        0.026648280423168635
+      ],
+      "equivalent_blocks": 45,
+      "inference_supported": true,
+      "changed_dates": 884,
+      "change_rate": 0.949516648764769,
+      "mean_selected_overlap": 0.33834586466165417
+    }
+  ],
+  "by_fold": {
+    "2023-01-01": [
+      {
+        "name": "context_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "context_pairwise",
+        "n_dates": 359,
+        "baseline_top3_rankic": 0.0629545525907554,
+        "candidate_top3_rankic": 0.05084858886357529,
+        "rankic_improvement": -0.012105963727180112,
+        "ci": [
+          -0.02784971584200424,
+          0.013091675394777074
+        ],
+        "equivalent_blocks": 17,
+        "inference_supported": false,
+        "changed_dates": 353,
+        "change_rate": 0.9832869080779945,
+        "mean_selected_overlap": 0.39090064995357476
+      },
+      {
+        "name": "static_pairwise_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "static_pairwise",
+        "n_dates": 359,
+        "baseline_top3_rankic": 0.0629545525907554,
+        "candidate_top3_rankic": 0.06993025337130152,
+        "rankic_improvement": 0.006975700780546115,
+        "ci": [
+          -0.015937136945869974,
+          0.01998061792261152
+        ],
+        "equivalent_blocks": 17,
+        "inference_supported": false,
+        "changed_dates": 359,
+        "change_rate": 1.0,
+        "mean_selected_overlap": 0.6666666666666666
+      },
+      {
+        "name": "context_vs_static_pairwise",
+        "baseline": "static_pairwise",
+        "candidate": "context_pairwise",
+        "n_dates": 359,
+        "baseline_top3_rankic": 0.06993025337130152,
+        "candidate_top3_rankic": 0.05084858886357529,
+        "rankic_improvement": -0.019081664507726227,
+        "ci": [
+          -0.04666381399027231,
+          0.026999638793868838
+        ],
+        "equivalent_blocks": 17,
+        "inference_supported": false,
+        "changed_dates": 346,
+        "change_rate": 0.9637883008356546,
+        "mean_selected_overlap": 0.1727019498607242
+      },
+      {
+        "name": "context_vs_own_intercept",
+        "baseline": "context_intercept",
+        "candidate": "context_pairwise",
+        "n_dates": 359,
+        "baseline_top3_rankic": 0.06993025337130152,
+        "candidate_top3_rankic": 0.05084858886357529,
+        "rankic_improvement": -0.019081664507726227,
+        "ci": [
+          -0.04666381399027231,
+          0.026999638793868838
+        ],
+        "equivalent_blocks": 17,
+        "inference_supported": false,
+        "changed_dates": 346,
+        "change_rate": 0.9637883008356546,
+        "mean_selected_overlap": 0.1727019498607242
+      }
+    ],
+    "2024-01-01": [
+      {
+        "name": "context_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "context_pairwise",
+        "n_dates": 572,
+        "baseline_top3_rankic": 0.06619175064296356,
+        "candidate_top3_rankic": 0.062002321254689415,
+        "rankic_improvement": -0.00418942938827415,
+        "ci": [
+          -0.02324815272052342,
+          0.01973771901691425
+        ],
+        "equivalent_blocks": 28,
+        "inference_supported": true,
+        "changed_dates": 527,
+        "change_rate": 0.9213286713286714,
+        "mean_selected_overlap": 0.4557109557109557
+      },
+      {
+        "name": "static_pairwise_vs_factor_median",
+        "baseline": "factor_train_median",
+        "candidate": "static_pairwise",
+        "n_dates": 572,
+        "baseline_top3_rankic": 0.06619175064296356,
+        "candidate_top3_rankic": 0.05337914172037603,
+        "rankic_improvement": -0.012812608922587537,
+        "ci": [
+          -0.034319608801839374,
+          0.005903788785674588
+        ],
+        "equivalent_blocks": 28,
+        "inference_supported": true,
+        "changed_dates": 572,
+        "change_rate": 1.0,
+        "mean_selected_overlap": 0.6666666666666666
+      },
+      {
+        "name": "context_vs_static_pairwise",
+        "baseline": "static_pairwise",
+        "candidate": "context_pairwise",
+        "n_dates": 572,
+        "baseline_top3_rankic": 0.05337914172037603,
+        "candidate_top3_rankic": 0.062002321254689415,
+        "rankic_improvement": 0.008623179534313387,
+        "ci": [
+          -0.02197861980918143,
+          0.043911881624357135
+        ],
+        "equivalent_blocks": 28,
+        "inference_supported": true,
+        "changed_dates": 538,
+        "change_rate": 0.9405594405594405,
+        "mean_selected_overlap": 0.4423076923076923
+      },
+      {
+        "name": "context_vs_own_intercept",
+        "baseline": "context_intercept",
+        "candidate": "context_pairwise",
+        "n_dates": 572,
+        "baseline_top3_rankic": 0.05337914172037603,
+        "candidate_top3_rankic": 0.062002321254689415,
+        "rankic_improvement": 0.008623179534313387,
+        "ci": [
+          -0.02197861980918143,
+          0.043911881624357135
+        ],
+        "equivalent_blocks": 28,
+        "inference_supported": true,
+        "changed_dates": 538,
+        "change_rate": 0.9405594405594405,
+        "mean_selected_overlap": 0.4423076923076923
+      }
+    ]
+  },
+  "coverage": {
+    "2023-01-01": {
+      "train": {
+        "first_calendar_date": "2022-01-01",
+        "stop_calendar_date_exclusive": "2023-01-01",
+        "calendar_dates": 365,
+        "eligible_dates": 365,
+        "complete_label_dates": 359,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      },
+      "validation": {
+        "first_calendar_date": "2023-01-01",
+        "stop_calendar_date_exclusive": "2024-01-01",
+        "calendar_dates": 365,
+        "eligible_dates": 365,
+        "complete_label_dates": 359,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      }
+    },
+    "2024-01-01": {
+      "train": {
+        "first_calendar_date": "2022-01-01",
+        "stop_calendar_date_exclusive": "2024-01-01",
+        "calendar_dates": 730,
+        "eligible_dates": 730,
+        "complete_label_dates": 724,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      },
+      "validation": {
+        "first_calendar_date": "2024-01-01",
+        "stop_calendar_date_exclusive": "2025-08-01",
+        "calendar_dates": 578,
+        "eligible_dates": 578,
+        "complete_label_dates": 572,
+        "insufficient_eligible_dates": 0,
+        "full_labels_unavailable_dates": 6
+      }
+    }
+  },
+  "elapsed_seconds": 40.475499782999975
+}

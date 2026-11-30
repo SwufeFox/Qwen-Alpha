@@ -1,0 +1,294 @@
+{
+  "locked": {
+    "phase": "forward_confirmation",
+    "config": {
+      "data": {
+        "start": "2022-01-01",
+        "end": "2026-12-01",
+        "assets": [
+          "btc",
+          "eth",
+          "ltc",
+          "xrp",
+          "bch",
+          "etc",
+          "xmr",
+          "zec",
+          "dash",
+          "doge",
+          "ada",
+          "xlm",
+          "xtz",
+          "link",
+          "dcr",
+          "dot",
+          "uni",
+          "aave",
+          "dgb",
+          "neo",
+          "zrx",
+          "algo",
+          "sushi",
+          "trx",
+          "yfi",
+          "bat",
+          "comp",
+          "icp",
+          "crv",
+          "snx"
+        ],
+        "decision_hour": 2,
+        "snapshot_lag_hours": 1,
+        "min_assets": 16,
+        "data_csv": null,
+        "universe_csv": null
+      },
+      "split": {
+        "validation_starts": [
+          "2025-08-01",
+          "2026-05-20"
+        ],
+        "test_start": "2026-12-01",
+        "holdout_families": [
+          "drawdown"
+        ],
+        "gap_days": 0,
+        "max_train_dates": null,
+        "max_eval_dates": null
+      },
+      "encoder": {
+        "window": 64
+      },
+      "inference": {
+        "block_length": 20,
+        "replicates": 2000,
+        "seed": 1729,
+        "min_blocks": 20
+      }
+    },
+    "primary_comparison": "context_vs_factor_median",
+    "methods": [
+      "factor_train_median",
+      "static_pairwise",
+      "context_intercept",
+      "context_pairwise"
+    ],
+    "top_k": 3,
+    "ridge_penalty": 0.005,
+    "removed_assets": [
+      "eos",
+      "mkr"
+    ],
+    "folds": [
+      {
+        "start": "2025-08-01",
+        "stop_exclusive": "2026-05-20"
+      },
+      {
+        "start": "2026-05-20",
+        "stop_exclusive": "2026-12-01"
+      }
+    ],
+    "source": {
+      "provider": "Coin Metrics",
+      "metric": "PriceUSD",
+      "frequency": "1d",
+      "license": "CC BY-NC 4.0",
+      "price_vintage": "Daily audit snapshots with assumed 1h availability. Historical publication and revisions are unavailable.",
+      "historical_revision": "f1a36afb962731c387bb03982758ab0103063da5",
+      "first_extension_close": "2026-05-20",
+      "source_end_exclusive": "2026-12-01",
+      "historical_csv": [
+        {
+          "asset": "btc",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/btc.csv",
+          "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+        },
+        {
+          "asset": "eth",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/eth.csv",
+          "sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc"
+        },
+        {
+          "asset": "ltc",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/ltc.csv",
+          "sha256": "a47defa0eae5c5e39b7f4b4392a309d32daffb271f4cfd8e5d2c915dcc009a6e"
+        },
+        {
+          "asset": "xrp",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/xrp.csv",
+          "sha256": "251ed578003a742e42e3fb239af5c765903384b4cc42fee6b3872be8a5b0b568"
+        },
+        {
+          "asset": "bch",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/bch.csv",
+          "sha256": "ac397297b3b6481cfd70bfb1c9b36e991deb2a70c50b885f0ed3d68a79aa7423"
+        },
+        {
+          "asset": "etc",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/etc.csv",
+          "sha256": "01619a6fb1cc16ce61e5fc8474bd907bd2f1ad8ec831e82e36a9b2c99fad1a68"
+        },
+        {
+          "asset": "xmr",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/xmr.csv",
+          "sha256": "cdb385453105308e4cd690f1496789bcacef8bca2d45d6fc63e10e2ea4f367ed"
+        },
+        {
+          "asset": "zec",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/zec.csv",
+          "sha256": "90d78b67882d72cc6b3c554a68b330134314abe40e3e99c84e8647749a33d078"
+        },
+        {
+          "asset": "dash",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/dash.csv",
+          "sha256": "ff980b2017c3ad24cf0883be867b0664e42daa3a676c75954449021719acdaf9"
+        },
+        {
+          "asset": "doge",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/doge.csv",
+          "sha256": "ab756a42b9c1560dfdba6b1da20eb9a11e6e7263e3df53a7f85ddc45b5b3e0a1"
+        },
+        {
+          "asset": "ada",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/ada.csv",
+          "sha256": "be2809d07b4fc70b2fdaaf5177fabd9d04893d5db85f4280b02d0170ad99a0e8"
+        },
+        {
+          "asset": "xlm",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/xlm.csv",
+          "sha256": "f80c092699a51ac1d7b37f9ebe8e50d3adb03fd2411768eca30bb824211c8d56"
+        },
+        {
+          "asset": "xtz",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/xtz.csv",
+          "sha256": "5087146d124acdc07ab6378b976fb3b0487f71b88e05a31905e0bd6c00c0049b"
+        },
+        {
+          "asset": "link",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/link.csv",
+          "sha256": "721fd2c5f0e131357782f2a23585c16f9da5a394c1a6ab0de910f4375ad5fb34"
+        },
+        {
+          "asset": "dcr",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/dcr.csv",
+          "sha256": "274c5d1e2601cd9eee27271372bc8002681ca996af8e0c47ed387c3a4836ec5c"
+        },
+        {
+          "asset": "dot",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/dot.csv",
+          "sha256": "cdab3a1581fe214b39786ef383127420eb7dea09f4f692bd658f7359187e85af"
+        },
+        {
+          "asset": "uni",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/uni.csv",
+          "sha256": "33d05f333d4b8322631710b776c54b312f14542adabd551db19e9bf164df6a40"
+        },
+        {
+          "asset": "aave",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/aave.csv",
+          "sha256": "c70e5f897e0a8896e5fc3416e87ccef1d5c7d03010f72f56ccc901fe85c481aa"
+        },
+        {
+          "asset": "dgb",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/dgb.csv",
+          "sha256": "91aa8665aa7102e1b2599b1396becb6f4285da5027f002b7199130216c852381"
+        },
+        {
+          "asset": "neo",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/neo.csv",
+          "sha256": "e48bb6ba887eb5665d705c9ef1f4f31b729ebc430f2bac054a773dcd52a54bd8"
+        },
+        {
+          "asset": "zrx",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/zrx.csv",
+          "sha256": "ce7a9081ebc2be921be973ee9f3c6f82ca7bacbe23bd954fb2206fc5a299b48a"
+        },
+        {
+          "asset": "algo",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/algo.csv",
+          "sha256": "8c7bbe9750f6b0a736be4ec49e5746d1490259df7ef16199357e3427734fe311"
+        },
+        {
+          "asset": "sushi",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/sushi.csv",
+          "sha256": "df8cf5e9018844722ea44ed372d33507a2cfe087ee59cedc0fda34772d219e5a"
+        },
+        {
+          "asset": "trx",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/trx.csv",
+          "sha256": "5f7fb5591c2cc39911059bd28137b5e02e1e0368f46430e0e1116a06a536390b"
+        },
+        {
+          "asset": "yfi",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/yfi.csv",
+          "sha256": "b8dfbe7959404bcf96ef0c24a4691d87e43139ade655ae7eb00cc733ad58fc2c"
+        },
+        {
+          "asset": "bat",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/bat.csv",
+          "sha256": "36682dd079e2d6524cf6720715d90c46445484ffa5b68d08e6d5612890c5245d"
+        },
+        {
+          "asset": "comp",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/comp.csv",
+          "sha256": "dd8705c855983e37b5da07702c768d6c4fc31078eb1f408449dd38561c2bdc6c"
+        },
+        {
+          "asset": "icp",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/icp.csv",
+          "sha256": "312fd009cc92e77590eb964d432a8a2fe592c76aa7d492228987c70e86df36d7"
+        },
+        {
+          "asset": "crv",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/crv.csv",
+          "sha256": "43a60e9f30dbc62ba069af2690f60b1b32843cd83fd342505785bd6d14d58094"
+        },
+        {
+          "asset": "snx",
+          "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/snx.csv",
+          "sha256": "5b2b35bc074466b779ff41c0920ad121adcde93f27a08a5e50e7b6ded5d94cec"
+        }
+      ],
+      "bridge_comparison": {
+        "from_close": "2026-05-13",
+        "through_exclusive": "2026-05-20",
+        "observations": 210,
+        "identical": 210,
+        "max_relative_error": 0
+      },
+      "community_api": {
+        "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc%2Ceth%2Cltc%2Cxrp%2Cbch%2Cetc%2Cxmr%2Czec%2Cdash%2Cdoge%2Cada%2Cxlm%2Cxtz%2Clink%2Cdcr%2Cdot%2Cuni%2Caave%2Cdgb%2Cneo%2Czrx%2Calgo%2Csushi%2Ctrx%2Cyfi%2Cbat%2Ccomp%2Cicp%2Ccrv%2Csnx&metrics=PriceUSD&frequency=1d&start_time=2026-05-12&end_time=2026-11-29&paging_from=start&page_size=10000",
+        "pages": [
+          {
+            "sha256": "147f4164b2479315b7facb1fc383f88257a01d00aae89d0424fb3b4190feec65",
+            "rows": 6060
+          }
+        ],
+        "retrieved_utc": "2026-11-30T12:07:48.344Z",
+        "first_vendor_date": "2026-05-12",
+        "last_vendor_date": "2026-11-29"
+      },
+      "extension_rows": 5850,
+      "extension_sha256": "7cfbda197822a2739a3fc3613a5035302c373a2e7012518d663a21d6eef2f5ee"
+    },
+    "factor_inventory_sha256": "49613cdf080017c584bfce3e255ce878fee0b978e3bc7db08861eb7d043929c1",
+    "environment": {
+      "device": "cpu",
+      "python_major_minor": "3.13",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3"
+    },
+    "code_sha256": "00fa97a0d001e0f3b5baae2ac35b3cf666bf6bfd5276da4543b14e67db52be62",
+    "previous_experiment_sha256": "8eeb78a67369ad1bfdf251de7357ab6888000de660bc0c4b1554a455dab91eaa",
+    "coverage_audit_sha256": "20f41a88c200425fc6a2fc41693f8f540c6fbc0feaa927133817d99dfac2c2c4",
+    "date_eligibility": "All 25 candidates need complete nonconstant signals and mature forward labels on all 30 assets.",
+    "training": "Use the original 2022 training start and expand at each boundary using only already mature labels, including eligible first-fold dates at the second fit. Refit both comparison arms once per fold.",
+    "endpoint": "Mean realized five-day RankIC of the daily Top-3. Resolve equal scores by ascending factor name.",
+    "inference": "Resample matched contiguous 20-day blocks within folds and calendar runs; use the pooled 95% interval for the primary comparison.",
+    "gate": "Contextual ranker minus train median must be positive in both folds and the supported pooled 95% interval must have positive lower bound.",
+    "execution": "One fixed comparison on the reserved and newer dates. Controls are descriptive. The asset universe differs from the earlier exploratory study."
+  },
+  "sha256": "4e36f140fefa695ce1f2f3bb6f021101aae1cb24683ff1da991c5df671e67bbf",
+  "frozen_utc": "2026-11-30T12:36:05.489873+00:00"
+}

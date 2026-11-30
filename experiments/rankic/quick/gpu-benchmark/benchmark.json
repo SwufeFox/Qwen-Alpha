@@ -1,0 +1,114 @@
+{
+  "signature": {
+    "config_sha256": "7b8434da98d5a5eff8db6b2cdd2a842982914c32fd000ab626c694335f001553",
+    "code_sha256": "49349f10fa71cacfea6b5e27b17c34316f37c6b863f6f5ba23c97c6389943c32",
+    "environment": {
+      "python": "3.13.16",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cu130",
+      "transformers": "4.51.3",
+      "cuda": "13.0",
+      "device": "cuda",
+      "gpu": "Tesla T4"
+    },
+    "source_sha256": "91167743a683d87d7f50146ec64a9c38c5d144a8dca3098967d3f5b08dce8906",
+    "methods": [
+      "numeric_mlp",
+      "numeric_transformer",
+      "random_qwen",
+      "pretrained_qwen"
+    ],
+    "steps": 3,
+    "warmup": 1
+  },
+  "results": [
+    {
+      "model": "numeric_mlp",
+      "view": "joint",
+      "device": "cuda",
+      "seed": 11,
+      "steps": 3,
+      "warmup_steps": 1,
+      "microbatch": 16,
+      "batch_size": 16,
+      "seconds": 0.07995626799998945,
+      "samples_per_second": 600.3281693938783,
+      "parameters": {
+        "total": 605057,
+        "trainable": 605057
+      },
+      "input_token_limit": 32,
+      "backbone_dtype": null,
+      "peak_allocated_mib": 129.67724609375,
+      "peak_reserved_mib": 188.0,
+      "projected_train_hours": 0.0002961343259258869
+    },
+    {
+      "model": "numeric_transformer",
+      "view": "joint",
+      "device": "cuda",
+      "seed": 11,
+      "steps": 3,
+      "warmup_steps": 1,
+      "microbatch": 16,
+      "batch_size": 16,
+      "seconds": 0.0920476800000074,
+      "samples_per_second": 521.4688735228975,
+      "parameters": {
+        "total": 1001601,
+        "trainable": 1001601
+      },
+      "input_token_limit": 32,
+      "backbone_dtype": null,
+      "peak_allocated_mib": 134.83740234375,
+      "peak_reserved_mib": 200.0,
+      "projected_train_hours": 0.0010227520000000822
+    },
+    {
+      "model": "random_qwen",
+      "view": "joint",
+      "device": "cuda",
+      "seed": 11,
+      "steps": 3,
+      "warmup_steps": 1,
+      "microbatch": 2,
+      "batch_size": 16,
+      "seconds": 5.787523765000003,
+      "samples_per_second": 8.293702444952288,
+      "parameters": {
+        "total": 597821057,
+        "trainable": 1771137
+      },
+      "input_token_limit": 45,
+      "backbone_dtype": "torch.float32",
+      "peak_allocated_mib": 2352.400390625,
+      "peak_reserved_mib": 2370.0,
+      "projected_train_hours": 0.021435273203703715
+    },
+    {
+      "model": "pretrained_qwen",
+      "view": "joint",
+      "device": "cuda",
+      "seed": 11,
+      "steps": 3,
+      "warmup_steps": 1,
+      "microbatch": 2,
+      "batch_size": 16,
+      "seconds": 5.591592386000002,
+      "samples_per_second": 8.584316718110644,
+      "parameters": {
+        "total": 597821057,
+        "trainable": 1771137
+      },
+      "input_token_limit": 45,
+      "backbone_dtype": "torch.float32",
+      "peak_allocated_mib": 2352.400390625,
+      "peak_reserved_mib": 2370.0,
+      "projected_train_hours": 0.020709601429629635
+    }
+  ],
+  "gpu_hours_consumed": 0.015762521956666664,
+  "projected_train_hours": 0.04346376095925932,
+  "budget_hours": 20.0,
+  "projection_scope": "Upper epoch count on validation folds for measured methods; excludes downloads and evaluation"
+}

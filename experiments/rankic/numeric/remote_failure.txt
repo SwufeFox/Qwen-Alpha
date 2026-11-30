@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/tmp/ipykernel_437/456912257.py", line 9, in <cell line: 0>
+    exec(compile(source, f'<{stage}>', 'exec'), globals())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<baseline-intervals>", line 2, in <module>
+ModuleNotFoundError: No module named 'qwen_alpha'

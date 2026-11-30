@@ -1,0 +1,29 @@
+[qwen-ranking] Preparing the pinned project and numerical dependencies
+test_future_changes_leave_past_ranks_and_masks_frozen (test_ranking_catalog.RankingCatalogueTests.test_future_changes_leave_past_ranks_and_masks_frozen) ... ok
+test_populated_window_scores_use_average_cross_sectional_ranks (test_ranking_catalog.RankingCatalogueTests.test_populated_window_scores_use_average_cross_sectional_ranks) ... ok
+test_prepare_preserves_original_signals_and_labels (test_ranking_catalog.RankingCatalogueTests.test_prepare_preserves_original_signals_and_labels) ... ok
+test_strict_trailing_inputs_membership_and_division_floor (test_ranking_catalog.RankingCatalogueTests.test_strict_trailing_inputs_membership_and_division_floor) ... ok
+test_study_accepts_extended_metadata_and_rejects_changed_original_coordinates (test_ranking_catalog.RankingCatalogueTests.test_study_accepts_extended_metadata_and_rejects_changed_original_coordinates) ... ok
+test_sample_order_shared_rank_support_and_time_causality (test_ranking_models.ContextualFeatures.test_sample_order_shared_rank_support_and_time_causality) ... ok
+test_fit_contract_with_fixed_optimizer_outputs (test_ranking_models.PairwiseObjective.test_fit_contract_with_fixed_optimizer_outputs) ... ok
+test_reports_optimizer_failure_and_nonfinite_success (test_ranking_models.PairwiseObjective.test_reports_optimizer_failure_and_nonfinite_success) ... ok
+test_signed_loss_and_gradient_match_explicit_pairs (test_ranking_models.PairwiseObjective.test_signed_loss_and_gradient_match_explicit_pairs) ... ok
+test_excludes_ties_and_weights_each_informative_date_equally (test_ranking_models.TrainingPairs.test_excludes_ties_and_weights_each_informative_date_equally) ... ok
+test_reports_eval_factor_without_train_history (test_ranking_models.TrainingPairs.test_reports_eval_factor_without_train_history) ... ok
+test_requires_an_informative_training_date (test_ranking_models.TrainingPairs.test_requires_an_informative_training_date) ... ok
+test_requires_unique_dates_and_candidates (test_ranking_models.TrainingPairs.test_requires_unique_dates_and_candidates) ... ok
+test_missing_label_drops_the_date_instead_of_the_candidate (test_ranking_study.CandidateRankingStudy.test_missing_label_drops_the_date_instead_of_the_candidate) ... ok
+test_paired_rankic_improvement_uses_only_matched_daily_sets (test_ranking_study.CandidateRankingStudy.test_paired_rankic_improvement_uses_only_matched_daily_sets) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.544s
+
+OK
+[qwen-ranking] Fixed 28 candidates in 10 families, 25 evaluated
+[qwen-ranking] Fold 2023-01-01: 359 train days, 359 evaluation days
+[qwen-ranking] Scored 2023-01-01: 8975 candidates across 359 dates
+[qwen-ranking] Fold 2024-01-01: 724 train days, 572 evaluation days
+[qwen-ranking] Scored 2024-01-01: 14300 candidates across 572 dates
+[qwen-ranking] Complete: 931 paired dates, 93100 scored rows
+[qwen-ranking] Archive ready
+[colab] Downloaded 'content/rankic-colab-ranking-study-results.zip' to 'E:\Temp\qwen-colab-experiment-u8sns4n0\rankic-colab-ranking-study-results.zip'

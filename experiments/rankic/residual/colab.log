@@ -1,0 +1,71 @@
+[qwen-residual] Installing the pinned project on the Colab runtime
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.31.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+diffusers 0.42.1 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+test_factor_offsets_use_only_rows_of_the_current_fit (test_residual_study.NestedResidualStudy.test_factor_offsets_use_only_rows_of_the_current_fit) ... ok
+test_inner_selection_discards_late_or_overlapping_labels (test_residual_study.NestedResidualStudy.test_inner_selection_discards_late_or_overlapping_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.022s
+
+OK
+[qwen-residual] Outer 2023-01-01, select from 2022-09-27: 1315 inner train, 450 inner selection, 1795 refit, 1795 outer validation
+[qwen-residual] Selecting epochs 2023-01-01/direct_transformer-joint-11
+[qwen-residual] Refitting 2023-01-01/direct_transformer-joint-11 for 2 epochs
+[qwen-residual] Saved 2023-01-01/direct_transformer-joint-11
+[qwen-residual] Selecting epochs 2023-01-01/direct_transformer-joint-23
+[qwen-residual] Refitting 2023-01-01/direct_transformer-joint-23 for 3 epochs
+[qwen-residual] Saved 2023-01-01/direct_transformer-joint-23
+[qwen-residual] Selecting epochs 2023-01-01/direct_transformer-joint-37
+[qwen-residual] Refitting 2023-01-01/direct_transformer-joint-37 for 4 epochs
+[qwen-residual] Saved 2023-01-01/direct_transformer-joint-37
+[qwen-residual] Selecting epochs 2023-01-01/residual_transformer-joint-11
+[qwen-residual] Refitting 2023-01-01/residual_transformer-joint-11 for 2 epochs
+[qwen-residual] Saved 2023-01-01/residual_transformer-joint-11
+[qwen-residual] Selecting epochs 2023-01-01/residual_transformer-joint-23
+[qwen-residual] Refitting 2023-01-01/residual_transformer-joint-23 for 2 epochs
+[qwen-residual] Saved 2023-01-01/residual_transformer-joint-23
+[qwen-residual] Selecting epochs 2023-01-01/residual_transformer-joint-37
+[qwen-residual] Refitting 2023-01-01/residual_transformer-joint-37 for 2 epochs
+[qwen-residual] Saved 2023-01-01/residual_transformer-joint-37
+[qwen-residual] Selecting epochs 2023-01-01/residual_transformer-market-11
+[qwen-residual] Refitting 2023-01-01/residual_transformer-market-11 for 1 epochs
+[qwen-residual] Saved 2023-01-01/residual_transformer-market-11
+[qwen-residual] Selecting epochs 2023-01-01/residual_transformer-market-23
+[qwen-residual] Refitting 2023-01-01/residual_transformer-market-23 for 4 epochs
+[qwen-residual] Saved 2023-01-01/residual_transformer-market-23
+[qwen-residual] Selecting epochs 2023-01-01/residual_transformer-market-37
+[qwen-residual] Refitting 2023-01-01/residual_transformer-market-37 for 2 epochs
+[qwen-residual] Saved 2023-01-01/residual_transformer-market-37
+[qwen-residual] Outer 2024-01-01, select from 2023-09-27: 3140 inner train, 450 inner selection, 3620 refit, 2860 outer validation
+[qwen-residual] Selecting epochs 2024-01-01/direct_transformer-joint-11
+[qwen-residual] Refitting 2024-01-01/direct_transformer-joint-11 for 2 epochs
+[qwen-residual] Saved 2024-01-01/direct_transformer-joint-11
+[qwen-residual] Selecting epochs 2024-01-01/direct_transformer-joint-23
+[qwen-residual] Refitting 2024-01-01/direct_transformer-joint-23 for 1 epochs
+[qwen-residual] Saved 2024-01-01/direct_transformer-joint-23
+[qwen-residual] Selecting epochs 2024-01-01/direct_transformer-joint-37
+[qwen-residual] Refitting 2024-01-01/direct_transformer-joint-37 for 1 epochs
+[qwen-residual] Saved 2024-01-01/direct_transformer-joint-37
+[qwen-residual] Selecting epochs 2024-01-01/residual_transformer-joint-11
+[qwen-residual] Refitting 2024-01-01/residual_transformer-joint-11 for 2 epochs
+[qwen-residual] Saved 2024-01-01/residual_transformer-joint-11
+[qwen-residual] Selecting epochs 2024-01-01/residual_transformer-joint-23
+[qwen-residual] Refitting 2024-01-01/residual_transformer-joint-23 for 3 epochs
+[qwen-residual] Saved 2024-01-01/residual_transformer-joint-23
+[qwen-residual] Selecting epochs 2024-01-01/residual_transformer-joint-37
+[qwen-residual] Refitting 2024-01-01/residual_transformer-joint-37 for 1 epochs
+[qwen-residual] Saved 2024-01-01/residual_transformer-joint-37
+[qwen-residual] Selecting epochs 2024-01-01/residual_transformer-market-11
+[qwen-residual] Refitting 2024-01-01/residual_transformer-market-11 for 4 epochs
+[qwen-residual] Saved 2024-01-01/residual_transformer-market-11
+[qwen-residual] Selecting epochs 2024-01-01/residual_transformer-market-23
+[qwen-residual] Refitting 2024-01-01/residual_transformer-market-23 for 3 epochs
+[qwen-residual] Saved 2024-01-01/residual_transformer-market-23
+[qwen-residual] Selecting epochs 2024-01-01/residual_transformer-market-37
+[qwen-residual] Refitting 2024-01-01/residual_transformer-market-37 for 1 epochs
+[qwen-residual] Saved 2024-01-01/residual_transformer-market-37
+[qwen-residual] Complete: 18/18 refits and 55860 predictions
+[qwen-residual] Archive ready
+[colab] Downloaded 'content/rankic-colab-residual-study-results.zip' to 'E:\Temp\qwen-colab-experiment-ekz3bq29\rankic-colab-residual-study-results.zip'

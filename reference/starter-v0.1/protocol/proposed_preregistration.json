@@ -1,0 +1,283 @@
+{
+  "schema_version": "0.1",
+  "project": "Qwen-Alpha",
+  "protocol_status": "proposed_needs_dataset_freeze",
+  "created_date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "registered": false,
+  "purpose": "Test whether a frozen pretrained Qwen readout adds useful predictive value to a native numeric financial representation under a fixed experimental budget.",
+  "claim_boundary": [
+    "This draft is not a completed preregistration.",
+    "The primary real-data task evaluates supplied candidate factors; it does not demonstrate discovery of new factors or tradable alpha.",
+    "Engineering support at the specified threshold does not prove a population improvement of at least 5 percent."
+  ],
+  "required_before_freeze": [
+    "data_source_and_permitted_use",
+    "data_snapshot_hash_and_vintage_policy",
+    "calendar_and_observation_price_definition",
+    "point_in_time_asset_universe",
+    "date_ranges_and_outer_test_boundaries",
+    "factor_inventory_and_family_groups",
+    "factor_creation_and_selection_cutoffs",
+    "missing_returns_and_delisting_policy",
+    "minimum_cross_section_size_and_tie_policy",
+    "feature_normalization_and_label_availability_rules",
+    "model_and_dependency_revisions",
+    "validation_only_tuning_budget",
+    "bootstrap_block_length",
+    "compute_budget_and_stop_limit",
+    "protocol_hash_and_holdout_access_log"
+  ],
+  "dataset": {
+    "status": "not_selected",
+    "source": null,
+    "permitted_use_evidence": null,
+    "snapshot_sha256": null,
+    "point_in_time_universe_spec": null,
+    "calendar": null,
+    "price_definition": null,
+    "date_ranges": null,
+    "minimum_cross_section_size": null,
+    "missing_returns_policy": null,
+    "survivorship_policy": "Freeze eligibility from information available at the decision time. Do not construct the universe from future survival or future liquidity. Any unavoidable surviving-asset restriction must be disclosed as a limitation.",
+    "observation_contract": [
+      "asset_id",
+      "field",
+      "value",
+      "unit",
+      "event_time",
+      "available_at",
+      "revision_id",
+      "source_hash",
+      "interval_start",
+      "interval_end"
+    ],
+    "minimum_cross_section_size_proposal": 16,
+    "code_field_mapping": {
+      "available_at": "asof_window.available_time",
+      "revision_id": "upstream vintage identifier; not consumed by asof_window",
+      "event_time": "aligned interval_end for the daily observations used here; interval_start remains vendor metadata"
+    }
+  },
+  "target": {
+    "kind": "continuous_cross_sectional_rank_ic",
+    "formula": "y[j,t] = Spearman_i(A[j,t,i], log(P[i,t+6] / P[i,t+1]))",
+    "signal_time": "t",
+    "entry_observation_index": "t+1",
+    "exit_observation_index": "t+6",
+    "return_horizon_observations": 5,
+    "index_semantics": "Indices refer to the frozen observation calendar, not necessarily calendar days.",
+    "label_available_time": "max(exit_observation_available_time, all_required_return_or_adjustment_record_available_times)",
+    "maturity_requirement": "No earlier than the t+6 observation plus its actual publication or ingestion delay.",
+    "factor_signal_rule": "Use A[j,t,i] fixed at the decision time; do not replace it with factor values recomputed at future dates.",
+    "eligible_assets": "Use the point-in-time universe at t and the preregistered outcome-availability policy; do not silently remove delisted or failed assets.",
+    "undefined_target_rule": "Mark target invalid when the preregistered minimum cross section is unmet or a Spearman input is constant; never fill undefined IC with zero.",
+    "costs_included": false,
+    "interpretation": "Predicts the subsequent five-observation cross-sectional rank association of today's candidate signal, not executable portfolio PnL."
+  },
+  "primary_comparison": {
+    "candidate": {
+      "name": "native_encoder_plus_frozen_pretrained_qwen",
+      "checkpoint": "Qwen/Qwen3-0.6B",
+      "checkpoint_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "backbone_trainable": false,
+      "trainable_modules": [
+        "financial_encoder",
+        "projector",
+        "regression_head"
+      ],
+      "output": "one continuous IC prediction per factor and decision date"
+    },
+    "baseline": {
+      "name": "same_native_encoder_plus_numeric_transformer",
+      "encoder_architecture": "identical to candidate",
+      "input_information": "identical point-in-time values, masks, candidate signal, metadata and query",
+      "readout": "small trainable numeric Transformer and regression head",
+      "architecture_and_parameter_count": null
+    },
+    "training_objective": "Huber loss",
+    "huber_delta": {
+      "proposed": 0.1,
+      "status": "freeze_before_holdout"
+    },
+    "primary_metric": "date_balanced_mean_absolute_error",
+    "aggregation": "For each seed and date, average absolute error over the same eligible factors for both models; then average over seeds and finally dates with equal date weights.",
+    "relative_effect": "(MAE_baseline - MAE_candidate) / MAE_baseline",
+    "zero_denominator_rule": "If MAE_baseline is zero, report absolute differences and treat relative-effect decision as undefined.",
+    "effect_direction": "positive favors Qwen",
+    "minimum_practical_relative_effect": 0.05
+  },
+  "seeds": {
+    "pilot": [
+      11,
+      23,
+      37
+    ],
+    "formal": [
+      11,
+      23,
+      37,
+      41,
+      53
+    ],
+    "data_split_seed": "fixed separately and shared across models",
+    "interpretation": "Training seeds quantify optimization variability; seeds times dates are not independent market observations."
+  },
+  "split_protocol": {
+    "type": "forward_expanding_window",
+    "boundaries": null,
+    "train_eligibility": "decision_time < boundary AND label_end < boundary AND label_available_time < boundary",
+    "normalization": "Fit only on each training interval. Freeze before evaluating that fold; all rolling transforms use only information available at their decision time.",
+    "purging": "Exclude training rows whose target information interval overlaps the evaluation interval; explicit label availability remains mandatory.",
+    "embargo": "A post-evaluation embargo is relevant only if a future training segment is used. Pure forward splits already exclude future training; embargo does not replace label-maturity checks.",
+    "boundary_gap": {
+      "value": null,
+      "unit": "observations",
+      "selection": "freeze using validation data only"
+    },
+    "factor_family_grouping": {
+      "canonicalization": "Group algebraically justified AST normalizations, parameter variants, sign or scale variants, and descendants of the same parent template; retain a dependency map.",
+      "family_map_sha256": null,
+      "primary_generalization_scope": "Future dates for the frozen candidate inventory; no claim of unseen-family generalization.",
+      "secondary_unseen_family_test": "Hold entire canonical families out of training and tuning, then evaluate them on later dates. Report separately from the primary temporal test.",
+      "future_selection_rule": "Factor creation, screening and orientation cannot use holdout outcomes; after-test discoveries belong to a new protocol."
+    }
+  },
+  "holdout": {
+    "status": "not_yet_frozen",
+    "start": null,
+    "end": null,
+    "data_manifest_hash": null,
+    "protocol_hash": null,
+    "access_log": "required",
+    "no_peek": true,
+    "selection_rule": "All architecture, preprocessing, thresholds, training budgets and stopping choices use training and validation only.",
+    "opening_rule": "Evaluate the locked run inventory once after protocol freeze; preserve every prediction and failed run.",
+    "post_open_change_rule": "Any change informed by holdout results is exploratory. A renewed confirmatory claim requires a new untouched holdout or a new preregistered future period."
+  },
+  "inference": {
+    "method": "paired_date_block_bootstrap",
+    "confidence_level": 0.95,
+    "replicates_proposed": 2000,
+    "block_length": null,
+    "block_length_selection": "Choose from validation loss-difference dependence and the overlapping five-observation label horizon; freeze before holdout. Do not tune to test significance.",
+    "resampling_unit": "Contiguous date blocks; carry all factors, seeds and paired model predictions within each sampled date together.",
+    "statistic": "Recompute both date-balanced MAEs and their relative improvement on every resample; do not bootstrap individual factor rows independently.",
+    "seed_handling": "Average the fixed registered seeds within date. Report between-seed dispersion separately; the primary interval conditions on these trained runs.",
+    "low_information_flag": "If there are fewer than about 20 nonoverlapping block equivalents, or dependence/nonstationarity makes the interval unreliable, label the real-data result exploratory or inconclusive.",
+    "assumptions": "Time-block inference relies on adequate effective sample size and sufficiently stable dependence within the assessed period; it does not guarantee validity under arbitrary regime shifts.",
+    "multiple_testing": "There is one primary comparison. Secondary analyses are exploratory unless additional confirmatory comparisons and a correction rule are frozen in advance.",
+    "power_planning": "Estimate detectable effects using training/validation block variability before committing to the full GPU budget.",
+    "block_length_candidates_proposed": [
+      20,
+      40,
+      60
+    ]
+  },
+  "decision_rules": {
+    "engineering_support": "Relative-MAE improvement point estimate >= 0.05 AND 95% CI lower bound > 0, with protocol integrity intact.",
+    "at_least_five_percent_claim": "Requires 95% CI lower bound > 0.05; the engineering-support rule alone is insufficient for this stronger claim.",
+    "not_worth_continuing_under_budget": "95% CI upper bound < 0.05: the assessed configuration does not support the minimum practical effect, even if a smaller positive improvement remains possible.",
+    "inconclusive": "All other intervals, insufficient effective dates, undefined relative effect, or unresolved inference assumptions.",
+    "scope": "Decisions apply to the frozen dataset, candidate inventory, architecture and budget; they do not rule out every possible financial modality or language model."
+  },
+  "fairness_tracks": {
+    "same_information": "Small-window native tensor versus lossless full text serialization of exactly the same quantized values, masks and metadata. Assert no truncation; report unequal token and compute costs.",
+    "same_budget": "Larger native panel versus a frozen text-summary strategy under equal declared compute or token budget. Interpret as a compression-and-efficiency comparison, not inherent superiority of numeric representation.",
+    "shared_controls": "Same split, labels, candidate eligibility, training examples and validation-only tuning opportunities within each declared track.",
+    "resources_to_record": [
+      "total_parameters",
+      "trainable_parameters",
+      "peak_allocated_vram",
+      "peak_reserved_vram",
+      "training_gpu_seconds",
+      "inference_latency",
+      "sample_count",
+      "input_token_count",
+      "hyperparameter_trials"
+    ]
+  },
+  "synthetic_controls": [
+    {
+      "name": "xor",
+      "mechanism": "Independent fair U,V; market sees U, alpha sees V, Y=U XOR V",
+      "expected": "Single-source Bayes accuracy 0.5; joint Bayes accuracy 1.0",
+      "claim": "Tests interaction plumbing, not actual market synergy."
+    },
+    {
+      "name": "redundant",
+      "mechanism": "Both sources contain the same fair U; Y=U",
+      "expected": "Either source already suffices."
+    },
+    {
+      "name": "unique",
+      "mechanism": "Y=U; second source V is independent",
+      "expected": "Irrelevant modality should not create reproducible predictive gain."
+    },
+    {
+      "name": "null",
+      "mechanism": "Y independent of both input sources",
+      "expected": "No out-of-sample predictive information; systematic success triggers a leakage audit."
+    },
+    {
+      "name": "source_containment",
+      "mechanism": "M=(U,V), A=U XOR V, Y=A",
+      "expected": "M alone contains all target information. A can reduce computational difficulty but adds zero conditional mutual information given M.",
+      "implementation_status": "planned_not_in_initial_starter"
+    }
+  ],
+  "secondary_diagnostics": [
+    "Same-size randomly initialized frozen Qwen with identical trainable modules and tuning budget",
+    "Encoder-only numeric head",
+    "Training-time modality deletion, separately from test-time masking",
+    "Paired source shuffling with the intervention distribution documented",
+    "Known-equivalent factor-expression controls and sign reversal controls",
+    "Permutation, padding, missing-value and future-record invariance tests",
+    "Per-period, per-family and per-seed errors without post-hoc primary-endpoint selection"
+  ],
+  "stop_criteria": [
+    {
+      "condition": "Any confirmed future information, label contamination or holdout-informed selection",
+      "action": "Invalidate the affected run, repair the pipeline and obtain an untouched test before confirmatory claims."
+    },
+    {
+      "condition": "Numeric baseline cannot solve the known-solvable synthetic control or invariance/autograd checks fail",
+      "action": "Stop scaling Qwen and fix data, masks, compression or gradients."
+    },
+    {
+      "condition": "Null control shows reproducible above-chance performance",
+      "action": "Audit leakage, generation dependence and evaluation before real-data training."
+    },
+    {
+      "condition": "Qwen primary comparison meets not_worth_continuing_under_budget",
+      "action": "Keep the native numeric representation and stop this language-backbone configuration within the current budget."
+    },
+    {
+      "condition": "Confidence interval is too wide or effective time blocks are inadequate",
+      "action": "Report inconclusive; obtain more independent periods or narrow the claim rather than asserting failure or success."
+    },
+    {
+      "condition": "Measured compute forecast exceeds the frozen budget",
+      "action": "Stop before full training and choose a smaller preregistered pilot or revise the protocol before opening holdout."
+    }
+  ],
+  "compute_budget": {
+    "status": "needs_measurement_and_freeze",
+    "gpu_model": null,
+    "gpu_hour_limit": null,
+    "benchmark_method": "Warm up then measure actual forward, input backward and optimizer steps; synchronize CUDA and record peak allocated/reserved memory. Treat data loading and evaluation separately.",
+    "gpu_hour_limit_proposal": 20,
+    "gpu_capacity_gb_proposal": 24
+  },
+  "artifacts_required": [
+    "frozen_protocol_and_hash",
+    "data_and_factor_manifests",
+    "model_and_dependency_revisions",
+    "all_run_configs_and_failures",
+    "per_seed_per_date_per_factor_predictions",
+    "paired_bootstrap_script_and_outputs",
+    "resource_measurements",
+    "holdout_access_log",
+    "claim_limitations_and_next_decision"
+  ]
+}

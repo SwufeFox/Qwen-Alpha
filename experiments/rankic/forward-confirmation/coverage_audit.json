@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "phase": "coverage_only",
+  "holdout_rankic_evaluated": false,
+  "model_fit_performed": false,
+  "checked_at_utc": "2026-11-30T12:01:32.024Z",
+  "prior_experiment_archive": "rankic-colab-ranking-scale-study-results.zip",
+  "coverage_interpretation": "Price availability and label maturity give an upper bound. Actual scores also require complete, nonconstant candidate signals and nonconstant forward returns. Calendar stops are exclusive and no bootstrap block joins across fold boundaries.",
+  "provider": "Coin Metrics Community API",
+  "source": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics",
+  "metric": "PriceUSD",
+  "frequency": "1d",
+  "vendor_start": "2025-07-11",
+  "vendor_end": "2026-11-29",
+  "close_date_offset_days": 1,
+  "assumed_publication_lag_hours": 1,
+  "decision_hour_utc": 2,
+  "required_trailing_closes": 21,
+  "entry_offset_days": 1,
+  "exit_offset_days": 6,
+  "assets": [
+    "btc",
+    "eth",
+    "ltc",
+    "xrp",
+    "bch",
+    "etc",
+    "xmr",
+    "zec",
+    "dash",
+    "doge",
+    "ada",
+    "xlm",
+    "eos",
+    "xtz",
+    "link",
+    "dcr",
+    "dot",
+    "uni",
+    "aave",
+    "dgb",
+    "neo",
+    "zrx",
+    "algo",
+    "sushi",
+    "trx",
+    "yfi",
+    "bat",
+    "comp",
+    "mkr",
+    "icp",
+    "crv",
+    "snx"
+  ],
+  "num_price_response_rows": 15836,
+  "response_pages": [
+    {
+      "sha256": "0c989a1ba6cad66d97d9ed8f72078e7d0bda905f0894c85a5e55a3a4c3c74b8b",
+      "rows": 10000
+    },
+    {
+      "sha256": "8a0b9027c24f46a1cb0729354c0d36fcc0a7dbff2f28d7083fc68490a7d0f770",
+      "rows": 5836
+    }
+  ],
+  "asset_coverage": {
+    "btc": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "eth": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "ltc": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "xrp": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "bch": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "etc": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "xmr": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "zec": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "dash": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "doge": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "ada": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "xlm": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "eos": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-07-14",
+      "price_days": 368,
+      "interior_missing_days": 0
+    },
+    "xtz": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "link": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "dcr": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "dot": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "uni": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "aave": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "dgb": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "neo": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "zrx": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "algo": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "sushi": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "trx": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "yfi": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "bat": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "comp": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "mkr": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-03-26",
+      "price_days": 258,
+      "interior_missing_days": 0
+    },
+    "icp": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "crv": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    },
+    "snx": {
+      "first_close": "2025-07-12",
+      "last_close": "2026-11-30",
+      "price_days": 507,
+      "interior_missing_days": 0
+    }
+  },
+  "periods": {
+    "reserved": {
+      "start": "2025-08-01",
+      "stop_exclusive": "2026-05-20",
+      "calendar_days": 292,
+      "all_asset_close_days": 238,
+      "endpoints_mature_days": 232,
+      "price_coverage_upper_bound_on_scored_days": 232,
+      "first_possible_decision": "2025-08-01",
+      "last_possible_decision": "2026-03-20",
+      "contiguous_segment_lengths": [
+        232
+      ],
+      "full_20_day_blocks_upper_bound": 11
+    },
+    "new_dates": {
+      "start": "2026-05-20",
+      "stop_exclusive": "2026-12-01",
+      "calendar_days": 195,
+      "all_asset_close_days": 0,
+      "endpoints_mature_days": 0,
+      "price_coverage_upper_bound_on_scored_days": 0,
+      "first_possible_decision": null,
+      "last_possible_decision": null,
+      "contiguous_segment_lengths": [],
+      "full_20_day_blocks_upper_bound": 0
+    },
+    "pooled_ceiling": {
+      "start": "2025-08-01",
+      "stop_exclusive": "2026-12-01",
+      "calendar_days": 487,
+      "all_asset_close_days": 238,
+      "endpoints_mature_days": 232,
+      "price_coverage_upper_bound_on_scored_days": 232,
+      "first_possible_decision": "2025-08-01",
+      "last_possible_decision": "2026-03-20",
+      "contiguous_segment_lengths": [
+        232
+      ],
+      "full_20_day_blocks_upper_bound": 11
+    }
+  },
+  "required_blocks": 20,
+  "block_length_days": 20,
+  "pinned_snapshot": {
+    "revision": "f1a36afb962731c387bb03982758ab0103063da5",
+    "files_matching_prior_manifest": [
+      {
+        "asset": "mkr",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/mkr.csv",
+        "sha256": "2a353e8ab3a84ef4970c608cc51521e764ea0cbf58f26f702189e1c6914fdcad",
+        "latest_closing_date": "2026-03-26"
+      },
+      {
+        "asset": "eos",
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/eos.csv",
+        "sha256": "f2abecacfcee7ebe38cdcb27668b480546ebcf7fb8c5ccb99e544fc9607a9ce1",
+        "latest_closing_date": "2026-05-24"
+      }
+    ]
+  },
+  "migration_evidence": {
+    "eos": {
+      "replacement": "a",
+      "announcement": "https://www.vaulta.com/resources/vaulta-token-swap-live",
+      "swap_open": "2025-05-14",
+      "ratio": "1:1"
+    },
+    "mkr": {
+      "replacement": "sky",
+      "announcement": "https://developers.skyeco.com/guides/sky/token-governance-upgrade/timeline/",
+      "governance_migration": "2025-05-19",
+      "ratio_before_penalty": "1:24000",
+      "coin_metrics_daily_priceusd_available": false
+    }
+  },
+  "proposed_30_asset_comparison": {
+    "status": "requires_changed_universe_approval",
+    "assets": [
+      "btc",
+      "eth",
+      "ltc",
+      "xrp",
+      "bch",
+      "etc",
+      "xmr",
+      "zec",
+      "dash",
+      "doge",
+      "ada",
+      "xlm",
+      "xtz",
+      "link",
+      "dcr",
+      "dot",
+      "uni",
+      "aave",
+      "dgb",
+      "neo",
+      "zrx",
+      "algo",
+      "sushi",
+      "trx",
+      "yfi",
+      "bat",
+      "comp",
+      "icp",
+      "crv",
+      "snx"
+    ],
+    "excluded_assets": [
+      "mkr",
+      "eos"
+    ],
+    "periods": [
+      {
+        "start": "2025-08-01",
+        "stop_exclusive": "2026-05-20",
+        "earliest_covered_decision": "2025-08-01",
+        "latest_covered_decision": "2026-05-13",
+        "price_coverage_upper_bound_on_scored_days": 286,
+        "full_20_day_blocks_upper_bound": 14
+      },
+      {
+        "start": "2026-05-20",
+        "stop_exclusive": "2026-12-01",
+        "earliest_covered_decision": "2026-05-20",
+        "latest_covered_decision": "2026-11-24",
+        "price_coverage_upper_bound_on_scored_days": 189,
+        "full_20_day_blocks_upper_bound": 9
+      }
+    ],
+    "pooled_price_coverage_ceiling": 475,
+    "pooled_20_day_block_ceiling": 23,
+    "baseline": "factor_train_median",
+    "candidate": "context_pairwise",
+    "controls": [
+      "static_pairwise",
+      "context_intercept"
+    ],
+    "top_k": 3,
+    "eligible_price_candidates": 25,
+    "holdout_candidate_family": "drawdown",
+    "inference": {
+      "confidence_level": 0.95,
+      "replicates": 2000,
+      "seed": 1729,
+      "block_length": 20,
+      "min_blocks": 20
+    },
+    "gate": "Positive paired mean RankIC difference in both folds and positive lower bound of pooled paired 95% interval with adequate block count."
+  }
+}

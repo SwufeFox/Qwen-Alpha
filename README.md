@@ -1,0 +1,27 @@
+# Qwen-Alpha
+
+用于检验价格因子未来 RankIC 预测与每日 Top-3 候选排序的实验资料。前向主对照已完成，训练期因子中位数保留为基线。
+
+## 实验结果
+
+| 实验 | 报告 | 内容 |
+|---|---|---|
+| 快速运行 | [报告](experiments/rankic/quick/validation/report.json) | 8 个验证运行及合成控制 |
+| 数值模型对照 | [报告](experiments/rankic/numeric/validation/report.json) | 36 个验证运行。基线区间补充步骤的导入错误保存在同目录 |
+| 历史基线 | [报告](experiments/rankic/historical-baselines/historical_baselines_report.json) | 固定与滚动历史基线的独立补充分析 |
+| 残差预测 | [报告](experiments/rankic/residual/validation/report.json) | 18 个重拟合及逐因子预测 |
+| 候选排序 | [报告](experiments/rankic/ranking/validation/report.json) | 25 个价格候选在 931 个验证日上的同日 Top-3 对照 |
+| 数据规模 | [报告](experiments/rankic/ranking-scale/validation/report.json) | 四档训练样本规模与 16 组拟合对照 |
+| 前向复验 | [报告](experiments/rankic/forward-confirmation/validation/report.json) | 固定 30 个资产、25 个候选，覆盖 475 个配对日 |
+
+前向复验的合并 Top-3 实现 RankIC 为中位数基线 **0.12238**、上下文配对排序 **0.11795**。差值 **−0.00443**，95% 配对区间 **[−0.01848, +0.01210]**。两折差值方向相反，未达到扩大模型的预设条件。评分使用拼接后的 Coin Metrics 日价格，按 [覆盖审计](experiments/rankic/forward-confirmation/coverage_audit.json) 与 [锁定协议](experiments/rankic/forward-confirmation/holdout_lock.json) 固定输入、资产与时间边界。封存区间的开启与完成记录见 [访问日志](experiments/rankic/forward-confirmation/validation/holdout_access.jsonl)。
+
+每个实验目录保留原始 JSON 报告、数据清单、CSV 预测、参数和 Colab 日志。可用的运行源码快照已展开在对应的 `source/` 目录。文件哈希及原归档成员见 [资料清单](experiments/rankic/artifact_manifest.json)。其中的历史 `report.json` 及字段沿用运行时口径。原始 ZIP 与权重留在本地 `.colab-downloads/`，Git 中的文本文件可直接查看和比较。Coin Metrics 快照价格来源及许可证见各运行的数据清单。[PriceUSD 说明](https://coverage.coinmetrics.io/asset-metrics/PriceUSD)
+
+## 代码与复核
+
+- [当前源码、测试和数据协议](qwen-alpha-starter/README.md)
+- [Colab notebook](Qwen_Alpha_Colab.ipynb) 和 [终端启动脚本](tools/colab/)
+- [原始研究计划](Qwen_Alpha_Research_Engineering_Plan.pdf) 和 [v0.1 初始交付快照](reference/starter-v0.1/)
+
+在 `qwen-alpha-starter/` 下可以运行 `python -m unittest discover -s tests -p 'test_ranking_*.py'`。排序模块需要 NumPy 和 SciPy，可用 `python -m pip install -e '.[ranking]'` 安装。终端启动脚本从项目根目录执行，依赖 `google-colab-cli==0.8.0`、`PySocks` 和当前 Windows Colab 传输配置。历史脚本所需的原始父归档从 `.colab-downloads/` 读取。前向复验可以通过已有逐日排名、锁定协议和访问日志复核。

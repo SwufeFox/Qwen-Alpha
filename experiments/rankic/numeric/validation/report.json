@@ -1,0 +1,1819 @@
+{
+  "settings": {
+    "block_length": 20,
+    "replicates": 2000,
+    "seed": 1729,
+    "min_blocks": 20,
+    "confidence_level": 0.95,
+    "practical_threshold": 0.05,
+    "segment_rule": "consecutive_calendar_days_within_fold"
+  },
+  "metrics": [
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18639049956067774,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18639049956067774,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.18639049956067774,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.18639049956067774,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20614546550683555,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20614546550683555,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.20614546550683555,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.20614546550683555,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1834495349459006,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1832456128870223,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.18340157155209535,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.1837014203985847,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.00023165812581944764
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20582808287984417,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20476815028338372,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.20605047189429476,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.20666562646185382,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 0.0009680891577105048
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1842502369897781,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.182896489051915,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.183186983008555,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.18666723890886402,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.002098218385287915
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20506628875799496,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20593049580355882,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.20438949468833018,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.2048788757820961,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 0.0007874095674650223
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18323111225679656,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18332461402051073,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.18294244632397288,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.1834262764259061,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.000255107480775099
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20544438654287406,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2062230244106727,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.20534379782103862,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.2047663373969107,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 0.0007335344792414824
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18379473772938476,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1830454922440752,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.1832134899080143,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.1851252310360655,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.0011552987202942198
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20547264604822477,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20691253481847183,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.20481380109656497,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.2046916022296372,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 0.001248476228761494
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "n_rows": 5385,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1995032636796425,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1995032636796425,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 23,
+          "mae": 0.1995032636796425,
+          "n_dates": 359,
+          "n_rows": 1795
+        },
+        {
+          "seed": 37,
+          "mae": 0.1995032636796425,
+          "n_dates": 359,
+          "n_rows": 1795
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "n_rows": 8580,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20639426052985524,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20639426052985524,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 23,
+          "mae": 0.20639426052985524,
+          "n_dates": 572,
+          "n_rows": 2860
+        },
+        {
+          "seed": 37,
+          "mae": 0.20639426052985524,
+          "n_dates": 572,
+          "n_rows": 2860
+        }
+      ],
+      "seed_mae_sd": 0.0
+    }
+  ],
+  "family_metrics": [
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15701952058758326,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15701952058758326,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.15701952058758326,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.15701952058758326,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18309676064476496,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18309676064476496,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.18309676064476496,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.18309676064476496,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.22564269528150985,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.22564269528150985,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.22564269528150985,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.22564269528150985,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15493075769653822,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15493075769653822,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.15493075769653822,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.15493075769653822,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20437036836339523,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20437036836339523,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.20437036836339523,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.20437036836339523,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "mean",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2626854647474543,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2626854647474543,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.2626854647474543,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.2626854647474543,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15720304803234877,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15611810201077275,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.1560752848886383,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.15941575719763504,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0019163819332517176
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18069533448605357,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18078340841671262,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.1809204152132148,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.18038217982823354,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 0.0002797178853019105
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.21795862323899398,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.21775973717420044,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.21817132723219396,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.21794480531058777,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0002061426576884499
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1553064947548274,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15544561059332226,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.15481104416193886,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.15566282950922147,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.00044260533418770463
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20647581445778948,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20478648651698717,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.20703025232917233,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.2076107045272089,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 0.0014915102605188029
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_mlp",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2544064762710246,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.25403568127263376,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.2543505583220193,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.2548331892184208,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0004016837607672047
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15741150713680935,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15612953758317313,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.15653889782144356,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.1595660860058112,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0018771125507628353
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18129813104784495,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1802818768331523,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.18065295321942546,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.18295956309095707,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 0.001450755577801506
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.21994528466854635,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.21750727717694643,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.2174371575630557,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.22489141926563705,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.004283621689582998
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15718353189014303,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15973651718850557,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.15437083995849743,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.1574432385234257,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0026922497443003434
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2045405557371303,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20499406030515824,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.20450115234881155,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.20412645455742076,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 0.00043514296918945847
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "alpha",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.25452624468844104,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2549337809138128,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.25407317643671734,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.25457177671479275,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0004321051846101398
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15618416816292352,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15618169537264207,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.15632569480883254,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.15604511430729598,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.00014030659456867889
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18063530581423187,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18055923350063258,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.18023474463843206,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.18111193930363143,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 0.00044351760713170774
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.21806547567836349,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.21876367422801365,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.2176823028957361,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.21775044991134107,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0006056169705218313
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15674850998449327,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1613892135863645,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.1546792842553997,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.15417703211171582,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.004026805401838245
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20499284014314503,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20493525539755245,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.2056687065568565,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.2043745584750253,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 0.0006489929249387424
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.25549490230044297,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2549201422743418,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.25503358517922414,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.2565309794477622,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0008990601840618427
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15713891082998022,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15672348806742212,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.1561789674224579,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.1585142770000606,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0012218223109557568
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.18080012645666546,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.18034107474506023,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.18002066989059606,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.18203863473433995,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 0.001084477700597074
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2194343984469482,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2174807489177725,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.21982647244582446,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.22099597397724732,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0017901098625883616
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15788069536869034,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.16409140731182797,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.15416556673301088,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.15538511206123207,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.005413088751569772
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.2046926060517396,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.2047982353745989,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.20493134989443612,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.20434823288618356,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 0.00030557245738801667
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "numeric_transformer",
+      "view": "market",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.25540471671721443,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.25607656065673395,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.2551093890665054,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.25502820042840396,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0005832483245076877
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1833801408251741,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1833801408251741,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.1833801408251741,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.1833801408251741,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 3231,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.1896375523884799,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.1896375523884799,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 23,
+          "mae": 0.1896375523884799,
+          "n_dates": 359,
+          "n_rows": 1077
+        },
+        {
+          "seed": 37,
+          "mae": 0.1896375523884799,
+          "n_dates": 359,
+          "n_rows": 1077
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2023-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1077,
+      "n_dates": 359,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.24522352040759998,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.24522352040759998,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 23,
+          "mae": 0.24522352040759998,
+          "n_dates": 359,
+          "n_rows": 359
+        },
+        {
+          "seed": 37,
+          "mae": 0.24522352040759998,
+          "n_dates": 359,
+          "n_rows": 359
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "family": "market_deviation",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.15976781331266451,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.15976781331266451,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.15976781331266451,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.15976781331266451,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "family": "momentum",
+      "n_rows": 5148,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.20518957471375673,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.20518957471375673,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 23,
+          "mae": 0.20518957471375673,
+          "n_dates": 572,
+          "n_rows": 1716
+        },
+        {
+          "seed": 37,
+          "mae": 0.20518957471375673,
+          "n_dates": 572,
+          "n_rows": 1716
+        }
+      ],
+      "seed_mae_sd": 0.0
+    },
+    {
+      "fold": "2024-01-01",
+      "scope": "seen",
+      "model": "ridge",
+      "view": "joint",
+      "family": "realized_volatility",
+      "n_rows": 1716,
+      "n_dates": 572,
+      "n_seeds": 3,
+      "status": "ok",
+      "reason": null,
+      "mae": 0.25663476519534134,
+      "per_seed": [
+        {
+          "seed": 11,
+          "mae": 0.25663476519534134,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 23,
+          "mae": 0.25663476519534134,
+          "n_dates": 572,
+          "n_rows": 572
+        },
+        {
+          "seed": 37,
+          "mae": 0.25663476519534134,
+          "n_dates": 572,
+          "n_rows": 572
+        }
+      ],
+      "seed_mae_sd": 0.0
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "explicit_alpha",
+      "scope": "seen",
+      "baseline_model": "numeric_transformer",
+      "baseline_view": "market",
+      "candidate_model": "numeric_transformer",
+      "candidate_view": "joint",
+      "status": "not_worth_continuing_under_budget",
+      "reason": null,
+      "baseline_rows": 13965,
+      "candidate_rows": 13965,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 13965,
+      "n_dates": 931,
+      "folds": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2023-01-01",
+          "start": "2023-01-01",
+          "end": "2023-12-25",
+          "n_dates": 359
+        },
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2025-07-25",
+          "n_dates": 572
+        }
+      ],
+      "equivalent_blocks": 45,
+      "fixed_dates": 0,
+      "baseline_mae": 0.19711349557941324,
+      "candidate_mae": 0.19687879527681418,
+      "absolute_improvement": 0.00023470030259906127,
+      "relative_improvement": 0.0011906861166921217,
+      "absolute_ci": [
+        -0.00048400680970272364,
+        0.0007668840152991962
+      ],
+      "ci": [
+        -0.002448526493304869,
+        0.003913525788238495
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    },
+    {
+      "name": "market_in_addition_to_alpha",
+      "scope": "seen",
+      "baseline_model": "numeric_transformer",
+      "baseline_view": "alpha",
+      "candidate_model": "numeric_transformer",
+      "candidate_view": "joint",
+      "status": "not_worth_continuing_under_budget",
+      "reason": null,
+      "baseline_rows": 13965,
+      "candidate_rows": 13965,
+      "baseline_only_keys": 0,
+      "candidate_only_keys": 0,
+      "n_pairs": 13965,
+      "n_dates": 931,
+      "folds": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "segments": [
+        {
+          "fold": "2023-01-01",
+          "start": "2023-01-01",
+          "end": "2023-12-25",
+          "n_dates": 359
+        },
+        {
+          "fold": "2024-01-01",
+          "start": "2024-01-01",
+          "end": "2025-07-25",
+          "n_dates": 572
+        }
+      ],
+      "equivalent_blocks": 45,
+      "fixed_dates": 0,
+      "baseline_mae": 0.19703947609978878,
+      "candidate_mae": 0.19687879527681418,
+      "absolute_improvement": 0.0001606808229746015,
+      "relative_improvement": 0.0008154752852328242,
+      "absolute_ci": [
+        -0.0008749236116618447,
+        0.0009600052078838628
+      ],
+      "ci": [
+        -0.004437896781506403,
+        0.0049272642111804245
+      ],
+      "undefined_relative_replicates": 0,
+      "supports_at_least_five_percent": false
+    }
+  ],
+  "phase": "validation",
+  "claim_scope": "exploratory",
+  "experiment_sha256": "dd67665ba9182dfa422914928038338c98a304d7b467c8a9309a6d5a9e0e6481",
+  "expected_runs": [
+    "2023-01-01/mean-joint-11",
+    "2023-01-01/mean-joint-23",
+    "2023-01-01/mean-joint-37",
+    "2023-01-01/ridge-joint-11",
+    "2023-01-01/ridge-joint-23",
+    "2023-01-01/ridge-joint-37",
+    "2023-01-01/numeric_mlp-joint-11",
+    "2023-01-01/numeric_mlp-joint-23",
+    "2023-01-01/numeric_mlp-joint-37",
+    "2023-01-01/numeric_transformer-joint-11",
+    "2023-01-01/numeric_transformer-joint-23",
+    "2023-01-01/numeric_transformer-joint-37",
+    "2023-01-01/numeric_transformer-market-11",
+    "2023-01-01/numeric_transformer-market-23",
+    "2023-01-01/numeric_transformer-market-37",
+    "2023-01-01/numeric_transformer-alpha-11",
+    "2023-01-01/numeric_transformer-alpha-23",
+    "2023-01-01/numeric_transformer-alpha-37",
+    "2024-01-01/mean-joint-11",
+    "2024-01-01/mean-joint-23",
+    "2024-01-01/mean-joint-37",
+    "2024-01-01/ridge-joint-11",
+    "2024-01-01/ridge-joint-23",
+    "2024-01-01/ridge-joint-37",
+    "2024-01-01/numeric_mlp-joint-11",
+    "2024-01-01/numeric_mlp-joint-23",
+    "2024-01-01/numeric_mlp-joint-37",
+    "2024-01-01/numeric_transformer-joint-11",
+    "2024-01-01/numeric_transformer-joint-23",
+    "2024-01-01/numeric_transformer-joint-37",
+    "2024-01-01/numeric_transformer-market-11",
+    "2024-01-01/numeric_transformer-market-23",
+    "2024-01-01/numeric_transformer-market-37",
+    "2024-01-01/numeric_transformer-alpha-11",
+    "2024-01-01/numeric_transformer-alpha-23",
+    "2024-01-01/numeric_transformer-alpha-37"
+  ],
+  "completed_runs": [
+    "2023-01-01/mean-joint-11",
+    "2023-01-01/mean-joint-23",
+    "2023-01-01/mean-joint-37",
+    "2023-01-01/ridge-joint-11",
+    "2023-01-01/ridge-joint-23",
+    "2023-01-01/ridge-joint-37",
+    "2023-01-01/numeric_mlp-joint-11",
+    "2023-01-01/numeric_mlp-joint-23",
+    "2023-01-01/numeric_mlp-joint-37",
+    "2023-01-01/numeric_transformer-joint-11",
+    "2023-01-01/numeric_transformer-joint-23",
+    "2023-01-01/numeric_transformer-joint-37",
+    "2023-01-01/numeric_transformer-market-11",
+    "2023-01-01/numeric_transformer-market-23",
+    "2023-01-01/numeric_transformer-market-37",
+    "2023-01-01/numeric_transformer-alpha-11",
+    "2023-01-01/numeric_transformer-alpha-23",
+    "2023-01-01/numeric_transformer-alpha-37",
+    "2024-01-01/mean-joint-11",
+    "2024-01-01/mean-joint-23",
+    "2024-01-01/mean-joint-37",
+    "2024-01-01/ridge-joint-11",
+    "2024-01-01/ridge-joint-23",
+    "2024-01-01/ridge-joint-37",
+    "2024-01-01/numeric_mlp-joint-11",
+    "2024-01-01/numeric_mlp-joint-23",
+    "2024-01-01/numeric_mlp-joint-37",
+    "2024-01-01/numeric_transformer-joint-11",
+    "2024-01-01/numeric_transformer-joint-23",
+    "2024-01-01/numeric_transformer-joint-37",
+    "2024-01-01/numeric_transformer-market-11",
+    "2024-01-01/numeric_transformer-market-23",
+    "2024-01-01/numeric_transformer-market-37",
+    "2024-01-01/numeric_transformer-alpha-11",
+    "2024-01-01/numeric_transformer-alpha-23",
+    "2024-01-01/numeric_transformer-alpha-37"
+  ],
+  "failures": [],
+  "status": "complete",
+  "gpu_hours_consumed": 0.08757957116638887
+}

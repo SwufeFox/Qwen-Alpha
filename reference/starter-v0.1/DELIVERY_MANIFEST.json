@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-30 Asia/Shanghai",
+  "scope": "minimal runnable synthetic prototype and proposed real-data research contracts",
+  "implemented": [
+    "native numeric encoder",
+    "frozen Qwen numeric readout interface",
+    "four synthetic controls",
+    "availability filters",
+    "property tests",
+    "training-step benchmark"
+  ],
+  "not_executed": [
+    "pretrained Qwen training",
+    "GPU benchmark",
+    "real-market evaluation"
+  ],
+  "tests": {
+    "passed": 10,
+    "skipped": 0
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "d80c4a40aa8df6f4bb3b0b160f125560ddfb81a22f81f31fc64f9daa9619495f"
+    },
+    {
+      "path": "configs/prototype.json",
+      "sha256": "ca5b581a6c29e06b662a8287b9793ae7c4899bf4165fda940ad4e3daf9fdbd70"
+    },
+    {
+      "path": "protocol/candidate_grammar.json",
+      "sha256": "66d46866ef831adf606fe7687847fa23568a0af3934474b7506953b9b281eb83"
+    },
+    {
+      "path": "protocol/data_contract.json",
+      "sha256": "9e19e16ecb92c350f6a2fed31e15aa2f93ad4373a5136c8315499d27dfadf1b9"
+    },
+    {
+      "path": "protocol/proposed_preregistration.json",
+      "sha256": "d2375ab75042481654efc440711e952981a02495115dc84f337afb93473ecf17"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "232821082131972e68cae14de819aa3f5a935aae5e6581e6ce0e9bddae639fa5"
+    },
+    {
+      "path": "qwen_alpha/__init__.py",
+      "sha256": "764e5bf3f10e0ed3abbaa77b499a60c1790477c335827ca1b7ff19f031a83f26"
+    },
+    {
+      "path": "qwen_alpha/backbone.py",
+      "sha256": "078caac4dad84ed47a5b9d92b631dc4acc58ea10c8fc34c0874fe5a8b3515051"
+    },
+    {
+      "path": "qwen_alpha/benchmark.py",
+      "sha256": "8071e431e7cd66b0555485439a6943de5ca26ee63fa68b271bbd5e377f195197"
+    },
+    {
+      "path": "qwen_alpha/data.py",
+      "sha256": "9e2d3925af6cb1bc9d62bf093088a50df6784adccde26e4212d51af6957b7f99"
+    },
+    {
+      "path": "qwen_alpha/encoder.py",
+      "sha256": "84a21e8f6c53a738597d69c0c400b6e5015b5729a4dd2e4418ec12d573b122cd"
+    },
+    {
+      "path": "qwen_alpha/train.py",
+      "sha256": "98cff93940e7b2cc934c4e18ee457a7b2d8787702b46aa6f44c27119de607a69"
+    },
+    {
+      "path": "results/numeric_cpu_benchmark.json",
+      "sha256": "bffd36f3011f35c192b7651c4134789948de37cd900a5f47149b1530dc2ba4bd"
+    },
+    {
+      "path": "results/numeric_xor_smoke.json",
+      "sha256": "b48cab434aa68f8f15e3c09e185e3c5ce7fa08d1a228a8cccdd201aa3e88a1da"
+    },
+    {
+      "path": "results/property-tests.txt",
+      "sha256": "38dfd441afcb6433d49d46ad7c6a8801676d74907761f35ff209c61b3ec7b582"
+    },
+    {
+      "path": "results/qwen_parameter_accounting.json",
+      "sha256": "fed3875fe70a396b4624ce94614ff9fbfd94ebe5108216c2b6acf8dbacc35b45"
+    },
+    {
+      "path": "results/tiny_qwen_plumbing.json",
+      "sha256": "cf800e58c6eef758a4cf7f2ebcb33791511ed11cf3aba4fa5179bd1abd0d5f3f"
+    },
+    {
+      "path": "results/verification.json",
+      "sha256": "092e194811e43d62a56153fbe56ad02492ff25abe2659b7e879ce67bcab4bb4d"
+    },
+    {
+      "path": "tests/test_data.py",
+      "sha256": "648fdff684b27ddf2e3b71e1ad3d0658827650910b3ae8aee56be9986334ad3f"
+    },
+    {
+      "path": "tests/test_torch.py",
+      "sha256": "abc94d507083d5b6ef8f681ed3a33acd108082890a6831512523c462e395ccda"
+    }
+  ]
+}
