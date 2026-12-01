@@ -142,7 +142,33 @@ def _quick_inputs(files: _Files) -> None:
     files.immutable("inputs/artifact_manifest.json", (RESULTS.parent / "artifact_manifest.json").read_bytes())
 
 
-def _bootstrap(files: _Files, name: str, entry: dict, source: bytes, *, quick: bool, idle_seconds: int) -> None:
+def _market_inputs(files: _Files, parent_name: str, checkpoint_root: Path | None) -> None:
+    parent = RESULTS / task_id(parent_name)
+    receipt = read_json(parent / "receipt.json")
+    root = checkpoint_root if checkpoint_root is not None else LOCAL / task_id(receipt["batch"])
+    files.mkdir(f"{files.prefix}/inputs")
+    files.mkdir(f"{files.prefix}/inputs/{parent_name}")
+    files.mkdir(f"{files.prefix}/inputs/{parent_name}/runs")
+    for name in ("experiment.json", "report.json", "coverage_audit.json", "checkpoint_manifest.json", "data_manifest.json"):
+        files.immutable(f"inputs/{parent_name}/{name}", (parent / name).read_bytes())
+    checkpoints = read_json(parent / "checkpoint_manifest.json")
+    if not checkpoints:
+        raise ValueError(f"Parent {parent_name} has no frozen encoder checkpoints")
+    for entry in checkpoints:
+        path = PurePosixPath(entry["path"])
+        if path.parts[:3] != ("results", parent_name, "runs") or len(path.parts) != 5 or path.name != "encoder.pt":
+            raise ValueError(f"Unsupported parent checkpoint path: {entry['path']}")
+        fold = path.parts[3]
+        date.fromisoformat(fold)
+        payload = root.joinpath(*path.parts).read_bytes()
+        if len(payload) != entry["bytes"] or sha256(payload).hexdigest() != entry["sha256"]:
+            raise ValueError(f"Local parent encoder checksum mismatch for {entry['path']}")
+        files.mkdir(f"{files.prefix}/inputs/{parent_name}/runs/{fold}")
+        files.immutable(f"inputs/{parent_name}/runs/{fold}/encoder.pt", payload)
+
+
+def _bootstrap(files: _Files, name: str, entry: dict, source: bytes, *, quick: bool,
+               market_parent: str | None, checkpoint_root: Path | None, idle_seconds: int) -> None:
     from run_qwen_alpha_quick import safe
 
     files.mkdir("content/qwen-alpha-research")
@@ -151,6 +177,8 @@ def _bootstrap(files: _Files, name: str, entry: dict, source: bytes, *, quick: b
     files.immutable("source.zip", source)
     if quick:
         _quick_inputs(files)
+    if market_parent:
+        _market_inputs(files, market_parent, checkpoint_root)
     script = f'''from hashlib import sha256
 from pathlib import Path
 import subprocess
@@ -311,7 +339,9 @@ def _serve(args) -> None:
                                          token_expires_at=proxy.expires_at(), variant=variant.value, accelerator=accelerator.value))
             files = _Files(transport, proxy, args.batch)
             if files.get("status.json") is None:
-                _bootstrap(files, name, entry, source, quick=args.quick_checkpoints, idle_seconds=args.idle_seconds)
+                _bootstrap(files, name, entry, source, quick=args.quick_checkpoints,
+                           market_parent=args.market_encoder_parent, checkpoint_root=args.checkpoint_root,
+                           idle_seconds=args.idle_seconds)
             _print(f"Worker ready on {accelerator.value if gpu else 'CPU'} ({name})")
             failures = 0
             while time.time() <= entry["deadline"] + 25:
@@ -377,6 +407,8 @@ def main() -> None:
     serving.add_argument("--seconds", type=int, default=TOTAL_SECONDS)
     serving.add_argument("--idle-seconds", type=int, default=600)
     serving.add_argument("--quick-checkpoints", action="store_true")
+    serving.add_argument("--market-encoder-parent", type=task_id, default=None)
+    serving.add_argument("--checkpoint-root", type=Path, default=None)
     submit = sub.add_parser("submit")
     submit.add_argument("batch", type=task_id)
     submit.add_argument("spec", type=Path)

@@ -1,0 +1,11 @@
+{
+  "task_id": "market-multireadout-01",
+  "parent": "market-rotation-02",
+  "parent_experiment_sha256": "e8bce3436b00cace47dcd56548127f46c306426df3ad54ef3d3a0c67710749c2",
+  "questions": ["rotation", "breadth", "dispersion"],
+  "training_draws": 8,
+  "training_seed": 1730,
+  "natural_weight_per_date": 0.5,
+  "attention": {"seed": 11, "heads": 4, "updates": 256, "learning_rate": 0.003, "weight_decay": 0.01},
+  "cpu_threads": 2
+}

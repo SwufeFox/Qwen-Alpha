@@ -27,6 +27,7 @@ MODULES = {
     "h10_dollar_regime": "research_h10",
     "market_rotation": "research_rotation_run",
     "market_rotation_control": "research_rotation_control",
+    "market_qwen_readout": "research_market_qwen",
     "compare": "research_candidates",
 }
 DIAGNOSTICS = {"prepare", "resume_smoke", "input_dependency", "positive_control", "readout_curve"}

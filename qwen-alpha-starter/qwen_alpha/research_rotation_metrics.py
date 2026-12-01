@@ -13,6 +13,7 @@ from .research_market_rotation import _intervention_terms
 
 
 CONTROL_ARMS = ("temporal_cross_full", "temporal_cross_last", "cross_temporal_last")
+PANEL_CONTROL_ARMS = ("panel_neither", "panel_cs_only", "panel_bi_only", "panel_cs_and_bi")
 _FROZEN_ARMS = ("random", "pretrained")
 
 
@@ -220,7 +221,10 @@ def evaluate_rotation_control(natural, permutations, spec) -> dict:
     price = protocol["price_config"]
     starts = price["split"]["validation_starts"]
     stops = dict(zip(starts, [*starts[1:], price["split"]["test_start"]], strict=True))
-    arms = (*CONTROL_ARMS, "analytic")
+    spec_arms = tuple(spec["arms"])
+    if spec_arms not in (CONTROL_ARMS, PANEL_CONTROL_ARMS):
+        raise ValueError("Unsupported supervised rotation control arm inventory")
+    arms = (*spec_arms, "analytic")
     draws = protocol["intervention"]["permutations_per_date"]
     keys, values, permuted = _panels(natural, permutations, stops, price["data"], draws, arms)
     segments = _segments([(fold, day, i) for i, (fold, day) in enumerate(keys)])
@@ -275,9 +279,17 @@ def evaluate_rotation_control(natural, permutations, spec) -> dict:
             status = "pass" if all(checks.values()) else "fail"
         arm_gates[arm] = {**checks, "overall": status == "pass", "status": status}
 
+    pairs = (
+        (("endpoint_pool", "temporal_cross_last", "temporal_cross_full"),
+         ("layer_order", "cross_temporal_last", "temporal_cross_last"))
+        if spec_arms == CONTROL_ARMS else
+        (("cs_without_bilinear", "panel_cs_only", "panel_neither"),
+         ("bilinear_without_cs", "panel_bi_only", "panel_neither"),
+         ("cs_given_bilinear", "panel_cs_and_bi", "panel_bi_only"),
+         ("bilinear_given_cs", "panel_cs_and_bi", "panel_cs_only"))
+    )
     contrasts = {}
-    for name, first, second in (("endpoint_pool", "temporal_cross_last", "temporal_cross_full"),
-                                ("layer_order", "cross_temporal_last", "temporal_cross_last")):
+    for name, first, second in pairs:
         left, right = interventions[first], interventions[second]
         losses = np.column_stack((natural_losses[first] - natural_losses[second],
                                   left["model_mae"] - right["model_mae"]))

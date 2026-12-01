@@ -16,29 +16,43 @@ from .research_market_rotation import _common_assets, _encode_market, _inputs, _
 from .research_rotation_metrics import evaluate_rotation_control
 from .research_rotation_run import _label, _normalization, _standardize
 
-_TASK = "market-rotation-control-01"
 _STAGE = "market_rotation_control"
 _ARMS = {
     "temporal_cross_full": {"order": ["temporal", "cross_assets"], "pool_patches": "all"},
     "temporal_cross_last": {"order": ["temporal", "cross_assets"], "pool_patches": "last"},
     "cross_temporal_last": {"order": ["cross_assets", "temporal"], "pool_patches": "last"},
 }
+_PANEL_ARMS = {
+    "panel_neither": {"architecture": "market_panel", "cs_norm": False, "bilinear_temporal": False},
+    "panel_cs_only": {"architecture": "market_panel", "cs_norm": True, "bilinear_temporal": False},
+    "panel_bi_only": {"architecture": "market_panel", "cs_norm": False, "bilinear_temporal": True},
+    "panel_cs_and_bi": {"architecture": "market_panel", "cs_norm": True, "bilinear_temporal": True},
+}
+_APPROVED_ARMS = {
+    "market-rotation-control-01": _ARMS,
+    "market-rotation-control-02": _PANEL_ARMS,
+}
 _LABEL_FIELDS = ("fold", "date", "assets", "target")
-_SCORED_ARMS = (*_ARMS, "analytic")
-_NATURAL_FIELDS = (*_LABEL_FIELDS, "median", *_SCORED_ARMS)
-_PERMUTATION_FIELDS = ("fold", "date", "permutation", "assets", "original_target", "target",
-                       *(field for arm in _SCORED_ARMS for field in (f"original_{arm}", arm)))
+
+
+def _field_names(arms):
+    scored = (*arms, "analytic")
+    natural_fields = (*_LABEL_FIELDS, "median", *scored)
+    permutation_fields = ("fold", "date", "permutation", "assets", "original_target", "target",
+                          *(field for arm in scored for field in (f"original_{arm}", arm)))
+    return natural_fields, permutation_fields
 
 
 def _check_spec(spec):
     protocol, training = spec["protocol"], spec["training"]
-    if (spec["task_id"] != _TASK or spec["stage"] != _STAGE or spec["device"] != "cpu"
+    task = spec.get("task_id")
+    if (task not in _APPROVED_ARMS or spec["stage"] != _STAGE or spec["device"] != "cpu"
             or spec["phase"] != protocol["phase"] or spec["claim_scope"] != protocol["claim_scope"]
             or spec["timeout_seconds"] != protocol["pretraining"]["timeout_seconds"]
-            or _digest(protocol) != spec["rotation_protocol_sha256"] or spec["arms"] != _ARMS
+            or _digest(protocol) != spec["rotation_protocol_sha256"] or spec["arms"] != _APPROVED_ARMS[task]
             or training["train_dates"] != protocol["pretraining"]["train_dates"]
             or training["loss"] != "mse" or training["readout"] != "linear_on_latent_mean"):
-        raise ValueError("Use the frozen market rotation architecture control")
+        raise ValueError("Use an approved frozen market rotation architecture control")
 
 
 def _analytic(returns, observed, patch):
@@ -56,17 +70,21 @@ def _predict(model, values, masks):
     return readout(z.mean(dim=1)).squeeze(-1)
 
 
-def _fit(cfg, arm, settings, values, masks, targets, check_budget):
+def _fit(cfg, arm, arm_spec, settings, values, masks, targets, check_budget):
     import torch
     from torch import nn
 
-    from .encoder import FinancialEncoder, _LastPatchEncoder
+    from .encoder import FinancialEncoder, MarketPanelEncoder, _LastPatchEncoder
 
     started = time.perf_counter()
     torch.manual_seed(settings["seed"])
     rng = np.random.default_rng(settings["seed"])
-    encoder = (FinancialEncoder(cfg) if arm == "temporal_cross_full"
-               else _LastPatchEncoder(cfg, cross_assets_first=arm == "cross_temporal_last"))
+    if arm_spec.get("architecture") == "market_panel":
+        encoder = MarketPanelEncoder(cfg, cs_norm=arm_spec["cs_norm"],
+                                     bilinear_temporal=arm_spec["bilinear_temporal"])
+    else:
+        encoder = (FinancialEncoder(cfg) if arm == "temporal_cross_full"
+                   else _LastPatchEncoder(cfg, cross_assets_first=arm == "cross_temporal_last"))
     readout = nn.Linear(cfg.width, 1)
     model = encoder, readout
     optimizer = torch.optim.AdamW([*encoder.parameters(), *readout.parameters()],
@@ -153,15 +171,17 @@ def run(spec: dict, output: Path, batch: Path) -> None:
     data, audit = _prepare_rotation(protocol, batch / "cache" / "coinmetrics", cached_only=False)
     if audit["status"] != "pass" or _digest(audit) != spec["coverage_sha256"]:
         raise ValueError("Control input coverage differs from the frozen rotation audit")
-    config = {key: value for key, value in protocol["encoder"].items() if key != "channels"}
+    config = {key: value for key, value in protocol["encoder"].items() if key not in {"channels", "architecture"}}
     cfg = EncoderConfig(n_features=1, **config)
     minimum = protocol["price_config"]["data"]["min_assets"]
+    arms_spec = spec["arms"]
+    natural_fields, permutation_fields = _field_names(arms_spec)
     identity = {key: spec[key] for key in ("parent_experiment_sha256", "rotation_protocol_sha256", "coverage_sha256")}
     identity["price_manifest_sha256"] = protocol["price_manifest_sha256"]
-    report = {"schema_version": 1, "task_id": _TASK, "stage": _STAGE, "phase": spec["phase"],
+    report = {"schema_version": 1, "task_id": spec["task_id"], "stage": _STAGE, "phase": spec["phase"],
               "claim_scope": spec["claim_scope"], "config": spec, "status": "running", **identity,
               "environment": _environment(torch.device("cpu"), require_transformers=False),
-              "expected_runs": [f"{fold}/{arm}" for fold in audit["folds"] for arm in _ARMS],
+              "expected_runs": [f"{fold}/{arm}" for fold in audit["folds"] for arm in arms_spec],
               "completed_runs": [], "runs": {}, "folds": {}}
     output.mkdir(parents=True, exist_ok=True)
     _experiment(output, report, identity)
@@ -187,9 +207,9 @@ def run(spec: dict, output: Path, batch: Path) -> None:
         targets = torch.from_numpy(target.astype(np.float32))
         values, masks = map(torch.from_numpy, _standardize(windows, normalization))
         models = {}
-        for arm in _ARMS:
+        for arm, arm_spec in arms_spec.items():
             print(f"[qwen-research] Supervised rotation {fold}/{arm}", flush=True)
-            models[arm], details = _fit(cfg, arm, settings, values, masks, targets, check_budget)
+            models[arm], details = _fit(cfg, arm, arm_spec, settings, values, masks, targets, check_budget)
             run_id = f"{fold}/{arm}"
             report["runs"][run_id] = details
             report["completed_runs"].append(run_id)
@@ -202,8 +222,8 @@ def run(spec: dict, output: Path, batch: Path) -> None:
     check_budget()
     report.update(evaluate_rotation_control(natural, permutations, spec))
     _write_csv(output / "train_labels.csv", _LABEL_FIELDS, training_rows)
-    _write_csv(output / "natural_predictions.csv", _NATURAL_FIELDS, natural)
-    _write_csv(output / "permutation_predictions.csv", _PERMUTATION_FIELDS, permutations)
+    _write_csv(output / "natural_predictions.csv", natural_fields, natural)
+    _write_csv(output / "permutation_predictions.csv", permutation_fields, permutations)
     check_budget()
     report.update(status="complete", elapsed_seconds=time.perf_counter() - started)
     _write_json(output / "report.json", report)

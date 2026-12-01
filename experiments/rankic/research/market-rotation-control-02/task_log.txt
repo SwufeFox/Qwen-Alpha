@@ -1,0 +1,10 @@
+[qwen-research] Checking the frozen rotation coverage
+[qwen-research] Supervised rotation 2023-01-01/panel_neither
+[qwen-research] Supervised rotation 2023-01-01/panel_cs_only
+[qwen-research] Supervised rotation 2023-01-01/panel_bi_only
+[qwen-research] Supervised rotation 2023-01-01/panel_cs_and_bi
+[qwen-research] Supervised rotation 2024-01-01/panel_neither
+[qwen-research] Supervised rotation 2024-01-01/panel_cs_only
+[qwen-research] Supervised rotation 2024-01-01/panel_bi_only
+[qwen-research] Supervised rotation 2024-01-01/panel_cs_and_bi
+[qwen-research] Supervised rotation complete in 312.9s

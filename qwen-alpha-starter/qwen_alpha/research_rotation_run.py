@@ -14,14 +14,16 @@ import numpy as np
 from .rankic import _digest, _environment, _read_json, _write_csv, _write_json
 from .research_diagnostics import _experiment
 from .research_market_rotation import (
-    _R1, _anchor_decoder, _encode_market, _hidden_assets, _inputs, _permutations,
-    _prepare_rotation, _reconstruction_loss, _rotation_label,
+    _R1, _anchor_decoder, _bottleneck_decoder, _bottleneck_loss, _encode_market,
+    _hidden_assets, _inputs, _permutations, _prepare_rotation, _reconstruction_loss, _rotation_label,
 )
 from .research_rotation_metrics import evaluate_rotation
 
-_TASK = "market-rotation-01"
+_TASKS = {"market-rotation-01", "market-rotation-02"}
 _STAGE = "market_rotation"
 _ARMS = ("random", "pretrained")
+_ARCHITECTURES = {"financial", "market_panel"}
+_OBJECTIVES = {"masked_anchor", "panel_bottleneck"}
 _LABEL_FIELDS = ("fold", "date", "assets", "target")
 _NATURAL_FIELDS = (*_LABEL_FIELDS, "median", *_ARMS)
 _PERMUTATION_FIELDS = ("fold", "date", "permutation", "assets", "original_target", "target",
@@ -31,13 +33,16 @@ _PERMUTATION_FIELDS = ("fold", "date", "permutation", "assets", "original_target
 def _protocol(spec):
     protocol = spec.get("protocol")
     coverage = spec.get("coverage_sha256")
-    if (spec.get("task_id") != _TASK or spec.get("stage") != _STAGE or spec.get("device") != "cpu"
+    task = spec.get("task_id")
+    if (task not in _TASKS or spec.get("stage") != _STAGE or spec.get("device") != "cpu"
             or type(spec.get("timeout_seconds")) is not int or spec["timeout_seconds"] != 600
-            or not isinstance(protocol, dict) or protocol.get("task_id") != _TASK
+            or not isinstance(protocol, dict) or protocol.get("task_id") != task
             or protocol.get("device") != "cpu" or protocol.get("phase") != "validation"
             or protocol.get("pretraining", {}).get("timeout_seconds") != spec["timeout_seconds"]
+            or protocol.get("encoder", {}).get("architecture", "financial") not in _ARCHITECTURES
+            or protocol.get("pretraining", {}).get("objective", "masked_anchor") not in _OBJECTIVES
             or not isinstance(coverage, str) or re.fullmatch(r"[0-9a-f]{64}", coverage) is None):
-        raise ValueError("Use the frozen market rotation CPU task with its approved coverage digest")
+        raise ValueError("Use an approved frozen market rotation CPU task with its coverage digest")
     return protocol
 
 
@@ -76,17 +81,19 @@ def _first_step_gradients(encoder):
     return norms
 
 
-def _pretrain(fold, cfg, settings, values, masks, check_budget):
+def _pretrain(fold, cfg, architecture, settings, values, masks, check_budget):
     import torch
 
-    from .encoder import FinancialEncoder
+    from .encoder import FinancialEncoder, MarketPanelEncoder
 
     began = time.perf_counter()
     torch.manual_seed(settings["seed"])
     rng = np.random.default_rng(settings["seed"])
-    encoder = FinancialEncoder(cfg)
+    encoder = MarketPanelEncoder(cfg) if architecture == "market_panel" else FinancialEncoder(cfg)
     random = deepcopy(encoder).eval().requires_grad_(False)
-    decoder = _anchor_decoder(cfg)
+    objective = settings.get("objective", "masked_anchor")
+    n_quantiles = settings.get("n_quantiles", 8)
+    decoder = _bottleneck_decoder(cfg, n_quantiles) if objective == "panel_bottleneck" else _anchor_decoder(cfg)
     optimizer = torch.optim.AdamW([*encoder.parameters(), *decoder.parameters()],
                                  lr=settings["learning_rate"], weight_decay=settings["weight_decay"])
     batch_size = settings["batch_size"]
@@ -97,15 +104,24 @@ def _pretrain(fold, cfg, settings, values, masks, check_budget):
     for epoch in range(1, settings["epochs"] + 1):
         epoch_start = time.perf_counter()
         order = rng.permutation(len(values))
-        losses = []
+        losses, quantile_losses, transition_losses = [], [], []
         for start in range(0, len(order), batch_size):
             check_budget()
             indices = order[start:start + batch_size]
             batch_values, batch_masks = values[indices], masks[indices]
-            hidden = _hidden_assets(batch_values, batch_masks, rng)
             optimizer.zero_grad(set_to_none=True)
-            loss = _reconstruction_loss(encoder, decoder, torch.from_numpy(batch_values),
-                                        torch.from_numpy(batch_masks), torch.from_numpy(hidden), settings["huber_delta"])
+            if objective == "panel_bottleneck":
+                loss, loss_q, loss_t = _bottleneck_loss(
+                    encoder, decoder, torch.from_numpy(batch_values), torch.from_numpy(batch_masks),
+                    delta=settings["huber_delta"], transition_weight=settings["transition_weight"],
+                    n_quantiles=n_quantiles,
+                )
+                quantile_losses.append(loss_q)
+                transition_losses.append(loss_t)
+            else:
+                hidden = _hidden_assets(batch_values, batch_masks, rng)
+                loss = _reconstruction_loss(encoder, decoder, torch.from_numpy(batch_values),
+                                            torch.from_numpy(batch_masks), torch.from_numpy(hidden), settings["huber_delta"])
             loss_value = float(loss.detach())
             if not math.isfinite(loss_value):
                 raise RuntimeError(f"Nonfinite reconstruction loss in {fold} at optimizer step {steps + 1}")
@@ -117,6 +133,9 @@ def _pretrain(fold, cfg, settings, values, masks, check_budget):
             losses.append(loss_value)
         epoch_log = {"epoch": epoch, "optimizer_steps": steps, "mean_batch_loss": float(np.mean(losses)),
                      "elapsed_seconds": time.perf_counter() - epoch_start}
+        if objective == "panel_bottleneck":
+            epoch_log.update(mean_quantile_loss=float(np.mean(quantile_losses)),
+                             mean_transition_loss=float(np.mean(transition_losses)))
         epochs.append(epoch_log)
         print(f"[qwen-research] Rotation {fold} epoch {epoch}: {steps} steps, "
               f"mean batch loss {epoch_log['mean_batch_loss']:.6f}", flush=True)
@@ -239,13 +258,15 @@ def run(spec: dict, output: Path, batch: Path) -> None:
     torch.set_num_threads(settings["cpu_threads"])
     torch.set_num_interop_threads(1)
     encoder_spec = protocol["encoder"]
+    architecture = encoder_spec.get("architecture", "financial")
     cfg = EncoderConfig(n_features=len(encoder_spec["channels"]),
-                        **{name: value for name, value in encoder_spec.items() if name != "channels"})
+                        **{name: value for name, value in encoder_spec.items()
+                           if name not in {"channels", "architecture"}})
     minimum = protocol["price_config"]["data"]["min_assets"]
     folds = audit["folds"]
     identity = {"protocol_sha256": _digest(protocol), "coverage_sha256": coverage_digest,
                 "price_manifest_sha256": protocol["price_manifest_sha256"]}
-    report = {"schema_version": 1, "task_id": _TASK, "stage": _STAGE, "phase": "validation", "status": "running",
+    report = {"schema_version": 1, "task_id": protocol["task_id"], "stage": _STAGE, "phase": "validation", "status": "running",
               "claim_scope": protocol["claim_scope"], "config": protocol, **identity,
               "environment": _environment(torch.device("cpu"), require_transformers=False),
               "validation_scope": {fold: {"start": fold, "stop_exclusive": coverage["stop_exclusive"]}
@@ -266,7 +287,7 @@ def run(spec: dict, output: Path, batch: Path) -> None:
         training_days = [day_index[day] for day in coverage["pretraining_dates"]]
         normalization = _normalization(data, training_days, cfg.window)
         values, masks = _standardize([_inputs(data, day) for day in training_days], normalization)
-        encoders, details = _pretrain(fold, cfg, settings, values, masks, check_budget)
+        encoders, details = _pretrain(fold, cfg, architecture, settings, values, masks, check_budget)
         check_budget()
         encoder_path = Path("runs") / fold / "encoder.pt"
         checkpoint = output / encoder_path

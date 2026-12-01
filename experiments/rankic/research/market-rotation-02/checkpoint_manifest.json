@@ -1,0 +1,14 @@
+[
+  {
+    "path": "results/market-rotation-02/runs/2023-01-01/encoder.pt",
+    "bytes": 120757,
+    "sha256": "53c06c16007439a081aa8095e2087cca31c2cd62fefcfd7bf0b1a4dd2e937857",
+    "storage": "session_disk"
+  },
+  {
+    "path": "results/market-rotation-02/runs/2024-01-01/encoder.pt",
+    "bytes": 120757,
+    "sha256": "1e6c699b767a309e18c5562d762c104f4e6d0f68df0581eec167fcf4e8c1d72e",
+    "storage": "session_disk"
+  }
+]

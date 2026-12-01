@@ -6,7 +6,7 @@ from qwen_alpha.research_market_rotation import _encode_market
 HAS_TORCH = importlib.util.find_spec("torch") is not None
 if HAS_TORCH:
     import torch
-    from qwen_alpha.encoder import EncoderConfig, FinancialEncoder, _LastPatchEncoder
+    from qwen_alpha.encoder import EncoderConfig, FinancialEncoder, MarketPanelEncoder, _LastPatchEncoder
 
 
 @unittest.skipUnless(HAS_TORCH, "torch not installed: rotation control encoder properties UNTESTED")
@@ -111,6 +111,44 @@ class RotationControlEncoderTests(unittest.TestCase):
                 for gradient, mask in zip(gradients, (observed, alpha_observed)):
                     torch.testing.assert_close(gradient[~mask], torch.zeros_like(gradient[~mask]), atol=0, rtol=0)
                     self.assertGreater(float(gradient[mask].norm()), 0)
+
+
+@unittest.skipUnless(HAS_TORCH, "torch not installed: market panel encoder properties UNTESTED")
+class MarketPanelEncoderTests(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(torch.set_num_threads, torch.get_num_threads())
+        torch.set_num_threads(2)
+        self.cfg = EncoderConfig(
+            n_features=1, window=12, patch=4, width=16, heads=2, temporal_layers=1, latents=4,
+        )
+        generator = torch.Generator().manual_seed(43)
+        self.returns = torch.randn(2, self.cfg.window, 5, generator=generator)
+        self.observed = torch.ones_like(self.returns, dtype=torch.bool)
+
+    def test_all_four_ablation_arms_are_permutation_padding_and_nan_invariant(self):
+        order = torch.tensor([3, 1, 4, 0, 2])
+        for cs_norm in (False, True):
+            for bilinear in (False, True):
+                with self.subTest(cs_norm=cs_norm, bilinear=bilinear):
+                    torch.manual_seed(29)
+                    encoder = MarketPanelEncoder(self.cfg, cs_norm=cs_norm, bilinear_temporal=bilinear).eval()
+                    obs = self.observed.clone()
+                    obs[0, 1:5, 2] = False
+                    z = _encode_market(encoder, self.returns, obs)
+                    perm_z = _encode_market(encoder, self.returns[:, :, order], obs[:, :, order])
+                    torch.testing.assert_close(z, perm_z, atol=1e-5, rtol=1e-5)
+
+                    padded_ret = torch.cat((self.returns, torch.full((2, self.cfg.window, 2), 1e6)), dim=2)
+                    padded_obs = torch.cat((obs, torch.zeros((2, self.cfg.window, 2), dtype=torch.bool)), dim=2)
+                    torch.testing.assert_close(z, _encode_market(encoder, padded_ret, padded_obs), atol=1e-5, rtol=1e-5)
+
+                    nan_ret = self.returns.clone()
+                    nan_ret[~obs] = float("nan")
+                    nan_ret.requires_grad_()
+                    out = _encode_market(encoder, nan_ret, obs)
+                    torch.testing.assert_close(out, z, atol=0, rtol=0)
+                    grad = torch.autograd.grad(out.sum(), nan_ret)[0]
+                    torch.testing.assert_close(grad[~obs], torch.zeros_like(grad[~obs]), atol=0, rtol=0)
 
 
 if __name__ == "__main__":

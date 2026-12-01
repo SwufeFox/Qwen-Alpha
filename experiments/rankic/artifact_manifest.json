@@ -10,6 +10,11 @@
     "h10_source_manifest": "experiments/rankic/research/h10-dollar-regime-01-audit/h10_source_manifest.json",
     "market_rotation_report": "experiments/rankic/research/market-rotation-01/report.json",
     "market_rotation_control_report": "experiments/rankic/research/market-rotation-control-01/report.json",
+    "market_rotation_panel_report": "experiments/rankic/research/market-rotation-02/report.json",
+    "market_rotation_panel_control_report": "experiments/rankic/research/market-rotation-control-02/report.json",
+    "market_rotation_probe_report": "experiments/rankic/research/market-rotation-probe-01/report.json",
+    "market_multireadout_report": "experiments/rankic/research/market-multireadout-01/report.json",
+    "market_qwen_pilot_report": "experiments/rankic/research/market-qwen-pilot-01/report.json",
     "verification_script": "tools/verify_research_results.py"
   },
   "experiments": {

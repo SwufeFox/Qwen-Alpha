@@ -3,10 +3,12 @@
   "reviewed_reference": "56389cc96e93ec3783547c568ecf9fb673636df0",
   "starting_head": "fdd8c8f40c8542092af50bf25b6cf3fa27904d7f",
   "starting_tree": "clean",
-  "phase": "market_rotation_control_complete",
+  "phase": "market_qwen_readout_specified",
   "budget": {"gpu_total_limit_seconds": 28800, "diagnostic_limit_seconds": 3600, "charged_seconds": 3418, "charged_diagnostic_seconds": 3418, "counting": "按每次分配至释放的墙钟秒数向上取整。诊断账本保守计入同一分配落在诊断时限内的时间。", "receipt_directory": ".colab-downloads/research-runtime"},
-  "remote": {"platform": "Colab", "accelerator": "NONE", "session": "qwen-research-efd01086ff", "batch": "market-rotation-control-cpu-01", "status": "released", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0, "assigned": 1796121415.2590835, "released": 1796121664.324871, "controller_exit_code": 0, "persistent_storage": null, "source_bundle_sha256": "973ee615c406d083591520d8fe12f464ea86be496a5f2189ef32f61cdec4ff2a"},
+  "remote": {"platform": "Colab", "accelerator": "NONE", "session": "qwen-research-687de31aef", "batch": "market-rotation-cpu-03", "status": "released", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0, "assigned": 1796133383.3523204, "released": 1796133933.944691, "controller_exit_code": 0, "persistent_storage": null, "source_bundle_sha256": "328eb2598f718960a36aae19e00e2c98a43b654961e4fd2f025a3373821ad141"},
   "previous_batches": [
+    {"platform": "Colab", "accelerator": "NONE", "session": "qwen-research-efd01086ff", "batch": "market-rotation-control-cpu-01", "status": "released", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0, "assigned": 1796121415.2590835, "released": 1796121664.324871, "controller_exit_code": 0, "persistent_storage": null, "source_bundle_sha256": "973ee615c406d083591520d8fe12f464ea86be496a5f2189ef32f61cdec4ff2a"},
+    {"platform": "Colab", "accelerator": "NONE", "batch": "market-rotation-cpu-02", "status": "worker_bootstrap_failed", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0},
     {"batch": "development-t4-01", "session": "qwen-research-f7cc1764cc", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 1684, "assigned": 1796052067.0679245, "released": 1796053750.3136723, "controller_exit_code": 1, "source_bundle_sha256": "4d32b510daa40cc431d316b87c43befc5d086ca4bfe16921ffdb0a5a6e525a55"},
     {"batch": "development-t4-02", "session": "qwen-research-4fc3f0978e", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 1337, "assigned": 1796053943.6503968, "released": 1796055279.7555003, "controller_exit_code": 1, "source_bundle_sha256": "c5573965e8b9170d8b09ce538cf7ccb5fc9f470acccac0266585ce102784151c"},
     {"batch": "readout-curve-t4-01", "session": "qwen-research-264116ab6a", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 397, "assigned": 1796059086.3670042, "released": 1796059482.5470047, "controller_exit_code": 0, "source_bundle_sha256": "fc7c78dbb6e6335a9ed8f42d9aff2d6ae30318d099f9f2eaa03f992b67b580f4"},
@@ -15,11 +17,11 @@
     {"platform": "Colab", "accelerator": "NONE", "session": "qwen-research-8d3e59365a", "batch": "market-rotation-cpu-01", "status": "released", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0, "assigned": 1796116840.4130123, "released": 1796116985.1029081, "controller_exit_code": 0, "persistent_storage": null, "source_bundle_sha256": "e373df6c1a1c6bcd3e3b418d5bcf8e9bd995e4400bfb1f0d16f5245e7eebfbc0"}
   ],
   "qwen": {"model": "Qwen/Qwen3-0.6B", "revision": "c1899de289a04d12100db370d81485cdf75e47ca", "remote_cache_status": "verified_then_released", "manifest": "prepare-readout-curve-t4-01/report.json", "first_manifest": "prepare-t4-01/report.json"},
-  "model_code_sha256": "2e6e8eb090d88c76800c56bbe5f2781980949e005d89dd638ef2e2c290fff64e",
+  "model_code_sha256": "f09c96394a063bbc8dde5e924e6f0c14b12f9b430a5236638b5731b389c3e04c",
   "data_scope": {"phase": "validation", "raw_stop_exclusive": "2025-08-01", "spent_confirmation": "../forward-confirmation/validation/holdout_access.jsonl"},
-  "completed": ["archive-evidence", "prepare-t4-01", "resume-t4-01", "input-numeric-cpu", "input-t4-01", "control-labels-cpu", "candidate-audit", "readout-t4-01", "descriptor-numeric-01", "compare-public-price-01", "windows-worker-smoke", "readout-latest-numeric-01", "readout-single-latent-01", "sync-refresh-check", "prepare-t4-02", "future-qwen-screen-02", "verify-and-release", "readout-curve-source-coverage", "readout-curve-public-coverage", "readout-curve-numeric-01", "prepare-readout-curve-t4-01", "readout-curve-qwen-01", "verify-readout-curve-and-release", "future-asset-pairs-01", "verify-future-asset-pairs-and-release", "h10-dollar-regime-01-audit", "h10-dollar-regime-01", "verify-h10-dollar-regime-and-release", "market-rotation-01", "verify-market-rotation-and-release", "market-rotation-control-01", "verify-market-rotation-control-and-release"],
+  "completed": ["archive-evidence", "prepare-t4-01", "resume-t4-01", "input-numeric-cpu", "input-t4-01", "control-labels-cpu", "candidate-audit", "readout-t4-01", "descriptor-numeric-01", "compare-public-price-01", "windows-worker-smoke", "readout-latest-numeric-01", "readout-single-latent-01", "sync-refresh-check", "prepare-t4-02", "future-qwen-screen-02", "verify-and-release", "readout-curve-source-coverage", "readout-curve-public-coverage", "readout-curve-numeric-01", "prepare-readout-curve-t4-01", "readout-curve-qwen-01", "verify-readout-curve-and-release", "future-asset-pairs-01", "verify-future-asset-pairs-and-release", "h10-dollar-regime-01-audit", "h10-dollar-regime-01", "verify-h10-dollar-regime-and-release", "market-rotation-01", "verify-market-rotation-and-release", "market-rotation-control-01", "verify-market-rotation-control-and-release", "market-rotation-control-02", "market-rotation-02", "market-rotation-probe-01", "market-multireadout-01", "market-qwen-pilot-01"],
   "active": [],
-  "pending": [],
+  "pending": ["prepare-market-qwen-t4-01", "market-qwen-readout-01"],
   "decision": {"engineering_baseline": "factor_train_median", "expand_qwen": false, "expand_public_price_controls": false, "evidence": "h10-dollar-regime-01/report.json"},
   "readout_learning_curve": {
     "tier_days": [16, 64, 256], "evaluation_days_per_fold": 90, "source_assets": 32, "public_alpha_channels": 145,
@@ -44,5 +46,42 @@
     "receipt": "market-rotation-control-01/receipt.json", "train_days_per_fold": 256,
     "supervised_fits": 6, "steps_per_fit": 192, "paired_validation_days": 943, "permutation_rows": 7544,
     "analytic_reference_passed": true, "supervised_gate_passed": false
+  },
+  "market_rotation_panel_control": {
+    "report": "market-rotation-control-02/report.json", "receipt": "market-rotation-control-02/receipt.json",
+    "supervised_gate_passed": true, "completed_fits": 8
+  },
+  "market_rotation_panel": {
+    "report": "market-rotation-02/report.json", "receipt": "market-rotation-02/receipt.json",
+    "checkpoint_manifest": "market-rotation-02/checkpoint_manifest.json",
+    "local_checkpoint_root": "../../../.colab-downloads/research-runtime/market-rotation-cpu-03",
+    "gate_status": "fail", "passed_endpoints": 3
+  },
+  "market_rotation_probe": {
+    "specification": "specs/market-rotation-probe-01.json", "report": "market-rotation-probe-01/report.json",
+    "gate_status": "pass", "claim_scope": "exploratory, reused validation periods",
+    "expand_qwen": false
+  },
+  "market_multireadout": {
+    "specification": "specs/market-multireadout-01.json", "report": "market-multireadout-01/report.json",
+    "completed_fits": 8, "paired_validation_days": 943, "permutation_panels": 7544,
+    "ridge_rotation_gate": "pass", "attention_rotation_gate": "fail", "expand_qwen": false
+  },
+  "market_qwen_pilot": {
+    "specification": "specs/market-qwen-pilot-01.json", "report": "market-qwen-pilot-01/report.json",
+    "integration_check": "market-qwen-pilot-01/integration_check.json",
+    "completed_fits": 14, "paired_validation_days": 24, "permutation_panels": 48,
+    "device": "cpu", "paired_readout_gain": false, "expand_qwen": false
+  },
+  "market_qwen_readout": {
+    "prepare_specification": "specs/prepare-market-qwen-t4-01.json",
+    "specification": "specs/market-qwen-readout-01.json",
+    "status": "specified_not_run",
+    "planned_device": "cuda",
+    "planned_arms": 8,
+    "paired_validation_days": 943,
+    "permutation_panels": 7544,
+    "additional_gpu_seconds": 0,
+    "remaining_assignments": 0
   }
 }

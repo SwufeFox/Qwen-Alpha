@@ -1,0 +1,27 @@
+{
+  "parent_experiment_sha256": "e8bce3436b00cace47dcd56548127f46c306426df3ad54ef3d3a0c67710749c2",
+  "coverage_sha256": "3d4b25aed8dfff2f0212a15cff1d0ef616b09d48de2037e010509f3755c1496b",
+  "runner_sha256": "dd562db79c9e5af612b8f2a1887cbe33dfa3bb9386d662944f992488314e15b3",
+  "stage": "market_rotation_probe",
+  "phase": "validation",
+  "task_id": "market-rotation-probe-01",
+  "config": {
+    "task_id": "market-rotation-probe-01",
+    "parent": "market-rotation-02",
+    "parent_experiment_sha256": "e8bce3436b00cace47dcd56548127f46c306426df3ad54ef3d3a0c67710749c2",
+    "training_draws": 8,
+    "training_seed": 1730,
+    "natural_weight_per_date": 0.5,
+    "cpu_threads": 2
+  },
+  "environment": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "transformers": null,
+    "cuda": null,
+    "device": "cpu",
+    "gpu": null
+  },
+  "code_sha256": "abf6161dc10ddf89e4c6fb406d365908707f0c8406c19274c10fdb277ff9d18b"
+}

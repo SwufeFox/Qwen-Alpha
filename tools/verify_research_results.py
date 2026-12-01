@@ -679,22 +679,32 @@ def rotation_prediction(folder):
 def rotation_control_prediction(folder):
     sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
     from qwen_alpha.rankic import _digest
-    from qwen_alpha.research_rotation_metrics import CONTROL_ARMS, _asset_count, _score, evaluate_rotation_control
+    from qwen_alpha.research_rotation_metrics import (
+        CONTROL_ARMS, PANEL_CONTROL_ARMS, _asset_count, _score, evaluate_rotation_control,
+    )
 
+    approved_arms = {
+        "market-rotation-control-01": CONTROL_ARMS,
+        "market-rotation-control-02": PANEL_CONTROL_ARMS,
+    }
+    if folder.name not in approved_arms:
+        raise ValueError(f"Unsupported market rotation control folder {folder.name}")
+    expected_arms = approved_arms[folder.name]
     recipe, report = experiment(folder)
     spec = read_json(folder / "spec.json")
     specs = folder.parent / "specs"
-    frozen_spec = read_json(specs / "market-rotation-control-01.json")
-    protocol = read_json(specs / "market-rotation-01.json")
-    parent = folder.with_name("market-rotation-01")
+    frozen_spec = read_json(specs / f"{folder.name}.json")
+    protocol_name = frozen_spec["protocol"]["task_id"]
+    protocol = read_json(specs / f"{protocol_name}.json")
+    parent = folder.with_name(protocol_name)
     parent_recipe, parent_report = experiment(parent)
     audit = read_json(folder / "coverage_audit.json")
-    frozen_audit = read_json(parent.with_name("market-rotation-01-audit") / "coverage_audit.json")
+    frozen_audit = read_json(parent.with_name(f"{protocol_name}-audit") / "coverage_audit.json")
     protocol_digest = _digest(protocol)
     coverage_digest = _digest(frozen_audit)
     parent_digest = parent_report["experiment_sha256"]
     manifest_digest = protocol["price_manifest_sha256"]
-    identity = {"task_id": "market-rotation-control-01", "stage": "market_rotation_control",
+    identity = {"task_id": folder.name, "stage": "market_rotation_control",
                 "phase": "validation", "parent_experiment_sha256": parent_digest,
                 "rotation_protocol_sha256": protocol_digest, "coverage_sha256": coverage_digest,
                 "price_manifest_sha256": manifest_digest, "config": spec, "environment": report["environment"]}
@@ -721,8 +731,8 @@ def rotation_control_prediction(folder):
     price = protocol["price_config"]
     folds = price["split"]["validation_starts"]
     inventory = audit["folds"]
-    expected_runs = {f"{fold}/{arm}" for fold in folds for arm in CONTROL_ARMS}
-    if (set(inventory) != set(folds) or set(spec["arms"]) != set(CONTROL_ARMS)
+    expected_runs = {f"{fold}/{arm}" for fold in folds for arm in expected_arms}
+    if (set(inventory) != set(folds) or tuple(spec["arms"]) != expected_arms
             or report["runs"].keys() != expected_runs
             or any(len(report[key]) != len(expected_runs) or set(report[key]) != expected_runs
                    for key in ("expected_runs", "completed_runs"))):
@@ -781,6 +791,199 @@ def rotation_control_prediction(folder):
     return replayed
 
 
+def rotation_probe_prediction(folder):
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    from qwen_alpha.research_rotation_metrics import evaluate_rotation
+
+    recipe, report = experiment(folder)
+    spec = read_json(folder.parent / "specs" / f"{folder.name}.json")
+    parent = folder.with_name(spec["parent"])
+    _, parent_report = experiment(parent)
+    if (recipe["config"] != spec or report["config"] != spec
+            or recipe["parent_experiment_sha256"] != parent_report["experiment_sha256"]
+            or spec["parent_experiment_sha256"] != parent_report["experiment_sha256"]
+            or recipe["coverage_sha256"] != parent_report["coverage_sha256"]
+            or report["expected_runs"] != report["completed_runs"]
+            or set(report["runs"]) != set(report["expected_runs"])):
+        raise ValueError("Rotation probe lineage or fit inventory mismatch")
+    natural = list(read_rows(folder / "natural_predictions.csv"))
+    shuffled = list(read_rows(folder / "permutation_predictions.csv"))
+    for rows, filename, keys, values in (
+        (natural, "natural_predictions.csv", ("fold", "date", "assets"), ("target", "median")),
+        (shuffled, "permutation_predictions.csv", ("fold", "date", "assets", "permutation"), ("target", "original_target")),
+    ):
+        for row, reference in zip(rows, read_rows(parent / filename), strict=True):
+            if any(row[key] != reference[key] for key in keys):
+                raise ValueError("Rotation probe evaluation inventory differs from the parent")
+            for key in values:
+                equal(float(row[key]), float(reference[key]))
+    replayed = evaluate_rotation(natural, shuffled, parent_report["config"])
+    if any(report[key] != value for key, value in replayed.items()):
+        raise ValueError("Rotation probe metrics differ from the prediction replay")
+    return replayed
+
+
+def market_multireadout_prediction(folder):
+    from train_market_multireadout import ARMS, QUESTIONS, check_rotation_reference, summarize
+
+    recipe, report = experiment(folder)
+    spec = read_json(folder.parent / "specs" / f"{folder.name}.json")
+    parent = folder.with_name(spec["parent"])
+    _, reference = experiment(parent)
+    expected = [f"{fold}/{arm}" for fold in reference["validation_scope"] for arm in ARMS]
+    if (recipe["config"] != spec or report["config"] != spec
+            or recipe["parent_experiment_sha256"] != reference["experiment_sha256"]
+            or spec["parent_experiment_sha256"] != reference["experiment_sha256"]
+            or recipe["coverage_sha256"] != reference["coverage_sha256"]
+            or report["expected_runs"] != expected or report["completed_runs"] != expected
+            or report["runs"].keys() != set(expected)):
+        raise ValueError("Multi-question readout lineage or fit inventory mismatch")
+    rows = list(read_rows(folder / "predictions.csv"))
+    groups = {q: [] for q in QUESTIONS}
+    for row in rows:
+        question = row["question"]
+        groups[question].append(tuple(row[key] for key in ("fold", "date", "permutation", "assets")))
+        low, high = {"rotation": (-1, 1), "breadth": (0, 1), "dispersion": (0, float("inf"))}[question]
+        if any(not isfinite(value) or not low <= value <= high
+               for value in (float(row[arm]) for arm in ("target", "median", *ARMS))):
+            raise ValueError("Invalid market readout value")
+    if any(group != groups["rotation"] for group in groups.values()):
+        raise ValueError("Questions differ in their evaluation panels")
+    check_rotation_reference(rows, parent)
+    replayed = summarize(rows, reference["config"])
+    if report["metrics"] != replayed:
+        raise ValueError("Multi-question metrics differ from the prediction replay")
+    return replayed
+
+
+def summarize_qwen_pilot(target, prediction):
+    import numpy as np
+    from qwen_alpha.research_market_rotation import _intervention_terms
+
+    result = {}
+    rot = _intervention_terms(target[:, 1:, 0], prediction[:, 1:, 0])
+    for i, question in enumerate(("rotation", "breadth", "dispersion")):
+        error = np.abs(target[..., i] - prediction[..., i])
+        result[question] = {"natural_mae": float(error[:, 0].mean()), "permutation_mae": float(error[:, 1:].mean())}
+        if question == "rotation":
+            variance = rot["target_variance"].mean()
+            result[question].update(tracking_slope=float(rot["covariance"].mean() / variance) if variance else None,
+                                    permutation_zero_mae=float(rot["zero_mae"].mean()))
+        else:
+            result[question]["prediction_shift_mae"] = float(np.abs(prediction[:, 1:, i] - prediction[:, :1, i]).mean())
+    return result
+
+
+def market_qwen_pilot_prediction(folder):
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    import numpy as np
+
+    recipe, report = experiment(folder)
+    spec = read_json(folder.parent / "specs" / f"{folder.name}.json")
+    _, parent = experiment(folder.with_name(spec["parent"]))
+    archive = folder.with_name("market-multireadout-01")
+    reference = {(r["fold"], r["date"], r["permutation"], r["question"]): (r["assets"], float(r["target"]))
+                 for r in read_rows(archive / "predictions.csv")}
+    arms = recipe["arms"]
+    questions = ("rotation", "breadth", "dispersion")
+    folds = list(parent["validation_scope"])
+    expected_runs = [f"{fold}/{arm}" for arm in arms for fold in folds]
+    if (spec != recipe["config"] or spec != report["config"]
+            or parent["experiment_sha256"] != spec["parent_experiment_sha256"]
+            or parent["coverage_sha256"] != recipe["coverage_sha256"]
+            or report["completed_runs"] != expected_runs or report["expected_runs"] != expected_runs
+            or set(report["runs"]) != set(expected_runs)):
+        raise ValueError("Qwen pilot lineage or fit inventory mismatch")
+    expected = [(fold, day, str(draw), q) for fold in folds for day in report["eval_dates"][fold]
+                for draw in range(-1, spec["eval_draws"]) for q in questions]
+    audit = read_json(folder.with_name(spec["parent"]) / "coverage_audit.json")
+    for fold in folds:
+        dates = audit["folds"][fold]["evaluation_dates"]
+        picked = [dates[i] for i in np.linspace(0, len(dates) - 1, spec["eval_dates_per_fold"], dtype=int)]
+        if report["eval_dates"][fold] != picked:
+            raise ValueError("Evaluation dates differ from the frozen pilot selection")
+    columns = ("target", "median", *arms)
+    values = []
+    for key, row in zip(expected, read_rows(folder / "predictions.csv"), strict=True):
+        if key != tuple(row[k] for k in ("fold", "date", "permutation", "question")) or row["assets"] != reference[key][0]:
+            raise ValueError(f"Pilot evaluation inventory mismatch for {key}")
+        equal(float(row["target"]), reference[key][1])
+        numbers = tuple(float(row[column]) for column in columns)
+        if not all(map(isfinite, numbers)):
+            raise ValueError(f"Nonfinite pilot prediction for {key}")
+        values.append(numbers)
+    shape = (len(folds), spec["eval_dates_per_fold"], spec["eval_draws"] + 1, len(questions), len(columns))
+    panels = np.asarray(values).reshape(shape)
+    target, *predictions = np.moveaxis(panels.reshape(-1, *shape[2:]), -1, 0)
+    replayed = {arm: summarize_qwen_pilot(target, pred) for arm, pred in zip(columns[1:], predictions, strict=True)}
+    def check_metrics(actual, recorded):
+        if actual.keys() != recorded.keys():
+            raise ValueError("Qwen pilot metric keys differ")
+        for key, value in actual.items():
+            reference = recorded[key]
+            if isinstance(value, dict):
+                check_metrics(value, reference)
+            elif value is None or reference is None:
+                if value != reference:
+                    raise ValueError(f"Qwen pilot metric availability differs for {key}")
+            else:
+                equal(value, reference)
+
+    check_metrics(replayed, report["pooled"])
+    for fold, panel in zip(folds, panels, strict=True):
+        for arm in arms:
+            check_metrics(summarize_qwen_pilot(panel[..., 0], panel[..., columns.index(arm)]),
+                          report["runs"][f"{fold}/{arm}"]["metrics"])
+    return replayed
+
+
+def market_qwen_readout_prediction(folder):
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    from qwen_alpha.rankic import _digest
+    from qwen_alpha.research_market_qwen import QUESTIONS, evaluate_market_qwen
+
+    recipe, report = experiment(folder)
+    spec = read_json(folder.parent / "specs" / f"{folder.name}.json")
+    frozen = read_json(folder / "spec.json")
+    parent = folder.with_name(spec["parent"])
+    _, parent_report = experiment(parent)
+    arms = tuple(recipe["arms"])
+    folds = list(parent_report["validation_scope"])
+    expected_runs = [f"{fold}/{arm}" for arm in arms for fold in folds]
+    if (spec != frozen or spec != recipe["config"] or spec != report["config"]
+            or parent_report["experiment_sha256"] != spec["parent_experiment_sha256"]
+            or parent_report["experiment_sha256"] != recipe["parent_experiment_sha256"]
+            or parent_report["coverage_sha256"] != recipe["coverage_sha256"]
+            or _digest(read_json(folder / "coverage_audit.json")) != recipe["coverage_sha256"]
+            or _digest(read_json(folder / "data_manifest.json")) != recipe["price_manifest_sha256"]
+            or report["completed_runs"] != expected_runs or report["expected_runs"] != expected_runs
+            or set(report["runs"]) != set(expected_runs)):
+        raise ValueError("Market Qwen readout lineage or fit inventory mismatch")
+
+    archive = folder.with_name("market-multireadout-01")
+    reference = {(r["fold"], r["date"], r["permutation"], r["question"]): (r["assets"], float(r["target"]))
+                 for r in read_rows(archive / "predictions.csv")}
+    rows = list(read_rows(folder / "predictions.csv"))
+    if len(rows) != len(reference):
+        raise ValueError("Market Qwen readout row count differs from the frozen multi-question inventory")
+    bounds = {"rotation": (-1.0, 1.0), "breadth": (0.0, 1.0), "dispersion": (0.0, float("inf"))}
+    seen = set()
+    for row in rows:
+        key = row["fold"], row["date"], row["permutation"], row["question"]
+        if key in seen or key not in reference or row["assets"] != reference[key][0]:
+            raise ValueError(f"Market Qwen readout row mismatch at {key}")
+        seen.add(key)
+        equal(float(row["target"]), reference[key][1])
+        low, high = bounds[row["question"]]
+        if any(not isfinite(v) or not low <= v <= high for v in (float(row[c]) for c in ("target", "median", *arms))):
+            raise ValueError(f"Invalid prediction value at {key}")
+    replayed = evaluate_market_qwen(rows, parent_report["config"], arms=arms)
+    for section in ("coverage", "metrics", "contrasts"):
+        if report[section] != replayed[section]:
+            raise ValueError(f"Market Qwen readout {section} differs from prediction replay")
+    return replayed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--research", type=Path, default=ARCHIVE / "research")
@@ -808,6 +1011,14 @@ def main():
             verified[folder.name] = rotation_prediction(folder)
         elif current.get("stage") == "market_rotation_control":
             verified[folder.name] = rotation_control_prediction(folder)
+        elif current.get("stage") == "market_rotation_probe":
+            verified[folder.name] = rotation_probe_prediction(folder)
+        elif current.get("stage") == "market_multireadout":
+            verified[folder.name] = market_multireadout_prediction(folder)
+        elif current.get("stage") == "market_qwen_pilot":
+            verified[folder.name] = market_qwen_pilot_prediction(folder)
+        elif current.get("stage") == "market_qwen_readout":
+            verified[folder.name] = market_qwen_readout_prediction(folder)
         elif (folder / "paired_gains_by_date.csv").exists():
             verified[folder.name] = candidate_comparison(folder)
         elif current.get("primary_comparison") in ("descriptor_off_vs_on", "pretrained_vs_history") or (

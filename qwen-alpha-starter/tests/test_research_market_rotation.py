@@ -6,14 +6,15 @@ import numpy as np
 
 from qwen_alpha.market import FEATURES
 from qwen_alpha.research_market_rotation import (
-    _anchor_decoder, _decode, _hidden_assets, _inputs, _intervention_terms,
+    _anchor_decoder, _bottleneck_decoder, _bottleneck_loss, _bottleneck_reconstruct,
+    _decode, _hidden_assets, _inputs, _intervention_terms,
     _permutations, _reconstruct, _reconstruction_loss, _rotation_label,
 )
 
 HAS_TORCH = importlib.util.find_spec("torch") is not None
 if HAS_TORCH:
     import torch
-    from qwen_alpha.encoder import EncoderConfig, FinancialEncoder
+    from qwen_alpha.encoder import EncoderConfig, FinancialEncoder, MarketPanelEncoder
 
 
 class RotationInputs(unittest.TestCase):
@@ -123,6 +124,49 @@ class AnchoredReconstruction(unittest.TestCase):
         anchors = self.returns[:, -10:-5].transpose(1, 2)
         prediction = _decode(self.decoder, anchors, z)
         torch.testing.assert_close(prediction, torch.zeros(2, 4, 5), atol=0, rtol=0)
+
+
+@unittest.skipUnless(HAS_TORCH, "torch not installed: panel bottleneck properties UNTESTED")
+class PanelBottleneckPretraining(unittest.TestCase):
+    def setUp(self):
+        previous = torch.get_num_threads()
+        self.addCleanup(torch.set_num_threads, previous)
+        torch.set_num_threads(2)
+        cfg = EncoderConfig(n_features=1, window=20, patch=5, width=16, heads=4, temporal_layers=1, latents=8)
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(17)
+            self.encoder = MarketPanelEncoder(cfg)
+            self.decoder = _bottleneck_decoder(cfg, n_quantiles=4)
+            self.returns = torch.randn(2, 20, 5)
+        self.observed = torch.ones_like(self.returns, dtype=torch.bool)
+        self.observed[0, -1, 4] = False
+
+    def test_asset_permutation_preserves_tokens_and_quantiles_and_permutes_transitions(self):
+        order = torch.tensor([3, 1, 4, 0, 2])
+        z, quantiles, transition, _ = _bottleneck_reconstruct(self.encoder, self.decoder, self.returns, self.observed, 4)
+        perm_z, perm_q, perm_t, _ = _bottleneck_reconstruct(
+            self.encoder, self.decoder, self.returns[:, :, order], self.observed[:, :, order], 4,
+        )
+        torch.testing.assert_close(perm_z, z, atol=1e-5, rtol=1e-5)
+        torch.testing.assert_close(perm_q, quantiles, atol=1e-5, rtol=1e-5)
+        torch.testing.assert_close(perm_t, transition[:, order], atol=1e-5, rtol=1e-5)
+
+    def test_bottleneck_loss_updates_all_pool_and_panel_components_and_blocks_masked_cells(self):
+        masked_returns = self.returns.clone()
+        masked_returns[0, -1, 4] = float("nan")
+        loss, loss_q, loss_t = _bottleneck_loss(
+            self.encoder, self.decoder, masked_returns, self.observed, delta=1.0, transition_weight=4.0, n_quantiles=4,
+        )
+        self.assertGreater(loss_q, 0)
+        self.assertGreater(loss_t, 0)
+        loss.backward()
+        for name in ("latent_query", "pool.in_proj_weight", "pool.out_proj.weight", "output_norm.weight",
+                     "bi_cur.weight", "bi_lag.weight", "lag_bias"):
+            with self.subTest(parameter=name):
+                grad = self.encoder.get_parameter(name).grad
+                self.assertIsNotNone(grad)
+                self.assertTrue(torch.isfinite(grad).all())
+                self.assertGreater(float(grad.norm()), 0)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,55 @@
+[qwen-research] Recomputing the frozen market rotation coverage audit
+[qwen-research] Fitting rotation fold 2023-01-01
+[qwen-research] Rotation 2023-01-01 epoch 1: 32 steps, mean batch loss 4.339144
+[qwen-research] Rotation 2023-01-01 epoch 2: 64 steps, mean batch loss 4.239114
+[qwen-research] Rotation 2023-01-01 epoch 3: 96 steps, mean batch loss 4.228673
+[qwen-research] Rotation 2023-01-01 epoch 4: 128 steps, mean batch loss 4.204246
+[qwen-research] Rotation 2023-01-01 epoch 5: 160 steps, mean batch loss 4.152373
+[qwen-research] Rotation 2023-01-01 epoch 6: 192 steps, mean batch loss 4.070247
+[qwen-research] Rotation 2023-01-01 epoch 7: 224 steps, mean batch loss 3.999980
+[qwen-research] Rotation 2023-01-01 epoch 8: 256 steps, mean batch loss 3.938240
+[qwen-research] Rotation 2023-01-01 epoch 9: 288 steps, mean batch loss 3.859397
+[qwen-research] Rotation 2023-01-01 epoch 10: 320 steps, mean batch loss 3.765470
+[qwen-research] Rotation 2023-01-01 epoch 11: 352 steps, mean batch loss 3.683601
+[qwen-research] Rotation 2023-01-01 epoch 12: 384 steps, mean batch loss 3.648224
+[qwen-research] Rotation 2023-01-01 epoch 13: 416 steps, mean batch loss 3.598135
+[qwen-research] Rotation 2023-01-01 epoch 14: 448 steps, mean batch loss 3.563920
+[qwen-research] Rotation 2023-01-01 epoch 15: 480 steps, mean batch loss 3.537881
+[qwen-research] Rotation 2023-01-01 epoch 16: 512 steps, mean batch loss 3.521382
+[qwen-research] Rotation 2023-01-01 epoch 17: 544 steps, mean batch loss 3.473300
+[qwen-research] Rotation 2023-01-01 epoch 18: 576 steps, mean batch loss 3.432719
+[qwen-research] Rotation 2023-01-01 epoch 19: 608 steps, mean batch loss 3.401401
+[qwen-research] Rotation 2023-01-01 epoch 20: 640 steps, mean batch loss 3.360910
+[qwen-research] Rotation 2023-01-01 epoch 21: 672 steps, mean batch loss 3.333217
+[qwen-research] Rotation 2023-01-01 epoch 22: 704 steps, mean batch loss 3.308763
+[qwen-research] Rotation 2023-01-01 epoch 23: 736 steps, mean batch loss 3.278640
+[qwen-research] Rotation 2023-01-01 epoch 24: 768 steps, mean batch loss 3.270080
+[qwen-research] Scoring rotation fold 2023-01-01 on 365 dates
+[qwen-research] Fitting rotation fold 2024-01-01
+[qwen-research] Rotation 2024-01-01 epoch 1: 32 steps, mean batch loss 4.405189
+[qwen-research] Rotation 2024-01-01 epoch 2: 64 steps, mean batch loss 4.288102
+[qwen-research] Rotation 2024-01-01 epoch 3: 96 steps, mean batch loss 4.251985
+[qwen-research] Rotation 2024-01-01 epoch 4: 128 steps, mean batch loss 4.215451
+[qwen-research] Rotation 2024-01-01 epoch 5: 160 steps, mean batch loss 4.137046
+[qwen-research] Rotation 2024-01-01 epoch 6: 192 steps, mean batch loss 4.063271
+[qwen-research] Rotation 2024-01-01 epoch 7: 224 steps, mean batch loss 3.974996
+[qwen-research] Rotation 2024-01-01 epoch 8: 256 steps, mean batch loss 3.908301
+[qwen-research] Rotation 2024-01-01 epoch 9: 288 steps, mean batch loss 3.860770
+[qwen-research] Rotation 2024-01-01 epoch 10: 320 steps, mean batch loss 3.805118
+[qwen-research] Rotation 2024-01-01 epoch 11: 352 steps, mean batch loss 3.717608
+[qwen-research] Rotation 2024-01-01 epoch 12: 384 steps, mean batch loss 3.660062
+[qwen-research] Rotation 2024-01-01 epoch 13: 416 steps, mean batch loss 3.625808
+[qwen-research] Rotation 2024-01-01 epoch 14: 448 steps, mean batch loss 3.597609
+[qwen-research] Rotation 2024-01-01 epoch 15: 480 steps, mean batch loss 3.541340
+[qwen-research] Rotation 2024-01-01 epoch 16: 512 steps, mean batch loss 3.523369
+[qwen-research] Rotation 2024-01-01 epoch 17: 544 steps, mean batch loss 3.485088
+[qwen-research] Rotation 2024-01-01 epoch 18: 576 steps, mean batch loss 3.466126
+[qwen-research] Rotation 2024-01-01 epoch 19: 608 steps, mean batch loss 3.438443
+[qwen-research] Rotation 2024-01-01 epoch 20: 640 steps, mean batch loss 3.407785
+[qwen-research] Rotation 2024-01-01 epoch 21: 672 steps, mean batch loss 3.374242
+[qwen-research] Rotation 2024-01-01 epoch 22: 704 steps, mean batch loss 3.366110
+[qwen-research] Rotation 2024-01-01 epoch 23: 736 steps, mean batch loss 3.341240
+[qwen-research] Rotation 2024-01-01 epoch 24: 768 steps, mean batch loss 3.318429
+[qwen-research] Scoring rotation fold 2024-01-01 on 578 dates
+[qwen-research] Computing paired rotation metrics
+[qwen-research] Rotation completed in 150.9s

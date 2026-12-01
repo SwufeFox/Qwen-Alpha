@@ -1,0 +1,49 @@
+{
+  "coverage_sha256": "3d4b25aed8dfff2f0212a15cff1d0ef616b09d48de2037e010509f3755c1496b",
+  "arms": [
+    "numeric",
+    "random_native",
+    "random_global_rms",
+    "random_token_rms",
+    "pretrained_native",
+    "pretrained_global_rms",
+    "pretrained_token_rms"
+  ],
+  "runner_sha256": "85cb75b4f44aa5d3e8cdcbd10930c5d60bfc850191b9e3565b1f67e6d4296b8a",
+  "stage": "market_qwen_pilot",
+  "phase": "validation",
+  "task_id": "market-qwen-pilot-01",
+  "config": {
+    "task_id": "market-qwen-pilot-01",
+    "parent": "market-rotation-02",
+    "parent_experiment_sha256": "e8bce3436b00cace47dcd56548127f46c306426df3ad54ef3d3a0c67710749c2",
+    "model": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "prompts": [
+      "Describe the persistence of asset ranks between the last two five-day periods.",
+      "What fraction of assets gained over the most recent five days?",
+      "What is the dispersion of asset returns over the most recent five days?"
+    ],
+    "training_draws": 8,
+    "training_seed": 1730,
+    "eval_dates_per_fold": 12,
+    "eval_draws": 2,
+    "updates": 16,
+    "seed": 11,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "cpu_threads": 2,
+    "inference_batch_panels": 2
+  },
+  "environment": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.51.3",
+    "cuda": null,
+    "device": "cpu",
+    "gpu": null,
+    "backbone_dtype": "torch.float32"
+  },
+  "code_sha256": "abf6161dc10ddf89e4c6fb406d365908707f0c8406c19274c10fdb277ff9d18b"
+}

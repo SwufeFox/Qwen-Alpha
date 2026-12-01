@@ -128,6 +128,80 @@ def _reconstruction_loss(encoder, decoder, returns, observed, hidden, delta):
     return huber_loss(forecast[hidden], target, delta=delta)
 
 
+def _cs_patch_path(patch_values, valid_assets):
+    import torch
+
+    path = torch.where(valid_assets[:, None, :], patch_values, 0.0).cumsum(dim=1).transpose(1, 2)
+    mask = valid_assets.unsqueeze(-1)
+    count = valid_assets.sum(dim=1, keepdim=True).clamp(min=1).unsqueeze(-1).to(path.dtype)
+    mean = torch.where(mask, path, 0.0).sum(dim=1, keepdim=True) / count
+    centered = torch.where(mask, path - mean, 0.0)
+    var = centered.square().sum(dim=1, keepdim=True) / count
+    return torch.where(mask & (var > 1e-8), centered * torch.rsqrt(var.clamp(min=1e-8)), 0.0)
+
+
+def _patch_distribution_targets(patch_values, valid_assets, n_quantiles: int):
+    import torch
+
+    sums = torch.where(valid_assets[:, None, :], patch_values, 0.0).sum(dim=1)
+    grid = torch.linspace(1.0 / (n_quantiles + 1), n_quantiles / (n_quantiles + 1), n_quantiles,
+                          device=patch_values.device, dtype=patch_values.dtype)
+    rows = []
+    for values, mask in zip(sums, valid_assets, strict=True):
+        observed = values[mask]
+        if observed.numel() < 1:
+            raise ValueError("Use panels with at least one common observed asset for quantile targets")
+        location = observed.mean()
+        centered_quantiles = torch.quantile(observed - location, grid)
+        rows.append(torch.cat((location.unsqueeze(0), 2.0 * centered_quantiles)))
+    return torch.stack(rows, dim=0)
+
+
+def _bottleneck_decoder(cfg, n_quantiles: int = 8):
+    from torch import nn
+
+    dist_dim = n_quantiles + 1
+    return nn.ModuleDict({
+        "quantile_head": nn.Linear(cfg.width, 2 * dist_dim),
+        "anchor_map": nn.Linear(_PATCH, cfg.width, bias=False),
+        "z_mod": nn.Linear(cfg.width, cfg.width, bias=False),
+        "trans_out": nn.Linear(cfg.width, _PATCH, bias=False),
+    })
+
+
+def _bottleneck_reconstruct(encoder, decoder, returns, observed, n_quantiles: int = 8):
+    import torch
+
+    valid = observed & torch.isfinite(returns)
+    common = valid[:, -2 * _PATCH:].all(dim=1)
+    if not common.any(dim=1).all():
+        raise ValueError("Each pretraining window must have at least one asset observed across the last two patches")
+    z = _encode_market(encoder, returns, valid)
+    z_bar = z.mean(dim=1)
+    anchor_cs = _cs_patch_path(returns[:, _EARLIER], common)
+    dist_dim = n_quantiles + 1
+    quantiles = decoder["quantile_head"](z_bar).reshape(z.size(0), 2, dist_dim)
+    query = torch.tanh(decoder["anchor_map"](anchor_cs))
+    modulation = decoder["z_mod"](z_bar).unsqueeze(1)
+    transition = decoder["trans_out"](query * modulation)
+    return z, quantiles, transition, common
+
+
+def _bottleneck_loss(encoder, decoder, returns, observed, *, delta: float, transition_weight: float, n_quantiles: int = 8):
+    import torch
+    from torch.nn.functional import huber_loss, mse_loss
+
+    _, quantiles, transition, common = _bottleneck_reconstruct(encoder, decoder, returns, observed, n_quantiles)
+    q_target = torch.stack((
+        _patch_distribution_targets(returns[:, _EARLIER], common, n_quantiles),
+        _patch_distribution_targets(returns[:, _RECENT], common, n_quantiles),
+    ), dim=1)
+    t_target = _cs_patch_path(returns[:, _RECENT], common)
+    loss_q = huber_loss(quantiles, q_target, delta=delta)
+    loss_t = mse_loss(transition[common], t_target[common])
+    return loss_q + transition_weight * loss_t, float(loss_q.detach()), float(loss_t.detach())
+
+
 def _prepare_rotation(spec: dict, cache: Path, *, cached_only: bool) -> tuple[MarketData, dict]:
     config = spec["price_config"]
     section, split, encoder = config["data"], config["split"], spec["encoder"]

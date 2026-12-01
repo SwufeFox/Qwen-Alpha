@@ -65,3 +65,56 @@ PYTHONPATH=qwen-alpha-starter python -B -m qwen_alpha.research_market_rotation \
 
 监督架构正控制沿用同一覆盖审计与置换，复算入口同时核对配对 MAE 差和跟踪斜率差。[正控制规格](specs/market-rotation-control-01.json) · [正控制报告](market-rotation-control-01/report.json)
 
+
+## 面板编码器的轮动读出复算
+
+第二轮 Colab CPU 批次为 `market-rotation-cpu-03`，回传的自监督编码器保存在该批次本地目录的 `results/market-rotation-02/runs/`。置换增强读出以这两份权重为输入，按原切分评分。每折只在原 64 个读出训练日重算 8 份置换标签，自然样本与置换样本各占一半的总权重，每日权重合计为 1。置换增强读出属于复用开发折上的探索性诊断。[冻结读出规格](specs/market-rotation-probe-01.json) · [原权重清单](market-rotation-02/checkpoint_manifest.json)
+
+在具备 PyTorch CPU 环境时，从仓库根目录运行。重放时给 `--output` 指定新的空路径。
+
+```powershell
+python -B tools/train_rotation_probe.py `
+  --spec experiments/rankic/research/specs/market-rotation-probe-01.json `
+  --cache .colab-downloads/candidate-audit/cache `
+  --checkpoint-root .colab-downloads/research-runtime/market-rotation-cpu-03 `
+  --output .colab-downloads/market-rotation-probe-replay
+```
+
+置换增强在复用开发折上通过原判据。多问题读出需要单独冻结规格并安排算力。现有 Colab GPU 诊断额度剩余 182 秒，上一次固定 Qwen 的真实预测筛查仅预训练臂的两折拟合与推断就用了约 531 秒。下一轮的读出工作量和耗时需单独测量。[置换增强读出报告](market-rotation-probe-01/report.json) · [原资源记录](decisions.md)
+
+### 三题数值读出
+
+同一份编码器权重评估轮动、广度和离散度。岭读出与共享注意力读出均使用原训练期置换增强，训练设置及评价定义见冻结规格。复现时指定新的输出目录。[三题规格](specs/market-multireadout-01.md)
+
+```powershell
+python -B tools/train_market_multireadout.py `
+  --spec experiments/rankic/research/specs/market-multireadout-01.json `
+  --cache .colab-downloads/candidate-audit/cache `
+  --checkpoint-root .colab-downloads/research-runtime/market-rotation-cpu-03 `
+  --output .colab-downloads/market-multireadout-replay
+```
+
+### 冻结 Qwen 三题筛查
+
+机器规格固定问题、抽取日期、更新次数和三个输入尺度条件。本地准备 `torch>=2.7.1,<3`、`transformers==4.51.3` 以及规格中的 Hugging Face revision 后，从仓库根目录运行。`--device cpu` 可复用同一规格；各硬件的耗时与计算精度分别记录。重跑时使用新的输出目录。[筛查规格](specs/market-qwen-pilot-01.md)
+
+```powershell
+python -B tools/train_market_qwen_pilot.py `
+  --spec experiments/rankic/research/specs/market-qwen-pilot-01.json `
+  --cache .colab-downloads/candidate-audit/cache `
+  --checkpoint-root .colab-downloads/research-runtime/market-rotation-cpu-03 `
+  --output .colab-downloads/market-qwen-pilot-replay --device cpu
+```
+
+
+### 完整开发期冻结 Qwen 三题读出（Colab T4，待运行）
+
+已准备 [准备规格](specs/prepare-market-qwen-t4-01.json) 与 [读出规格](specs/market-qwen-readout-01.json)（说明见 [market-qwen-readout-01.md](specs/market-qwen-readout-01.md)），代码已打入 `Qwen_Alpha_Colab.ipynb`，回传后的离线复算入口已写入 `tools/verify_research_results.py`。下一次执行时使用新批次 ID（如 `market-qwen-t4-02`）从仓库根目录运行：
+
+```powershell
+$env:QWEN_COLAB_USE_PROXY = '1'
+python -B tools/colab/run_qwen_alpha_research.py submit market-qwen-t4-02 experiments/rankic/research/specs/prepare-market-qwen-t4-01.json
+Start-Sleep -Milliseconds 200
+python -B tools/colab/run_qwen_alpha_research.py submit market-qwen-t4-02 experiments/rankic/research/specs/market-qwen-readout-01.json
+python -m uv run --offline --no-project --with "google-colab-cli==0.8.0" --with PySocks --with python-socks python -u -B tools/colab/run_qwen_alpha_research.py serve market-qwen-t4-02 --accelerator T4 --seconds 4800 --idle-seconds 30 --market-encoder-parent market-rotation-02
+```
