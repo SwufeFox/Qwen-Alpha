@@ -8,6 +8,7 @@ Qwen-Alpha 检验冻结 Qwen 能否在数值模型之外改善日频加密资产
 |---|---|---|
 | 开发期，931 日 | 冻结预训练 Qwen 对比随机骨干、数值 Transformer 与因子历史中位数 | 预训练臂相对中位数的 MAE 改善为 −0.03%，95% 配对区间跨零。[真实五日筛查](experiments/rankic/research/future-qwen-screen-02/report.json) |
 | 开发期，931 日 | 价格资产配对，以及加入 WorldQuant 101 与 Qlib 公开 Alpha 的配对 | 价格配对的 MAE 比中位数高 5.03%。加入公开 Alpha 后，MAE 比价格配对再高 13.48%。[资产配对报告](experiments/rankic/research/future-asset-pairs-01/report.json) |
+| 开发期，931 日 | 广义美元指数周变动加入价格岭回归 | MAE 相对价格模型降低 0.21%，95% 配对区间跨零。两折 MAE 均高于历史中位数。[H.10 报告](experiments/rankic/research/h10-dollar-regime-01/report.json) · [覆盖审计](experiments/rankic/research/h10-dollar-regime-01-audit/coverage_audit.json) |
 | 前向复验，475 日 | 上下文配对排序对比训练期因子中位数 | Top-3 实现 RankIC 由 0.12238 降至 0.11795，配对差为 −0.00443，95% 区间 [−0.01848, +0.01210]。[前向报告](experiments/rankic/forward-confirmation/validation/report.json) |
 
 因子训练期中位数是当前工程基线。开发期结果使用已查看的日期，结论适用于各报告固定的样本与模型。前向复验已完成单次开启，输入与覆盖范围由锁定协议和覆盖审计记录。[锁定协议](experiments/rankic/forward-confirmation/holdout_lock.json) · [覆盖审计](experiments/rankic/forward-confirmation/coverage_audit.json) · [访问日志](experiments/rankic/forward-confirmation/validation/holdout_access.jsonl)
@@ -35,8 +36,3 @@ Coin Metrics 快照价格来源及许可证见各运行的数据清单。[PriceU
 - [v0.1 初始交付快照](reference/starter-v0.1/)
 
 已归档的开发结果可从仓库根目录用 `python -B tools/verify_research_results.py` 复算。安装、回执和 Colab 会话恢复步骤见 [复算与恢复](experiments/rankic/research/next_actions.md)。
-
-## 下一步实验
-
-下一轮先核对美联储 H.10 历史周报的时点覆盖，再比较广义美元指数周变动对价格模型的增量。[实验设计草案](experiments/rankic/research/specs/h10-dollar-regime-01.md)
-

@@ -10,10 +10,10 @@
 python -B tools/verify_research_results.py
 ```
 
-最近的 [资产配对研究](future-asset-pairs-01/report.json) 已完成，两类门槛均未通过。CPU 会话已释放。确认本地控制端记录可用时，可查阅该批次的 [回执](future-asset-pairs-01/receipt.json) 和状态。
+最近的 H.10 实验已完成。研究结果及回传文件指纹见归档。控制端记录可用时，可查询本地批次状态。[H.10 报告](h10-dollar-regime-01/report.json) · [回执](h10-dollar-regime-01/receipt.json)
 
 ```bash
-python -B tools/colab/run_qwen_alpha_research.py status future-asset-pairs-cpu-01
+python -B tools/colab/run_qwen_alpha_research.py status h10-dollar-cpu-01
 ```
 
 ## 启动与恢复批次
@@ -37,7 +37,16 @@ python -B tools/colab/run_qwen_alpha_research.py stop "$QWEN_BATCH"
 
 前向复验用现有归档复核。新的确认期需要独立日期、覆盖审计和新的冻结锁。[前向报告](../forward-confirmation/validation/report.json) · [访问日志](../forward-confirmation/validation/holdout_access.jsonl)
 
-## 下一轮的数据审计
+## H.10 数据审计
 
-按草案核对 H.10 原始周报、发布时间与两折共同覆盖。覆盖达标后，再锁定输入清单和可执行规格。[H.10 增量实验设计](specs/h10-dollar-regime-01.md)
+两折的 H.10 共同覆盖已通过。原件缓存位于 `.colab-downloads/h10-dollar-regime-01/source/`，可从仓库根目录重放归档的审计。价格缓存路径指向已固定的 Coin Metrics 快照。[源文件指纹](h10-dollar-regime-01-audit/h10_source_manifest.json) · [覆盖审计](h10-dollar-regime-01-audit/coverage_audit.json) · [冻结规格](specs/h10-dollar-regime-01.json)
+
+```bash
+python -B tools/audit_h10_dollar.py \
+  --source-cache .colab-downloads/h10-dollar-regime-01/source \
+  --price-cache .colab-downloads/candidate-audit/cache \
+  --output experiments/rankic/research/h10-dollar-regime-01-audit \
+  --spec experiments/rankic/research/specs/h10-dollar-regime-01.json
+```
+
 

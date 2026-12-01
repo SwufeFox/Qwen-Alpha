@@ -1,0 +1,67 @@
+{
+  "stage": "h10_dollar_regime",
+  "spec_sha256": "2ce5b59e8dd3eabb0c1a5f650f48f17dda2a523bbf458fe077b1b0a6c9b79925",
+  "started": 1796110552.9569623,
+  "status": "complete",
+  "files": [
+    {
+      "name": "checkpoint_manifest.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "coverage_audit.json",
+      "bytes": 214065,
+      "sha256": "9bb90c3da9a24a73fd3f8a9601f457f47e0d54bfd3179cedbe75757d783f74b4"
+    },
+    {
+      "name": "daily_features.csv",
+      "bytes": 146509,
+      "sha256": "19d854f659bfb09d3b840c1faa07bee4774630ef873c70e66f91177c413a53f3"
+    },
+    {
+      "name": "data_manifest.json",
+      "bytes": 20778,
+      "sha256": "d88d5ce8a38f3670a2de569bf5bb0d959c57c1f1f6131ec4f5b2522a1abbcdc7"
+    },
+    {
+      "name": "experiment.json",
+      "bytes": 2558,
+      "sha256": "2800624582591290924d587575bc32a3d4048859b8ca3e5f791f33dd30142c80"
+    },
+    {
+      "name": "fit_details.json",
+      "bytes": 4502,
+      "sha256": "fa2a37cd57b7cb0358193b43c736dae3e50f1e81440a7bb2f8948a20c1528e42"
+    },
+    {
+      "name": "predictions.csv",
+      "bytes": 2318512,
+      "sha256": "80d10c7f478db0bedbbba19c2ce00743e7998a31b5792acdab6bd0c77628a99a"
+    },
+    {
+      "name": "report.json",
+      "bytes": 31056,
+      "sha256": "2149db5677400798bfb431f2aac0319507e949924adce8a9a75458f543ecab31"
+    },
+    {
+      "name": "spec.json",
+      "bytes": 38356,
+      "sha256": "2ce5b59e8dd3eabb0c1a5f650f48f17dda2a523bbf458fe077b1b0a6c9b79925"
+    },
+    {
+      "name": "task_log.txt",
+      "bytes": 146,
+      "sha256": "dc10fd3e7da9029567ef0238e5d019e5b5d08457e3b8de628a2b157cdabdc39e"
+    },
+    {
+      "name": "training_labels.csv",
+      "bytes": 294998,
+      "sha256": "6c682e409221dfb60efb324164b42b4015273b6755b183524cfac45b078b4db2"
+    }
+  ],
+  "checkpoint_count": 0,
+  "exit_code": 0,
+  "finished": 1796110560.972785,
+  "batch": "h10-dollar-cpu-01"
+}

@@ -1,0 +1,3309 @@
+{
+  "schema_version": 1,
+  "series": "DTWEXBGS",
+  "calendar": {
+    "url": "https://www.federalreserve.gov/releases/h10/releaseDates.json",
+    "sha256": "bde217be514177552abfb97204f29b116190bbee92201fbd6c33ad12b7e6be20",
+    "start": "2021-12-13",
+    "stop_exclusive": "2025-08-01"
+  },
+  "pages": [
+    {
+      "archive_date": "2021-12-13",
+      "published": "2021-12-13",
+      "last_update": "2021-12-13",
+      "available_at_utc": "2021-12-14T05:00:00",
+      "week_start": "2021-12-06",
+      "observations": {
+        "2021-12-06": "116.5733",
+        "2021-12-07": "116.2761",
+        "2021-12-08": "115.8633",
+        "2021-12-09": "116.1994",
+        "2021-12-10": "115.9847"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20211213/",
+      "sha256": "f96ffd54205f4ee83645523d59e2c7f96e558476979edf6f60719f931dd5761b",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2021-12-20",
+      "published": "2021-12-20",
+      "last_update": "2021-12-20",
+      "available_at_utc": "2021-12-21T05:00:00",
+      "week_start": "2021-12-13",
+      "observations": {
+        "2021-12-13": "116.2630",
+        "2021-12-14": "116.6665",
+        "2021-12-15": "116.8498",
+        "2021-12-16": "116.1280",
+        "2021-12-17": "116.2114"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20211220/",
+      "sha256": "c7a144281dc14b4e462d38c26c2386c614bd71d6ec62a784010efe2481c71b59",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2021-12-27",
+      "published": "2021-12-27",
+      "last_update": "2021-12-27",
+      "available_at_utc": "2021-12-28T05:00:00",
+      "week_start": "2021-12-20",
+      "observations": {
+        "2021-12-20": "116.4291",
+        "2021-12-21": "116.5379",
+        "2021-12-22": "116.1662",
+        "2021-12-23": "115.9533"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20211227/",
+      "sha256": "9332a333fd88f1c5df748b3b144624945bb44f513e0dd6866100bcf9a50b2b54",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-01-03",
+      "published": "2022-01-03",
+      "last_update": "2022-01-03",
+      "available_at_utc": "2022-01-04T05:00:00",
+      "week_start": "2021-12-27",
+      "observations": {
+        "2021-12-27": "115.4964",
+        "2021-12-28": "115.4497",
+        "2021-12-29": "115.3964",
+        "2021-12-30": "115.3163"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220103/",
+      "sha256": "c15a462ff33a4087b3ea4431ed863b8211564ecf5ab2ca0bac13901db51d0585",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-01-10",
+      "published": "2022-01-10",
+      "last_update": "2022-01-10",
+      "available_at_utc": "2022-01-11T05:00:00",
+      "week_start": "2022-01-03",
+      "observations": {
+        "2022-01-03": "115.4344",
+        "2022-01-04": "115.3509",
+        "2022-01-05": "115.1831",
+        "2022-01-06": "115.4510",
+        "2022-01-07": "115.0949"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220110/",
+      "sha256": "62ed8d93deab34bc5af3827dee15fddee51cc777c6ba2b272b94b296fbf6ed5e",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-01-18",
+      "published": "2022-01-18",
+      "last_update": "2022-01-18",
+      "available_at_utc": "2022-01-19T05:00:00",
+      "week_start": "2022-01-10",
+      "observations": {
+        "2022-01-10": "115.2634",
+        "2022-01-11": "114.8890",
+        "2022-01-12": "114.4078",
+        "2022-01-13": "114.2313",
+        "2022-01-14": "114.4295"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220118/",
+      "sha256": "bf75a6891ceff00ae42046df196c67d1d70d32e3bc5d291ad1036af6a8c38d0d",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-01-24",
+      "published": "2022-01-24",
+      "last_update": "2022-01-24",
+      "available_at_utc": "2022-01-25T05:00:00",
+      "week_start": "2022-01-17",
+      "observations": {
+        "2022-01-18": "114.7828",
+        "2022-01-19": "114.6541",
+        "2022-01-20": "114.5125",
+        "2022-01-21": "114.6534"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220124/",
+      "sha256": "b9c73ba4f17cf8983d5e66393e2ba5e4678d6b2c06f790e6277d8aefb9a31588",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-01-31",
+      "published": "2022-01-31",
+      "last_update": "2022-01-31",
+      "available_at_utc": "2022-02-01T05:00:00",
+      "week_start": "2022-01-24",
+      "observations": {
+        "2022-01-24": "115.2276",
+        "2022-01-25": "115.1907",
+        "2022-01-26": "115.1264",
+        "2022-01-27": "116.0127",
+        "2022-01-28": "116.0637"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220131/",
+      "sha256": "276e80467bbf18281ba257dd6ba7dc43d4da36e35581369c722f4479e3d2b19e",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-02-07",
+      "published": "2022-02-07",
+      "last_update": "2022-02-07",
+      "available_at_utc": "2022-02-08T05:00:00",
+      "week_start": "2022-01-31",
+      "observations": {
+        "2022-01-31": "115.6110",
+        "2022-02-01": "115.4098",
+        "2022-02-02": "115.1917",
+        "2022-02-03": "114.9501",
+        "2022-02-04": "115.1732"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220207/",
+      "sha256": "80c047cdc93bc9d503be5dc70506f6ee8fbf87c4616ddb32ed981c285944d190",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-02-14",
+      "published": "2022-02-14",
+      "last_update": "2022-02-14",
+      "available_at_utc": "2022-02-15T05:00:00",
+      "week_start": "2022-02-07",
+      "observations": {
+        "2022-02-07": "115.0495",
+        "2022-02-08": "115.1317",
+        "2022-02-09": "114.8719",
+        "2022-02-10": "114.6087",
+        "2022-02-11": "114.8964"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220214/",
+      "sha256": "c39e64e954262fa8da7665181aa6a5cdcbefc0a2ec4510a2a44d27475e1888ce",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-02-22",
+      "published": "2022-02-22",
+      "last_update": "2022-02-22",
+      "available_at_utc": "2022-02-23T05:00:00",
+      "week_start": "2022-02-14",
+      "observations": {
+        "2022-02-14": "115.2428",
+        "2022-02-15": "114.9784",
+        "2022-02-16": "114.7394",
+        "2022-02-17": "114.7266",
+        "2022-02-18": "114.8487"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220222/",
+      "sha256": "b1fff5514ea1470de0c9b39688edd7bc4acf8f3fdcbbb75a8ff0d672d7fcd9c9",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-02-28",
+      "published": "2022-02-28",
+      "last_update": "2022-02-28",
+      "available_at_utc": "2022-03-01T05:00:00",
+      "week_start": "2022-02-21",
+      "observations": {
+        "2022-02-22": "114.7578",
+        "2022-02-23": "114.7290",
+        "2022-02-24": "115.9870",
+        "2022-02-25": "115.3149"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220228/",
+      "sha256": "eb4c5c4425e56c608f55dc9fc9e611c61959a11356d9be211cc03cf790ec6ae2",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-03-07",
+      "published": "2022-03-07",
+      "last_update": "2022-03-07",
+      "available_at_utc": "2022-03-08T05:00:00",
+      "week_start": "2022-02-28",
+      "observations": {
+        "2022-02-28": "115.3130",
+        "2022-03-01": "115.8932",
+        "2022-03-02": "115.8498",
+        "2022-03-03": "116.0419",
+        "2022-03-04": "116.7313"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220307/",
+      "sha256": "7a1dd393da2e50cf31d24b8c2ceef93769e38b78f8c2af4830b689c08d9afbb7",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-03-14",
+      "published": "2022-03-14",
+      "last_update": "2022-03-14",
+      "available_at_utc": "2022-03-15T04:00:00",
+      "week_start": "2022-03-07",
+      "observations": {
+        "2022-03-07": "117.4421",
+        "2022-03-08": "117.6898",
+        "2022-03-09": "116.7160",
+        "2022-03-10": "116.8566",
+        "2022-03-11": "117.1415"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220314/",
+      "sha256": "266d6fac11dcf377ee9c64c3493847433af76464f9afd1aa7fb3776f8d52d768",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-03-21",
+      "published": "2022-03-21",
+      "last_update": "2022-03-21",
+      "available_at_utc": "2022-03-22T04:00:00",
+      "week_start": "2022-03-14",
+      "observations": {
+        "2022-03-14": "117.2681",
+        "2022-03-15": "117.3366",
+        "2022-03-16": "116.9088",
+        "2022-03-17": "116.1617",
+        "2022-03-18": "116.2705"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220321/",
+      "sha256": "8e7e54b9a4955458b5387e5c32aba637cb68ca694c48fe8bcaa001421735da28",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-03-28",
+      "published": "2022-03-28",
+      "last_update": "2022-03-28",
+      "available_at_utc": "2022-03-29T04:00:00",
+      "week_start": "2022-03-21",
+      "observations": {
+        "2022-03-21": "116.0795",
+        "2022-03-22": "116.2307",
+        "2022-03-23": "116.1466",
+        "2022-03-24": "116.1156",
+        "2022-03-25": "115.9580"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220328/",
+      "sha256": "1e90211a01522a6a5d2ebf429a886da8b9852dc89be36628947448f89bf63a40",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-04-04",
+      "published": "2022-04-04",
+      "last_update": "2022-04-04",
+      "available_at_utc": "2022-04-05T04:00:00",
+      "week_start": "2022-03-28",
+      "observations": {
+        "2022-03-28": "116.3440",
+        "2022-03-29": "115.7168",
+        "2022-03-30": "115.2245",
+        "2022-03-31": "115.3456",
+        "2022-04-01": "115.6251"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220404/",
+      "sha256": "1a3cf885184c80e47f2cc8fa09debec6053949075847820940eb564aa739cdc1",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-04-11",
+      "published": "2022-04-11",
+      "last_update": "2022-04-11",
+      "available_at_utc": "2022-04-12T04:00:00",
+      "week_start": "2022-04-04",
+      "observations": {
+        "2022-04-04": "115.5679",
+        "2022-04-05": "115.8748",
+        "2022-04-06": "116.1355",
+        "2022-04-07": "116.4626",
+        "2022-04-08": "116.5353"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220411/",
+      "sha256": "af5ea9bd8f0878fc63b29ec415de1f1169882640042d3581aff55f6470e2239e",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-04-18",
+      "published": "2022-04-18",
+      "last_update": "2022-04-18",
+      "available_at_utc": "2022-04-19T04:00:00",
+      "week_start": "2022-04-11",
+      "observations": {
+        "2022-04-11": "116.6790",
+        "2022-04-12": "116.5305",
+        "2022-04-13": "116.4239",
+        "2022-04-14": "116.8916",
+        "2022-04-15": "116.8441"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220418/",
+      "sha256": "ee3862a337476cba729a4ba156eb83121f765c7e12de97a2eb539e2b142e1e7a",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-04-25",
+      "published": "2022-04-25",
+      "last_update": "2022-04-25",
+      "available_at_utc": "2022-04-26T04:00:00",
+      "week_start": "2022-04-18",
+      "observations": {
+        "2022-04-18": "116.9885",
+        "2022-04-19": "117.2858",
+        "2022-04-20": "116.8998",
+        "2022-04-21": "117.3118",
+        "2022-04-22": "118.1736"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220425/",
+      "sha256": "fa4db78c191f7b0244c293648cd173ed3e59337e7832d513c68e8954b4e3bdd4",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-05-02",
+      "published": "2022-05-02",
+      "last_update": "2022-05-02",
+      "available_at_utc": "2022-05-03T04:00:00",
+      "week_start": "2022-04-25",
+      "observations": {
+        "2022-04-25": "118.7683",
+        "2022-04-26": "119.0919",
+        "2022-04-27": "119.6006",
+        "2022-04-28": "120.2144",
+        "2022-04-29": "119.6421"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220502/",
+      "sha256": "a36b1c4cabeab24873cb8772384b75ca131aa8e7472126e9672176f04c906a13",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-05-09",
+      "published": "2022-05-09",
+      "last_update": "2022-05-09",
+      "available_at_utc": "2022-05-10T04:00:00",
+      "week_start": "2022-05-02",
+      "observations": {
+        "2022-05-02": "120.0229",
+        "2022-05-03": "119.8435",
+        "2022-05-04": "119.6936",
+        "2022-05-05": "120.1389",
+        "2022-05-06": "120.0159"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220509/",
+      "sha256": "3198d922226739bd5e2235af47f7e4baa5f8051337d1ad9e66418e7f97f5ca0f",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-05-16",
+      "published": "2022-05-16",
+      "last_update": "2022-05-16",
+      "available_at_utc": "2022-05-17T04:00:00",
+      "week_start": "2022-05-09",
+      "observations": {
+        "2022-05-09": "120.6525",
+        "2022-05-10": "120.9284",
+        "2022-05-11": "120.5382",
+        "2022-05-12": "121.4119",
+        "2022-05-13": "120.9998"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220516/",
+      "sha256": "aaaf8ccf0371ceab5c47bb5339b44078e8811f7534b31b303ea3bd71967a354b",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-05-23",
+      "published": "2022-05-23",
+      "last_update": "2022-05-23",
+      "available_at_utc": "2022-05-24T04:00:00",
+      "week_start": "2022-05-16",
+      "observations": {
+        "2022-05-16": "120.8458",
+        "2022-05-17": "120.0502",
+        "2022-05-18": "120.1800",
+        "2022-05-19": "119.5620",
+        "2022-05-20": "119.5020"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220523/",
+      "sha256": "59f223e9a0a9a8f2f09a47c105fc56a5ad3c0d1bc1dd33773a42a55ddf14624b",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-05-31",
+      "published": "2022-05-31",
+      "last_update": "2022-05-31",
+      "available_at_utc": "2022-06-01T04:00:00",
+      "week_start": "2022-05-23",
+      "observations": {
+        "2022-05-23": "118.8381",
+        "2022-05-24": "118.7258",
+        "2022-05-25": "119.0878",
+        "2022-05-26": "118.9273",
+        "2022-05-27": "118.4545"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220531/",
+      "sha256": "f76c48b40ec2f23fd911390caba3a21baa4301791bd55a9b1c795c0ba44dc954",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-06-06",
+      "published": "2022-06-06",
+      "last_update": "2022-06-06",
+      "available_at_utc": "2022-06-07T04:00:00",
+      "week_start": "2022-05-30",
+      "observations": {
+        "2022-05-31": "118.2429",
+        "2022-06-01": "118.8763",
+        "2022-06-02": "118.2531",
+        "2022-06-03": "118.4066"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220606/",
+      "sha256": "859e75551e731be435bea86ae2c445f634f280fcbc4eddea644649dd6bb113bc",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-06-13",
+      "published": "2022-06-13",
+      "last_update": "2022-06-13",
+      "available_at_utc": "2022-06-14T04:00:00",
+      "week_start": "2022-06-06",
+      "observations": {
+        "2022-06-06": "118.4867",
+        "2022-06-07": "118.6308",
+        "2022-06-08": "118.6011",
+        "2022-06-09": "119.1061",
+        "2022-06-10": "120.1624"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220613/",
+      "sha256": "b6a18db97fd24bc9e9676d012185a5fc83711da9f101e45b67c87c0a67bf5b45",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-06-21",
+      "published": "2022-06-21",
+      "last_update": "2022-06-21",
+      "available_at_utc": "2022-06-22T04:00:00",
+      "week_start": "2022-06-13",
+      "observations": {
+        "2022-06-13": "121.2877",
+        "2022-06-14": "121.7973",
+        "2022-06-15": "121.7546",
+        "2022-06-16": "120.7654",
+        "2022-06-17": "121.3486"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220621/",
+      "sha256": "a38bfe6d10a9774ec0cfebe933fe56ad14d6faf0cacc4052f25908002513d307",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-06-27",
+      "published": "2022-06-27",
+      "last_update": "2022-06-27",
+      "available_at_utc": "2022-06-28T04:00:00",
+      "week_start": "2022-06-20",
+      "observations": {
+        "2022-06-21": "120.7491",
+        "2022-06-22": "120.6333",
+        "2022-06-23": "120.8609",
+        "2022-06-24": "120.5844"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220627/",
+      "sha256": "39125cf08c65aa11c0b6d30b0309682228a9e195ca98e08ec9686b83f61c171c",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-07-05",
+      "published": "2022-07-05",
+      "last_update": "2022-07-05",
+      "available_at_utc": "2022-07-06T04:00:00",
+      "week_start": "2022-06-27",
+      "observations": {
+        "2022-06-27": "120.2774",
+        "2022-06-28": "120.7207",
+        "2022-06-29": "121.0481",
+        "2022-06-30": "121.0540",
+        "2022-07-01": "121.5779"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220705/",
+      "sha256": "e5bf5e594de63b7278f8a8bf3f1043da94cc240d5996cb77d9c532e3e497eb46",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-07-11",
+      "published": "2022-07-11",
+      "last_update": "2022-07-11",
+      "available_at_utc": "2022-07-12T04:00:00",
+      "week_start": "2022-07-04",
+      "observations": {
+        "2022-07-05": "122.6990",
+        "2022-07-06": "123.0661",
+        "2022-07-07": "122.8011",
+        "2022-07-08": "122.5503"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220711/",
+      "sha256": "6a37b44cdc07ee21b17de0c62f710bb1eb9b641bd2030b6619b93e873ae79c55",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-07-18",
+      "published": "2022-07-18",
+      "last_update": "2022-07-18",
+      "available_at_utc": "2022-07-19T04:00:00",
+      "week_start": "2022-07-11",
+      "observations": {
+        "2022-07-11": "123.3678",
+        "2022-07-12": "123.4954",
+        "2022-07-13": "123.3349",
+        "2022-07-14": "124.1127",
+        "2022-07-15": "123.5454"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220718/",
+      "sha256": "2f84f9626e2b043d98a859e6a7c3cc606381b14bb98857e1c692732b72d090a1",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-07-25",
+      "published": "2022-07-25",
+      "last_update": "2022-07-25",
+      "available_at_utc": "2022-07-26T04:00:00",
+      "week_start": "2022-07-18",
+      "observations": {
+        "2022-07-18": "122.8542",
+        "2022-07-19": "122.5571",
+        "2022-07-20": "122.6759",
+        "2022-07-21": "122.9741",
+        "2022-07-22": "122.5116"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220725/",
+      "sha256": "1abd8f427de404164bf51441b81e9103977b3f9fda05c304779269f98dd0f6ba",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-08-01",
+      "published": "2022-08-01",
+      "last_update": "2022-08-01",
+      "available_at_utc": "2022-08-02T04:00:00",
+      "week_start": "2022-07-25",
+      "observations": {
+        "2022-07-25": "122.5253",
+        "2022-07-26": "122.8323",
+        "2022-07-27": "122.8940",
+        "2022-07-28": "122.1894",
+        "2022-07-29": "121.8526"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220801/",
+      "sha256": "72b8798e352778dafaaeab18506b28a7312ab10adc1435b4050e9368c037ad97",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-08-08",
+      "published": "2022-08-08",
+      "last_update": "2022-08-08",
+      "available_at_utc": "2022-08-09T04:00:00",
+      "week_start": "2022-08-01",
+      "observations": {
+        "2022-08-01": "121.5001",
+        "2022-08-02": "122.0121",
+        "2022-08-03": "122.4589",
+        "2022-08-04": "121.9160",
+        "2022-08-05": "122.4107"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220808/",
+      "sha256": "56b5807aeb2196063859f8bb786b8d73a8440dc2be7ffe0860531f028c68f6fc",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-08-15",
+      "published": "2022-08-15",
+      "last_update": "2022-08-15",
+      "available_at_utc": "2022-08-16T04:00:00",
+      "week_start": "2022-08-08",
+      "observations": {
+        "2022-08-08": "121.9674",
+        "2022-08-09": "121.9555",
+        "2022-08-10": "120.8527",
+        "2022-08-11": "120.8212",
+        "2022-08-12": "121.1306"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220815/",
+      "sha256": "9e54bad938259a493c7f54d7ca56f11ce6d6b9525c0b494e8096e0c54ff61028",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-08-22",
+      "published": "2022-08-22",
+      "last_update": "2022-08-22",
+      "available_at_utc": "2022-08-23T04:00:00",
+      "week_start": "2022-08-15",
+      "observations": {
+        "2022-08-15": "121.5445",
+        "2022-08-16": "121.8022",
+        "2022-08-17": "122.1803",
+        "2022-08-18": "122.4603",
+        "2022-08-19": "123.1541"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220822/",
+      "sha256": "46b869d72f08055c7af3881e77e3695eaacb87f94bb82d48e11a18a54c8a2b54",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-08-29",
+      "published": "2022-08-29",
+      "last_update": "2022-08-29",
+      "available_at_utc": "2022-08-30T04:00:00",
+      "week_start": "2022-08-22",
+      "observations": {
+        "2022-08-22": "123.7166",
+        "2022-08-23": "123.1720",
+        "2022-08-24": "123.2385",
+        "2022-08-25": "123.1836",
+        "2022-08-26": "123.2019"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220829/",
+      "sha256": "77fcb31e7a601d0dbfa4e6f82b0f778c904f8b03da83f113eb8074e574fc3060",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-09-06",
+      "published": "2022-09-06",
+      "last_update": "2022-09-06",
+      "available_at_utc": "2022-09-07T04:00:00",
+      "week_start": "2022-08-29",
+      "observations": {
+        "2022-08-29": "123.6185",
+        "2022-08-30": "123.8334",
+        "2022-08-31": "123.6748",
+        "2022-09-01": "124.5364",
+        "2022-09-02": "123.9261"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220906/",
+      "sha256": "50761b4d5449f65ce8f4b747db3aea79d29d3e006d144d7f2bbfd3ef6b07c8ed",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-09-12",
+      "published": "2022-09-12",
+      "last_update": "2022-09-12",
+      "available_at_utc": "2022-09-13T04:00:00",
+      "week_start": "2022-09-05",
+      "observations": {
+        "2022-09-06": "124.9312",
+        "2022-09-07": "125.0185",
+        "2022-09-08": "124.7560",
+        "2022-09-09": "123.9551"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220912/",
+      "sha256": "f41cc8aa5286e98ab4ea0e1d1ff28aecbc2869eacd8a239ebd1d373ec85ca305",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-09-19",
+      "published": "2022-09-19",
+      "last_update": "2022-09-19",
+      "available_at_utc": "2022-09-20T04:00:00",
+      "week_start": "2022-09-12",
+      "observations": {
+        "2022-09-12": "123.5084",
+        "2022-09-13": "124.5838",
+        "2022-09-14": "124.6123",
+        "2022-09-15": "125.0439",
+        "2022-09-16": "125.0338"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220919/",
+      "sha256": "6b2909a9c1920902f4b1711a0bca3dc5691be24b314c5d4681fa8041c73bb8d0",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-09-26",
+      "published": "2022-09-26",
+      "last_update": "2022-09-26",
+      "available_at_utc": "2022-09-27T04:00:00",
+      "week_start": "2022-09-19",
+      "observations": {
+        "2022-09-19": "125.1740",
+        "2022-09-20": "125.2921",
+        "2022-09-21": "125.9083",
+        "2022-09-22": "126.3149",
+        "2022-09-23": "127.4232"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20220926/",
+      "sha256": "96e0a7ec9cc2bfd004d00d05341808c117a55f905628526ccd62a79a333863d7",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-10-03",
+      "published": "2022-10-03",
+      "last_update": "2022-10-03",
+      "available_at_utc": "2022-10-04T04:00:00",
+      "week_start": "2022-09-26",
+      "observations": {
+        "2022-09-26": "128.5773",
+        "2022-09-27": "128.5800",
+        "2022-09-28": "128.2291",
+        "2022-09-29": "127.6627",
+        "2022-09-30": "127.6413"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221003/",
+      "sha256": "513561bf1d8a8b16afcd7ebaafcba4fdde81120cf341a5aa3b1615b81de0cbd8",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-10-11",
+      "published": "2022-10-11",
+      "last_update": "2022-10-11",
+      "available_at_utc": "2022-10-12T04:00:00",
+      "week_start": "2022-10-03",
+      "observations": {
+        "2022-10-03": "127.6413",
+        "2022-10-04": "127.6413",
+        "2022-10-05": "127.0138",
+        "2022-10-06": "127.3968",
+        "2022-10-07": "127.4628"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221011/",
+      "sha256": "9acdf68580caa953d1692a7bb035a233d36497331e61a73cd52a4583c965a713",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-10-17",
+      "published": "2022-10-17",
+      "last_update": "2022-10-17",
+      "available_at_utc": "2022-10-18T04:00:00",
+      "week_start": "2022-10-10",
+      "observations": {
+        "2022-10-11": "127.8368",
+        "2022-10-12": "128.3203",
+        "2022-10-13": "127.9007",
+        "2022-10-14": "128.4973"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221017/",
+      "sha256": "375ad4a68e671c2847afed81fdee5006b07893d6ea97fc91c45dd7c1659c7649",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-10-24",
+      "published": "2022-10-24",
+      "last_update": "2022-10-24",
+      "available_at_utc": "2022-10-25T04:00:00",
+      "week_start": "2022-10-17",
+      "observations": {
+        "2022-10-17": "127.8162",
+        "2022-10-18": "128.0829",
+        "2022-10-19": "128.5655",
+        "2022-10-20": "128.1747",
+        "2022-10-21": "127.8337"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221024/",
+      "sha256": "470f64cb52f1921bc4038e19c8aafaddaae15fecbc7eab1456cb9fccbad165a7",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-10-31",
+      "published": "2022-10-31",
+      "last_update": "2022-10-31",
+      "available_at_utc": "2022-11-01T04:00:00",
+      "week_start": "2022-10-24",
+      "observations": {
+        "2022-10-24": "128.1976",
+        "2022-10-25": "127.5509",
+        "2022-10-26": "126.6202",
+        "2022-10-27": "126.8694",
+        "2022-10-28": "127.3892"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221031/",
+      "sha256": "1417195d772bc1c0b0cac799d1e7bdc2afb3fb497c63e584230f3a97ca3e3c11",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-11-07",
+      "published": "2022-11-07",
+      "last_update": "2022-11-07",
+      "available_at_utc": "2022-11-08T05:00:00",
+      "week_start": "2022-10-31",
+      "observations": {
+        "2022-10-31": "127.8126",
+        "2022-11-01": "127.5861",
+        "2022-11-02": "127.4997",
+        "2022-11-03": "128.3657",
+        "2022-11-04": "127.3506"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221107/",
+      "sha256": "6e92cc458209e32217d287a9731425874d5230bbd3bd0e42bf01e594b94072e8",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-11-14",
+      "published": "2022-11-14",
+      "last_update": "2022-11-14",
+      "available_at_utc": "2022-11-15T05:00:00",
+      "week_start": "2022-11-07",
+      "observations": {
+        "2022-11-07": "126.4947",
+        "2022-11-08": "125.8360",
+        "2022-11-09": "126.1910",
+        "2022-11-10": "124.8818"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221114/",
+      "sha256": "7f5e85b9034740a43dafdaed4f9d28e7d29c83713374ddc6ae5e6205c0abd7bc",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-11-21",
+      "published": "2022-11-21",
+      "last_update": "2022-11-21",
+      "available_at_utc": "2022-11-22T05:00:00",
+      "week_start": "2022-11-14",
+      "observations": {
+        "2022-11-14": "123.5788",
+        "2022-11-15": "123.1759",
+        "2022-11-16": "123.4178",
+        "2022-11-17": "124.1229",
+        "2022-11-18": "123.9828"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221121/",
+      "sha256": "717a3bce527287afb7429c4c580df61077c978705f4cc5db7d0f1819df199c3b",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-11-28",
+      "published": "2022-11-28",
+      "last_update": "2022-11-28",
+      "available_at_utc": "2022-11-29T05:00:00",
+      "week_start": "2022-11-21",
+      "observations": {
+        "2022-11-21": "124.8448",
+        "2022-11-22": "124.3777",
+        "2022-11-23": "123.8988",
+        "2022-11-25": "123.4863"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221128/",
+      "sha256": "cfd1eca84042a7e67596de39c11f8637b5aa319af0643d9b39b3f0228384fc19",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-12-05",
+      "published": "2022-12-05",
+      "last_update": "2022-12-05",
+      "available_at_utc": "2022-12-06T05:00:00",
+      "week_start": "2022-11-28",
+      "observations": {
+        "2022-11-28": "123.7593",
+        "2022-11-29": "123.8068",
+        "2022-11-30": "123.6502",
+        "2022-12-01": "122.1324",
+        "2022-12-02": "122.1251"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221205/",
+      "sha256": "54402cbaccf5b328d7ffc8dc7abad1372bc2ed678ee4011e0b964e81370724b1",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-12-12",
+      "published": "2022-12-12",
+      "last_update": "2022-12-12",
+      "available_at_utc": "2022-12-13T05:00:00",
+      "week_start": "2022-12-05",
+      "observations": {
+        "2022-12-05": "122.7270",
+        "2022-12-06": "123.1031",
+        "2022-12-07": "122.8464",
+        "2022-12-08": "122.5098",
+        "2022-12-09": "122.5047"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221212/",
+      "sha256": "0adebe80657724f6fa8ec8619e2352a59e3e7cf4d3789b8af37dad63b5fc7be3",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-12-19",
+      "published": "2022-12-19",
+      "last_update": "2022-12-19",
+      "available_at_utc": "2022-12-20T05:00:00",
+      "week_start": "2022-12-12",
+      "observations": {
+        "2022-12-12": "122.8596",
+        "2022-12-13": "121.9363",
+        "2022-12-14": "121.9111",
+        "2022-12-15": "122.6533",
+        "2022-12-16": "122.7419"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221219/",
+      "sha256": "aa1807ef36da18f0d06fa3577f400c66e741cacf4ea58433f698e6438bf725b4",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2022-12-27",
+      "published": "2022-12-27",
+      "last_update": "2022-12-27",
+      "available_at_utc": "2022-12-28T05:00:00",
+      "week_start": "2022-12-19",
+      "observations": {
+        "2022-12-19": "122.6367",
+        "2022-12-20": "122.2122",
+        "2022-12-21": "122.3811",
+        "2022-12-22": "122.3367",
+        "2022-12-23": "122.0889"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20221227/",
+      "sha256": "70925669611b37cc1f7802e615842e8c8013959aed6860e18ddd61f93477cbc7",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-01-03",
+      "published": "2023-01-03",
+      "last_update": "2023-01-03",
+      "available_at_utc": "2023-01-04T05:00:00",
+      "week_start": "2022-12-26",
+      "observations": {
+        "2022-12-27": "121.8653",
+        "2022-12-28": "122.1301",
+        "2022-12-29": "121.7775",
+        "2022-12-30": "121.5147"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230103/",
+      "sha256": "e40e88482e2f3d01c1f6bec36595f5c1fcb89f08cac9c7f9583ae67444f52638",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-01-09",
+      "published": "2023-01-09",
+      "last_update": "2023-01-09",
+      "available_at_utc": "2023-01-10T05:00:00",
+      "week_start": "2023-01-02",
+      "observations": {
+        "2023-01-03": "122.1578",
+        "2023-01-04": "121.5901",
+        "2023-01-05": "122.1643",
+        "2023-01-06": "121.1711"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230109/",
+      "sha256": "690e9e1bf20302c489b6f106c24a8abb22e574a0d3b57f4cdf08de16a643b35c",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-01-17",
+      "published": "2023-01-17",
+      "last_update": "2023-01-17",
+      "available_at_utc": "2023-01-18T05:00:00",
+      "week_start": "2023-01-09",
+      "observations": {
+        "2023-01-09": "120.2094",
+        "2023-01-10": "120.3230",
+        "2023-01-11": "120.2437",
+        "2023-01-12": "119.5014",
+        "2023-01-13": "119.2232"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230117/",
+      "sha256": "5cf8ad4fc0fd91bfeb6072a496135e7168af8e1709312e8e1d768ce8831ed691",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-01-23",
+      "published": "2023-01-23",
+      "last_update": "2023-01-23",
+      "available_at_utc": "2023-01-24T05:00:00",
+      "week_start": "2023-01-16",
+      "observations": {
+        "2023-01-17": "119.3143",
+        "2023-01-18": "119.1686",
+        "2023-01-19": "119.6770",
+        "2023-01-20": "119.4619"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230123/",
+      "sha256": "863e88dec28f30c996dbafd0d2625c68e575c9af38bfb7ffe15000cbfdfa3489",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-01-30",
+      "published": "2023-01-30",
+      "last_update": "2023-01-30",
+      "available_at_utc": "2023-01-31T05:00:00",
+      "week_start": "2023-01-23",
+      "observations": {
+        "2023-01-23": "119.2856",
+        "2023-01-24": "119.2370",
+        "2023-01-25": "119.1106",
+        "2023-01-26": "119.1674",
+        "2023-01-27": "119.0724"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230130/",
+      "sha256": "807b588351a89ef0a859678e5c54b7d043d2472210da05e88e9782dec2926f7a",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-02-06",
+      "published": "2023-02-06",
+      "last_update": "2023-02-06",
+      "available_at_utc": "2023-02-07T05:00:00",
+      "week_start": "2023-01-30",
+      "observations": {
+        "2023-01-30": "118.8786",
+        "2023-01-31": "118.9619",
+        "2023-02-01": "118.6101",
+        "2023-02-02": "118.3164",
+        "2023-02-03": "119.4642"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230206/",
+      "sha256": "a65f05bd98960e2ec2185f9a5cf8123fa9cbb91dba2056cacfa1618e4508754d",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-02-13",
+      "published": "2023-02-13",
+      "last_update": "2023-02-13",
+      "available_at_utc": "2023-02-14T05:00:00",
+      "week_start": "2023-02-06",
+      "observations": {
+        "2023-02-06": "120.4610",
+        "2023-02-07": "120.2808",
+        "2023-02-08": "120.1010",
+        "2023-02-09": "119.9425",
+        "2023-02-10": "120.1228"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230213/",
+      "sha256": "a359a8c88401363528908ee468e5cb5757471c1f791542713e3f59d847d1f0f1",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-02-21",
+      "published": "2023-02-21",
+      "last_update": "2023-02-21",
+      "available_at_utc": "2023-02-22T05:00:00",
+      "week_start": "2023-02-13",
+      "observations": {
+        "2023-02-13": "119.9952",
+        "2023-02-14": "119.9426",
+        "2023-02-15": "120.4772",
+        "2023-02-16": "120.4938",
+        "2023-02-17": "120.5898"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230221/",
+      "sha256": "b7a7cb1d223bd89de42d161845be2260496357caae66e060d1068e67b6d14307",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-02-27",
+      "published": "2023-02-27",
+      "last_update": "2023-02-27",
+      "available_at_utc": "2023-02-28T05:00:00",
+      "week_start": "2023-02-20",
+      "observations": {
+        "2023-02-21": "120.6705",
+        "2023-02-22": "120.8904",
+        "2023-02-23": "121.1348",
+        "2023-02-24": "121.6304"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230227/",
+      "sha256": "be668b5c914f000931f901452512f9d0e2364c3b27d10eec4fdfd111750f0caa",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-03-06",
+      "published": "2023-03-06",
+      "last_update": "2023-03-06",
+      "available_at_utc": "2023-03-07T05:00:00",
+      "week_start": "2023-02-27",
+      "observations": {
+        "2023-02-27": "121.4665",
+        "2023-02-28": "121.4065",
+        "2023-03-01": "120.6963",
+        "2023-03-02": "121.1967",
+        "2023-03-03": "120.8531"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230306/",
+      "sha256": "98883ea69015b1cca10c28243239ff21fde08c1809c0da92796b516b3536366c",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-03-13",
+      "published": "2023-03-13",
+      "last_update": "2023-03-13",
+      "available_at_utc": "2023-03-14T04:00:00",
+      "week_start": "2023-03-06",
+      "observations": {
+        "2023-03-06": "120.5949",
+        "2023-03-07": "121.5364",
+        "2023-03-08": "121.5306",
+        "2023-03-09": "121.5307",
+        "2023-03-10": "121.2924"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230313/",
+      "sha256": "a79c85483dec7f2e5577d752ff70c11ee0502c685f2adb6199ff59aa9cfd0eab",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-03-20",
+      "published": "2023-03-20",
+      "last_update": "2023-03-20",
+      "available_at_utc": "2023-03-21T04:00:00",
+      "week_start": "2023-03-13",
+      "observations": {
+        "2023-03-13": "120.8944",
+        "2023-03-14": "121.0358",
+        "2023-03-15": "122.0832",
+        "2023-03-16": "121.7344",
+        "2023-03-17": "121.5752"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230320/",
+      "sha256": "ed3d1fe5b65ed17fb96b27a296e523deeb703cb0a7db0b4d7520c3e752fa2b9d",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-03-27",
+      "published": "2023-03-27",
+      "last_update": "2023-03-27",
+      "available_at_utc": "2023-03-28T04:00:00",
+      "week_start": "2023-03-20",
+      "observations": {
+        "2023-03-20": "121.0546",
+        "2023-03-21": "120.9481",
+        "2023-03-22": "120.6877",
+        "2023-03-23": "119.8090",
+        "2023-03-24": "120.5030"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230327/",
+      "sha256": "220aa9f421ca9f89fa9a3198849509099e1f65813c027385390a48c1fa2a5b15",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-04-03",
+      "published": "2023-04-03",
+      "last_update": "2023-04-03",
+      "available_at_utc": "2023-04-04T04:00:00",
+      "week_start": "2023-03-27",
+      "observations": {
+        "2023-03-27": "120.3227",
+        "2023-03-28": "119.8059",
+        "2023-03-29": "119.8398",
+        "2023-03-30": "119.5304",
+        "2023-03-31": "119.4828"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230403/",
+      "sha256": "2747849caf92069571480d87eae9fb960c964f0ce4ccf4c12f95b46228092cde",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-04-10",
+      "published": "2023-04-10",
+      "last_update": "2023-04-10",
+      "available_at_utc": "2023-04-11T04:00:00",
+      "week_start": "2023-04-03",
+      "observations": {
+        "2023-04-03": "119.4623",
+        "2023-04-04": "119.2988",
+        "2023-04-05": "119.4385",
+        "2023-04-06": "119.4597",
+        "2023-04-07": "119.5033"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230410/",
+      "sha256": "ea3e138311a45fb272d80217f19c3b24035196ecccfc19f9c2755fc532386193",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-04-17",
+      "published": "2023-04-17",
+      "last_update": "2023-04-17",
+      "available_at_utc": "2023-04-18T04:00:00",
+      "week_start": "2023-04-10",
+      "observations": {
+        "2023-04-10": "119.9292",
+        "2023-04-11": "119.6822",
+        "2023-04-12": "119.1829",
+        "2023-04-13": "118.5922",
+        "2023-04-14": "119.0301"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230417/",
+      "sha256": "2c11dc028cb896e9cebb06bfc63d897c52f07190487c8b1cd0638e65576e7452",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-04-24",
+      "published": "2023-04-24",
+      "last_update": "2023-04-24",
+      "available_at_utc": "2023-04-25T04:00:00",
+      "week_start": "2023-04-17",
+      "observations": {
+        "2023-04-17": "119.4406",
+        "2023-04-18": "119.2797",
+        "2023-04-19": "119.4828",
+        "2023-04-20": "119.2958",
+        "2023-04-21": "119.4921"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230424/",
+      "sha256": "41fe65c47d77ca140ac390d40f0e83aefa789564de72bb4821c062d117f4b1cd",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-05-01",
+      "published": "2023-05-01",
+      "last_update": "2023-05-01",
+      "available_at_utc": "2023-05-02T04:00:00",
+      "week_start": "2023-04-24",
+      "observations": {
+        "2023-04-24": "119.3979",
+        "2023-04-25": "119.8047",
+        "2023-04-26": "119.5323",
+        "2023-04-27": "119.6293",
+        "2023-04-28": "119.4312"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230501/",
+      "sha256": "847b4da55833b910930b2d0e3d99b1f82fe929a76f0aa1e677c5cd98a5fce706",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-05-08",
+      "published": "2023-05-08",
+      "last_update": "2023-05-08",
+      "available_at_utc": "2023-05-09T04:00:00",
+      "week_start": "2023-05-01",
+      "observations": {
+        "2023-05-01": "119.6311",
+        "2023-05-02": "119.8009",
+        "2023-05-03": "119.3301",
+        "2023-05-04": "119.2332",
+        "2023-05-05": "118.7707"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230508/",
+      "sha256": "5c924e6e474e7f67d28da3289ea4f682cfe8db83777b59edfcdeeab285c9c193",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-05-15",
+      "published": "2023-05-15",
+      "last_update": "2023-05-15",
+      "available_at_utc": "2023-05-16T04:00:00",
+      "week_start": "2023-05-08",
+      "observations": {
+        "2023-05-08": "118.7938",
+        "2023-05-09": "119.0325",
+        "2023-05-10": "118.8055",
+        "2023-05-11": "119.2363",
+        "2023-05-12": "119.5680"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230515/",
+      "sha256": "17da908871034f93f9b1b065173aae9d4e9d3854bac83347adffa39e083e9ca6",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-05-22",
+      "published": "2023-05-22",
+      "last_update": "2023-05-22",
+      "available_at_utc": "2023-05-23T04:00:00",
+      "week_start": "2023-05-15",
+      "observations": {
+        "2023-05-15": "119.3891",
+        "2023-05-16": "119.4266",
+        "2023-05-17": "119.8524",
+        "2023-05-18": "120.3327",
+        "2023-05-19": "120.0134"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230522/",
+      "sha256": "a96e2490a50494fa48fb1341aad4dcc3700aa134168ef8683f18881436b64e9b",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-05-30",
+      "published": "2023-05-30",
+      "last_update": "2023-05-30",
+      "available_at_utc": "2023-05-31T04:00:00",
+      "week_start": "2023-05-22",
+      "observations": {
+        "2023-05-22": "120.3282",
+        "2023-05-23": "120.5580",
+        "2023-05-24": "120.7176",
+        "2023-05-25": "121.0812",
+        "2023-05-26": "120.8713"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230530/",
+      "sha256": "e470b3b3c9921043157e1f22874ef098d7efb607fca20e372d0fdcf68dcf779e",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-06-05",
+      "published": "2023-06-05",
+      "last_update": "2023-06-05",
+      "available_at_utc": "2023-06-06T04:00:00",
+      "week_start": "2023-05-29",
+      "observations": {
+        "2023-05-30": "120.8136",
+        "2023-05-31": "121.2284",
+        "2023-06-01": "120.3486",
+        "2023-06-02": "120.2952"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230605/",
+      "sha256": "c4536fb08a8265fada49ad4c25814551bd390ce69b3d22a63f1a0bfbac08ec37",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-06-12",
+      "published": "2023-06-12",
+      "last_update": "2023-06-12",
+      "available_at_utc": "2023-06-13T04:00:00",
+      "week_start": "2023-06-05",
+      "observations": {
+        "2023-06-05": "120.3057",
+        "2023-06-06": "120.2859",
+        "2023-06-07": "120.1906",
+        "2023-06-08": "119.9089",
+        "2023-06-09": "119.7892"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230612/",
+      "sha256": "6c2112577cdef756ad6475c357cb2d051233055f13c2b30fb2c060b84e5e160f",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-06-20",
+      "published": "2023-06-20",
+      "last_update": "2023-06-20",
+      "available_at_utc": "2023-06-21T04:00:00",
+      "week_start": "2023-06-12",
+      "observations": {
+        "2023-06-12": "120.0069",
+        "2023-06-13": "119.5948",
+        "2023-06-14": "119.1992",
+        "2023-06-15": "118.9810",
+        "2023-06-16": "118.8586"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230620/",
+      "sha256": "da9bf6f75e5448b5f87ac7de8be1ed5eb529fe9cc43d81b1755db82d3544d443",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-06-26",
+      "published": "2023-06-26",
+      "last_update": "2023-06-26",
+      "available_at_utc": "2023-06-27T04:00:00",
+      "week_start": "2023-06-19",
+      "observations": {
+        "2023-06-20": "119.3937",
+        "2023-06-21": "119.1943",
+        "2023-06-22": "119.2259",
+        "2023-06-23": "119.6068"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230626/",
+      "sha256": "4ad6e8f5c7528c627b7228ab0ef4d6ce9cbd09a308b61ff70e12fcc99179da53",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-07-03",
+      "published": "2023-07-03",
+      "last_update": "2023-07-03",
+      "available_at_utc": "2023-07-04T04:00:00",
+      "week_start": "2023-06-26",
+      "observations": {
+        "2023-06-26": "119.5728",
+        "2023-06-27": "119.3992",
+        "2023-06-28": "119.8396",
+        "2023-06-29": "120.0324",
+        "2023-06-30": "119.8885"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230703/",
+      "sha256": "5f90b09bea826a8015876f333ce2f551e3dcc648f196556f4e447c71d6f06c6f",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-07-10",
+      "published": "2023-07-10",
+      "last_update": "2023-07-10",
+      "available_at_utc": "2023-07-11T04:00:00",
+      "week_start": "2023-07-03",
+      "observations": {
+        "2023-07-03": "119.7385",
+        "2023-07-05": "119.8730",
+        "2023-07-06": "120.3250",
+        "2023-07-07": "119.6019"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230710/",
+      "sha256": "6a7b771d4bb2e6242e37afec565be7c523909394c22ff945b47d28f92804b0ff",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-07-17",
+      "published": "2023-07-17",
+      "last_update": "2023-07-17",
+      "available_at_utc": "2023-07-18T04:00:00",
+      "week_start": "2023-07-10",
+      "observations": {
+        "2023-07-10": "119.4908",
+        "2023-07-11": "119.2556",
+        "2023-07-12": "118.1838",
+        "2023-07-13": "117.7307",
+        "2023-07-14": "117.5952"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230717/",
+      "sha256": "ee04bdcf529ff28106c06357d3f704b75133e9c301c27d438971c89f8d7f030e",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-07-24",
+      "published": "2023-07-24",
+      "last_update": "2023-07-24",
+      "available_at_utc": "2023-07-25T04:00:00",
+      "week_start": "2023-07-17",
+      "observations": {
+        "2023-07-17": "117.6944",
+        "2023-07-18": "117.5985",
+        "2023-07-19": "117.9361",
+        "2023-07-20": "118.1357",
+        "2023-07-21": "118.4822"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230724/",
+      "sha256": "614522e166044416d78c3ecd1dcdba72b88f92fc51f1a5c62d771f06e33868bb",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-07-31",
+      "published": "2023-07-31",
+      "last_update": "2023-07-31",
+      "available_at_utc": "2023-08-01T04:00:00",
+      "week_start": "2023-07-24",
+      "observations": {
+        "2023-07-24": "118.3569",
+        "2023-07-25": "118.3581",
+        "2023-07-26": "118.2730",
+        "2023-07-27": "118.4167",
+        "2023-07-28": "118.3110"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230731/",
+      "sha256": "599a4ca868193f2a8f1bb6acba7a592219e5fc58b72fa097aa7210ff8e8f9e55",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-08-07",
+      "published": "2023-08-07",
+      "last_update": "2023-08-07",
+      "available_at_utc": "2023-08-08T04:00:00",
+      "week_start": "2023-07-31",
+      "observations": {
+        "2023-07-31": "118.3389",
+        "2023-08-01": "119.0768",
+        "2023-08-02": "119.6214",
+        "2023-08-03": "119.8590",
+        "2023-08-04": "119.3321"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230807/",
+      "sha256": "a77719ea4dfc2bad6bf6f42e30df9a0d4427887f83e696925adcc332f8c0f2b4",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-08-14",
+      "published": "2023-08-14",
+      "last_update": "2023-08-14",
+      "available_at_utc": "2023-08-15T04:00:00",
+      "week_start": "2023-08-07",
+      "observations": {
+        "2023-08-07": "119.5933",
+        "2023-08-08": "120.1516",
+        "2023-08-09": "119.9972",
+        "2023-08-10": "119.7033",
+        "2023-08-11": "120.1754"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230814/",
+      "sha256": "67fe5088f4d1cd5dca82a4b33245f66bb48c0f64abda25b7690c32a8d276d712",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-08-21",
+      "published": "2023-08-21",
+      "last_update": "2023-08-21",
+      "available_at_utc": "2023-08-22T04:00:00",
+      "week_start": "2023-08-14",
+      "observations": {
+        "2023-08-14": "120.6118",
+        "2023-08-15": "120.7552",
+        "2023-08-16": "120.8880",
+        "2023-08-17": "121.0475",
+        "2023-08-18": "120.9433"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230821/",
+      "sha256": "841d45bf6485aff7e6d5ffb8c7fdcecd572f3629ade897d6eca4a6f1b02594b2",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-08-28",
+      "published": "2023-08-28",
+      "last_update": "2023-08-28",
+      "available_at_utc": "2023-08-29T04:00:00",
+      "week_start": "2023-08-21",
+      "observations": {
+        "2023-08-21": "120.9790",
+        "2023-08-22": "120.8849",
+        "2023-08-23": "120.5617",
+        "2023-08-24": "120.7540",
+        "2023-08-25": "121.0314"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230828/",
+      "sha256": "cd0e767d409c27aa49a9cfcbdef03a67b5baa3297ce4122a0d91c6ab68c9378f",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-09-05",
+      "published": "2023-09-05",
+      "last_update": "2023-09-05",
+      "available_at_utc": "2023-09-06T04:00:00",
+      "week_start": "2023-08-28",
+      "observations": {
+        "2023-08-28": "120.8465",
+        "2023-08-29": "120.7971",
+        "2023-08-30": "120.3571",
+        "2023-08-31": "120.7427",
+        "2023-09-01": "121.2476"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230905/",
+      "sha256": "dd5d1e0ac15f3dfb5da1731cb9364431e6b17459f34f074dead923f25be561da",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-09-11",
+      "published": "2023-09-11",
+      "last_update": "2023-09-11",
+      "available_at_utc": "2023-09-12T04:00:00",
+      "week_start": "2023-09-04",
+      "observations": {
+        "2023-09-05": "121.9307",
+        "2023-09-06": "122.3531",
+        "2023-09-07": "122.4381",
+        "2023-09-08": "122.4476"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230911/",
+      "sha256": "5da1d1e60adbeb5d896fbcdea46a0dc696e819097f948b85b3147f76580ba322",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-09-18",
+      "published": "2023-09-18",
+      "last_update": "2023-09-18",
+      "available_at_utc": "2023-09-19T04:00:00",
+      "week_start": "2023-09-11",
+      "observations": {
+        "2023-09-11": "121.8185",
+        "2023-09-12": "121.7721",
+        "2023-09-13": "121.5454",
+        "2023-09-14": "121.7192",
+        "2023-09-15": "121.6815"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230918/",
+      "sha256": "0cfa7261f867a0ab175ffb01664d42f761d07a0833ea06253a3d8566927bc18e",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-09-25",
+      "published": "2023-09-25",
+      "last_update": "2023-09-25",
+      "available_at_utc": "2023-09-26T04:00:00",
+      "week_start": "2023-09-18",
+      "observations": {
+        "2023-09-18": "121.6895",
+        "2023-09-19": "121.6672",
+        "2023-09-20": "121.4705",
+        "2023-09-21": "122.0390",
+        "2023-09-22": "122.0164"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20230925/",
+      "sha256": "415fff3342ab5bbb96aa3685b0752a67434672ced883214472d2650d7e33276a",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-10-02",
+      "published": "2023-10-02",
+      "last_update": "2023-10-02",
+      "available_at_utc": "2023-10-03T04:00:00",
+      "week_start": "2023-09-25",
+      "observations": {
+        "2023-09-25": "122.5803",
+        "2023-09-26": "122.9224",
+        "2023-09-27": "123.4153",
+        "2023-09-28": "122.9827",
+        "2023-09-29": "122.7675"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231002/",
+      "sha256": "cfef56f6e48884a878943ea80bda8c0e3afcb825321c734637c0e846fc0212df",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-10-10",
+      "published": "2023-10-10",
+      "last_update": "2023-10-10",
+      "available_at_utc": "2023-10-11T04:00:00",
+      "week_start": "2023-10-02",
+      "observations": {
+        "2023-10-02": "123.4820",
+        "2023-10-03": "124.1715",
+        "2023-10-04": "123.9977",
+        "2023-10-05": "124.2799",
+        "2023-10-06": "123.7760"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231010/",
+      "sha256": "26861cb3f05a28fdb8230a70cd681ed971b2adc054ba542678fcfcbc573250ca",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-10-16",
+      "published": "2023-10-16",
+      "last_update": "2023-10-16",
+      "available_at_utc": "2023-10-17T04:00:00",
+      "week_start": "2023-10-09",
+      "observations": {
+        "2023-10-10": "123.3705",
+        "2023-10-11": "123.2255",
+        "2023-10-12": "123.6265",
+        "2023-10-13": "123.9889"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231016/",
+      "sha256": "30a7cb10ab1efbc60f711f22eacc90a7335eeba2cda972962f087cdffe6128c6",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-10-23",
+      "published": "2023-10-23",
+      "last_update": "2023-10-23",
+      "available_at_utc": "2023-10-24T04:00:00",
+      "week_start": "2023-10-16",
+      "observations": {
+        "2023-10-16": "123.7393",
+        "2023-10-17": "123.5584",
+        "2023-10-18": "124.2110",
+        "2023-10-19": "124.1967",
+        "2023-10-20": "124.0137"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231023/",
+      "sha256": "0b8b9285412f04d9e280a85a721c38091468e8e7b6cf5733890974765548f542",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-10-30",
+      "published": "2023-10-30",
+      "last_update": "2023-10-30",
+      "available_at_utc": "2023-10-31T04:00:00",
+      "week_start": "2023-10-23",
+      "observations": {
+        "2023-10-23": "123.7081",
+        "2023-10-24": "124.0275",
+        "2023-10-25": "124.1700",
+        "2023-10-26": "124.3841",
+        "2023-10-27": "124.0232"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231030/",
+      "sha256": "cfc46a02585d3c24f6134d792c72de42029c2ddd93612831ff02b56ee02d7cfd",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-11-06",
+      "published": "2023-11-06",
+      "last_update": "2023-11-06",
+      "available_at_utc": "2023-11-07T05:00:00",
+      "week_start": "2023-10-30",
+      "observations": {
+        "2023-10-30": "123.8098",
+        "2023-10-31": "124.2261",
+        "2023-11-01": "124.1819",
+        "2023-11-02": "123.3192",
+        "2023-11-03": "122.2337"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231106/",
+      "sha256": "12841ea9c1ca8c9b17ca3f93d110b6e190c254ff9122526b25d672adaf516679",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-11-13",
+      "published": "2023-11-13",
+      "last_update": "2023-11-13",
+      "available_at_utc": "2023-11-14T05:00:00",
+      "week_start": "2023-11-06",
+      "observations": {
+        "2023-11-06": "122.0962",
+        "2023-11-07": "122.5100",
+        "2023-11-08": "122.5279",
+        "2023-11-09": "122.5677"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231113/",
+      "sha256": "5e18048f15db80d8d9256fdcc79cca37f8bf3eaed478d26f3674963aebf391a6",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-11-20",
+      "published": "2023-11-20",
+      "last_update": "2023-11-20",
+      "available_at_utc": "2023-11-21T05:00:00",
+      "week_start": "2023-11-13",
+      "observations": {
+        "2023-11-13": "122.8593",
+        "2023-11-14": "121.8173",
+        "2023-11-15": "121.5318",
+        "2023-11-16": "121.6194",
+        "2023-11-17": "121.2886"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231120/",
+      "sha256": "0729ce46804efa992cca6dbb82c6ed7d2d7ed0cdc81d67b75c0fb23f65dd419d",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-11-27",
+      "published": "2023-11-27",
+      "last_update": "2023-11-27",
+      "available_at_utc": "2023-11-28T05:00:00",
+      "week_start": "2023-11-20",
+      "observations": {
+        "2023-11-20": "120.6820",
+        "2023-11-21": "120.6244",
+        "2023-11-22": "121.0830",
+        "2023-11-24": "120.6465"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231127/",
+      "sha256": "c3f3d71cdea3f5a68c24626d623a6ad9c0465f374e1df1b316059b7d326ae9f5",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-12-04",
+      "published": "2023-12-04",
+      "last_update": "2023-12-04",
+      "available_at_utc": "2023-12-05T05:00:00",
+      "week_start": "2023-11-27",
+      "observations": {
+        "2023-11-27": "120.6074",
+        "2023-11-28": "120.0411",
+        "2023-11-29": "120.2380",
+        "2023-11-30": "120.6511",
+        "2023-12-01": "120.3697"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231204/",
+      "sha256": "6af82b1cd5ad42199fc1a76d12587cfe247bb385018d05eb37041ed528abf986",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-12-11",
+      "published": "2023-12-11",
+      "last_update": "2023-12-11",
+      "available_at_utc": "2023-12-12T05:00:00",
+      "week_start": "2023-12-04",
+      "observations": {
+        "2023-12-04": "120.8737",
+        "2023-12-05": "121.1713",
+        "2023-12-06": "120.9488",
+        "2023-12-07": "120.9980",
+        "2023-12-08": "121.1516"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231211/",
+      "sha256": "2d99eafe9caf41e458a153e22aacbb85363a2e196d541f16509e12c6f08ae00d",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-12-18",
+      "published": "2023-12-18",
+      "last_update": "2023-12-18",
+      "available_at_utc": "2023-12-19T05:00:00",
+      "week_start": "2023-12-11",
+      "observations": {
+        "2023-12-11": "121.2212",
+        "2023-12-12": "120.9825",
+        "2023-12-13": "121.4667",
+        "2023-12-14": "119.8952",
+        "2023-12-15": "120.0620"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231218/",
+      "sha256": "cf7ab9f71f2917ec7a25377c4891b785a5a434315e90c7e22f3c585cd4938de8",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2023-12-26",
+      "published": "2023-12-26",
+      "last_update": "2023-12-26",
+      "available_at_utc": "2023-12-27T05:00:00",
+      "week_start": "2023-12-18",
+      "observations": {
+        "2023-12-18": "120.2386",
+        "2023-12-19": "119.8116",
+        "2023-12-20": "119.8872",
+        "2023-12-21": "119.6721",
+        "2023-12-22": "119.4214"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20231226/",
+      "sha256": "f5ac05824b71b096fd0deed88c7685af02ac426a3388e2caa167c3195d3a2b80",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-01-02",
+      "published": "2024-01-02",
+      "last_update": "2024-01-02",
+      "available_at_utc": "2024-01-03T05:00:00",
+      "week_start": "2023-12-25",
+      "observations": {
+        "2023-12-26": "119.2551",
+        "2023-12-27": "118.8525",
+        "2023-12-28": "118.7620",
+        "2023-12-29": "118.7686"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240102/",
+      "sha256": "ca6f65eb2c948e5632a594354ea53163e4c22a7bd72752071b39347886a88c86",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-01-08",
+      "published": "2024-01-08",
+      "last_update": "2024-01-08",
+      "available_at_utc": "2024-01-09T05:00:00",
+      "week_start": "2024-01-01",
+      "observations": {
+        "2024-01-02": "119.6165",
+        "2024-01-03": "120.0407",
+        "2024-01-04": "119.9775",
+        "2024-01-05": "119.7474"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240108/",
+      "sha256": "2d39c46f9245c28897a83f21f629f93b1285868dddc76d3cc078bd0d04d1b3e4",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-01-16",
+      "published": "2024-01-16",
+      "last_update": "2024-01-16",
+      "available_at_utc": "2024-01-17T05:00:00",
+      "week_start": "2024-01-08",
+      "observations": {
+        "2024-01-08": "119.6237",
+        "2024-01-09": "120.0296",
+        "2024-01-10": "120.1258",
+        "2024-01-11": "120.2516",
+        "2024-01-12": "119.9009"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240116/",
+      "sha256": "4dd441e8a9d96876a09af920c0f36f83d9604a0f27af1d6382f9ea55c5d349e9",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-01-22",
+      "published": "2024-01-22",
+      "last_update": "2024-01-22",
+      "available_at_utc": "2024-01-23T05:00:00",
+      "week_start": "2024-01-15",
+      "observations": {
+        "2024-01-16": "120.9213",
+        "2024-01-17": "121.3823",
+        "2024-01-18": "121.2366",
+        "2024-01-19": "120.9947"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240122/",
+      "sha256": "592c08421cac69ec0af09952d5b91e175ce782e815c1e2392214b4482c36fae9",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-01-29",
+      "published": "2024-01-29",
+      "last_update": "2024-01-29",
+      "available_at_utc": "2024-01-30T05:00:00",
+      "week_start": "2024-01-22",
+      "observations": {
+        "2024-01-22": "120.9687",
+        "2024-01-23": "121.4244",
+        "2024-01-24": "120.8336",
+        "2024-01-25": "121.1670",
+        "2024-01-26": "120.9665"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240129/",
+      "sha256": "f4fc1f27b1fe1f0514e1336f6d1af4ab4754038244211e9a8264eff41d85b57c",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-02-05",
+      "published": "2024-02-05",
+      "last_update": "2024-02-05",
+      "available_at_utc": "2024-02-06T05:00:00",
+      "week_start": "2024-01-29",
+      "observations": {
+        "2024-01-29": "121.1888",
+        "2024-01-30": "120.9442",
+        "2024-01-31": "120.7727",
+        "2024-02-01": "120.6832",
+        "2024-02-02": "121.2438"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240205/",
+      "sha256": "ef894f37b939a21bb86f0c4b68f5b7436cde9398279690683491d5cb363afbc5",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-02-12",
+      "published": "2024-02-12",
+      "last_update": "2024-02-12",
+      "available_at_utc": "2024-02-13T05:00:00",
+      "week_start": "2024-02-05",
+      "observations": {
+        "2024-02-05": "121.6831",
+        "2024-02-06": "121.3021",
+        "2024-02-07": "121.2518",
+        "2024-02-08": "121.4226",
+        "2024-02-09": "121.3851"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240212/",
+      "sha256": "527384df65b41c0ee5eee13ab9204ea94689717ce83678efaf58d682f97cedca",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-02-20",
+      "published": "2024-02-20",
+      "last_update": "2024-02-20",
+      "available_at_utc": "2024-02-21T05:00:00",
+      "week_start": "2024-02-12",
+      "observations": {
+        "2024-02-12": "121.2839",
+        "2024-02-13": "121.8558",
+        "2024-02-14": "121.7411",
+        "2024-02-15": "121.5567",
+        "2024-02-16": "121.4984"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240220/",
+      "sha256": "1b98532282e2a005aea3e139d3c661f0710976487a95d2dfb62644a3e0167daa",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-02-26",
+      "published": "2024-02-26",
+      "last_update": "2024-02-26",
+      "available_at_utc": "2024-02-27T05:00:00",
+      "week_start": "2024-02-19",
+      "observations": {
+        "2024-02-20": "121.3769",
+        "2024-02-21": "121.3918",
+        "2024-02-22": "121.4589",
+        "2024-02-23": "121.3991"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240226/",
+      "sha256": "0678e674866799cfc81cc470c77beb6ac790138492b02af7a5406e9538a1a7d8",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-03-04",
+      "published": "2024-03-04",
+      "last_update": "2024-03-04",
+      "available_at_utc": "2024-03-05T05:00:00",
+      "week_start": "2024-02-26",
+      "observations": {
+        "2024-02-26": "121.4197",
+        "2024-02-27": "121.3297",
+        "2024-02-28": "121.4886",
+        "2024-02-29": "121.5385",
+        "2024-03-01": "121.3741"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240304/",
+      "sha256": "25f05411dff37cb240223d9aad1cfcca270f02c344035224ea9e49d5204d3ac6",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-03-11",
+      "published": "2024-03-11",
+      "last_update": "2024-03-11",
+      "available_at_utc": "2024-03-12T04:00:00",
+      "week_start": "2024-03-04",
+      "observations": {
+        "2024-03-04": "121.2454",
+        "2024-03-05": "121.2575",
+        "2024-03-06": "120.8481",
+        "2024-03-07": "120.5744",
+        "2024-03-08": "120.3612"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240311/",
+      "sha256": "007fda30d55c67d37c742e2ce9ceff2240b77a50d7eb9db640fdc799d4d10287",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-03-18",
+      "published": "2024-03-18",
+      "last_update": "2024-03-18",
+      "available_at_utc": "2024-03-19T04:00:00",
+      "week_start": "2024-03-11",
+      "observations": {
+        "2024-03-11": "120.4205",
+        "2024-03-12": "120.5468",
+        "2024-03-13": "120.3533",
+        "2024-03-14": "120.6272",
+        "2024-03-15": "120.7884"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240318/",
+      "sha256": "7318458cd3f711043f3da4f35eeaa60f476aa1a8dc2bd6c687ce369f5c97303a",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-03-25",
+      "published": "2024-03-25",
+      "last_update": "2024-03-25",
+      "available_at_utc": "2024-03-26T04:00:00",
+      "week_start": "2024-03-18",
+      "observations": {
+        "2024-03-18": "120.9572",
+        "2024-03-19": "121.3111",
+        "2024-03-20": "121.3092",
+        "2024-03-21": "121.1869",
+        "2024-03-22": "121.5694"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240325/",
+      "sha256": "a7e3783c1110cecd20e923504d4eb77714e6d1b96227ea258f8594bef1b6b2f5",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-04-01",
+      "published": "2024-04-01",
+      "last_update": "2024-04-01",
+      "available_at_utc": "2024-04-02T04:00:00",
+      "week_start": "2024-03-25",
+      "observations": {
+        "2024-03-25": "121.4143",
+        "2024-03-26": "121.4613",
+        "2024-03-27": "121.4048",
+        "2024-03-28": "121.4498",
+        "2024-03-29": "121.4062"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240401/",
+      "sha256": "bf84d84790235941e0154271ebae79df6ea52235fd26567774ed4faa71899673",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-04-08",
+      "published": "2024-04-08",
+      "last_update": "2024-04-08",
+      "available_at_utc": "2024-04-09T04:00:00",
+      "week_start": "2024-04-01",
+      "observations": {
+        "2024-04-01": "121.8884",
+        "2024-04-02": "121.6881",
+        "2024-04-03": "121.4129",
+        "2024-04-04": "121.1646",
+        "2024-04-05": "121.3671"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240408/",
+      "sha256": "2dead8beab865bf1a5920dc03d25e871f1b14dab655cb4f4ebf9c80c30c3e1b9",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-04-15",
+      "published": "2024-04-15",
+      "last_update": "2024-04-15",
+      "available_at_utc": "2024-04-16T04:00:00",
+      "week_start": "2024-04-08",
+      "observations": {
+        "2024-04-08": "121.1487",
+        "2024-04-09": "121.1215",
+        "2024-04-10": "121.9628",
+        "2024-04-11": "122.0030",
+        "2024-04-12": "122.6566"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240415/",
+      "sha256": "7f8813df691c90975b56feeb39e1b130ffb6a1a6171a11f06ef90e8bcefb0c68",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-04-22",
+      "published": "2024-04-22",
+      "last_update": "2024-04-22",
+      "available_at_utc": "2024-04-23T04:00:00",
+      "week_start": "2024-04-15",
+      "observations": {
+        "2024-04-15": "122.7932",
+        "2024-04-16": "123.4732",
+        "2024-04-17": "123.3750",
+        "2024-04-18": "123.3481",
+        "2024-04-19": "123.4459"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240422/",
+      "sha256": "622fad551c70709364c18fc930735556b82f0eded797e33babd43e6561512736",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-04-29",
+      "published": "2024-04-29",
+      "last_update": "2024-04-29",
+      "available_at_utc": "2024-04-30T04:00:00",
+      "week_start": "2024-04-22",
+      "observations": {
+        "2024-04-22": "123.4011",
+        "2024-04-23": "123.0779",
+        "2024-04-24": "123.2398",
+        "2024-04-25": "123.1916",
+        "2024-04-26": "123.3004"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240429/",
+      "sha256": "240b841ee730ad357e3d2eb3fb6fd1eeb3f2950a000604e242440acf3b76ee60",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-05-06",
+      "published": "2024-05-06",
+      "last_update": "2024-05-06",
+      "available_at_utc": "2024-05-07T04:00:00",
+      "week_start": "2024-04-29",
+      "observations": {
+        "2024-04-29": "122.9074",
+        "2024-04-30": "123.3446",
+        "2024-05-01": "123.3776",
+        "2024-05-02": "122.8047",
+        "2024-05-03": "122.5056"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240506/",
+      "sha256": "0fad4c44b39560c5e2c22eb8224c6acf9f0d3ba9c194c5f39dc923be8d3fa3f4",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-05-13",
+      "published": "2024-05-13",
+      "last_update": "2024-05-13",
+      "available_at_utc": "2024-05-14T04:00:00",
+      "week_start": "2024-05-06",
+      "observations": {
+        "2024-05-06": "122.2529",
+        "2024-05-07": "122.4588",
+        "2024-05-08": "122.5562",
+        "2024-05-09": "122.5322",
+        "2024-05-10": "122.3898"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240513/",
+      "sha256": "b606f3de13f04adeb72ee22b77ea4dda389e8741e543898a787ba5c615359cae",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-05-20",
+      "published": "2024-05-20",
+      "last_update": "2024-05-20",
+      "available_at_utc": "2024-05-21T04:00:00",
+      "week_start": "2024-05-13",
+      "observations": {
+        "2024-05-13": "122.4068",
+        "2024-05-14": "122.3094",
+        "2024-05-15": "121.7471",
+        "2024-05-16": "121.6189",
+        "2024-05-17": "121.6380"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240520/",
+      "sha256": "bc4087bbf72406a4f619d3c62913d892d9e089b22f33abae0154513e735326bb",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-05-28",
+      "published": "2024-05-28",
+      "last_update": "2024-05-28",
+      "available_at_utc": "2024-05-29T04:00:00",
+      "week_start": "2024-05-20",
+      "observations": {
+        "2024-05-20": "121.6377",
+        "2024-05-21": "121.7864",
+        "2024-05-22": "121.9514",
+        "2024-05-23": "122.1493",
+        "2024-05-24": "122.0215"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240528/",
+      "sha256": "302f69cfac2aac34e7f961f6bfe57850c6f8971f7b1abd753508ee62088cd122",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-06-03",
+      "published": "2024-06-03",
+      "last_update": "2024-06-03",
+      "available_at_utc": "2024-06-04T04:00:00",
+      "week_start": "2024-05-27",
+      "observations": {
+        "2024-05-28": "121.8382",
+        "2024-05-29": "122.5535",
+        "2024-05-30": "122.3560",
+        "2024-05-31": "122.4845"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240603/",
+      "sha256": "ba5d483bdc3f6e9b1adf68670617febf6c0b222d16a8c5b139ed400e47921da2",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-06-10",
+      "published": "2024-06-10",
+      "last_update": "2024-06-10",
+      "available_at_utc": "2024-06-11T04:00:00",
+      "week_start": "2024-06-03",
+      "observations": {
+        "2024-06-03": "122.7156",
+        "2024-06-04": "123.0715",
+        "2024-06-05": "122.9014",
+        "2024-06-06": "122.7416",
+        "2024-06-07": "123.8707"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240610/",
+      "sha256": "e6b601f06320c65e02f40b77bbdd44256debfaa278f863ded64549a7bf6e41e1",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-06-17",
+      "published": "2024-06-17",
+      "last_update": "2024-06-17",
+      "available_at_utc": "2024-06-18T04:00:00",
+      "week_start": "2024-06-10",
+      "observations": {
+        "2024-06-10": "124.2232",
+        "2024-06-11": "124.3450",
+        "2024-06-12": "124.1411",
+        "2024-06-13": "124.3287",
+        "2024-06-14": "124.4755"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240617/",
+      "sha256": "b01c6496195eb68f2d88cb4772fd670ad2827192977b1e1c46499a745af507ef",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-06-24",
+      "published": "2024-06-24",
+      "last_update": "2024-06-24",
+      "available_at_utc": "2024-06-25T04:00:00",
+      "week_start": "2024-06-17",
+      "observations": {
+        "2024-06-17": "124.5427",
+        "2024-06-18": "124.2835",
+        "2024-06-20": "124.4960",
+        "2024-06-21": "124.4247"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240624/",
+      "sha256": "e745f604eb5f8f9982cd70c29bf3b5337e078c4d09a0a2bf26848ee6d82c0efc",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-07-01",
+      "published": "2024-07-01",
+      "last_update": "2024-07-01",
+      "available_at_utc": "2024-07-02T04:00:00",
+      "week_start": "2024-06-24",
+      "observations": {
+        "2024-06-24": "124.0379",
+        "2024-06-25": "124.2600",
+        "2024-06-26": "124.5696",
+        "2024-06-27": "124.6406",
+        "2024-06-28": "124.5172"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240701/",
+      "sha256": "baa8ebe0cd6a38b66409969bc0870d77949a77eb1543705257200e27ebc85a88",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-07-08",
+      "published": "2024-07-08",
+      "last_update": "2024-07-08",
+      "available_at_utc": "2024-07-09T04:00:00",
+      "week_start": "2024-07-01",
+      "observations": {
+        "2024-07-01": "124.7723",
+        "2024-07-02": "124.6080",
+        "2024-07-03": "124.1096",
+        "2024-07-05": "123.8192"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240708/",
+      "sha256": "cd2b0b3884463ac4ded436150e83df2dab3e7c45a5908a6dc3147f8c834c664e",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-07-15",
+      "published": "2024-07-15",
+      "last_update": "2024-07-15",
+      "available_at_utc": "2024-07-16T04:00:00",
+      "week_start": "2024-07-08",
+      "observations": {
+        "2024-07-08": "123.7060",
+        "2024-07-09": "123.7559",
+        "2024-07-10": "123.5508",
+        "2024-07-11": "123.1267",
+        "2024-07-12": "122.8093"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240715/",
+      "sha256": "1f932f134da2753a0fac57a9bd8f0a3dc797f1c0f06095f935a27f12bfb66740",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-07-22",
+      "published": "2024-07-22",
+      "last_update": "2024-07-22",
+      "available_at_utc": "2024-07-23T04:00:00",
+      "week_start": "2024-07-15",
+      "observations": {
+        "2024-07-15": "123.0059",
+        "2024-07-16": "123.1024",
+        "2024-07-17": "122.8920",
+        "2024-07-18": "123.1548",
+        "2024-07-19": "123.5033"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240722/",
+      "sha256": "5d03d81f123dcac78a7d0152b9917d26c8aacd9f067e280fb02a5610852cf5cf",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-07-29",
+      "published": "2024-07-29",
+      "last_update": "2024-07-29",
+      "available_at_utc": "2024-07-30T04:00:00",
+      "week_start": "2024-07-22",
+      "observations": {
+        "2024-07-22": "123.5735",
+        "2024-07-23": "123.7296",
+        "2024-07-24": "123.8784",
+        "2024-07-25": "123.8341",
+        "2024-07-26": "123.9862"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240729/",
+      "sha256": "9809e98b8cb92f2d32da0e2b8eff0343d5db60e9f8d9aaa068c2966f6fc75646",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-08-05",
+      "published": "2024-08-05",
+      "last_update": "2024-08-05",
+      "available_at_utc": "2024-08-06T04:00:00",
+      "week_start": "2024-07-29",
+      "observations": {
+        "2024-07-29": "124.4412",
+        "2024-07-30": "124.5760",
+        "2024-07-31": "123.9223",
+        "2024-08-01": "124.1551",
+        "2024-08-02": "123.7169"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240805/",
+      "sha256": "86f2902807e8666e72344c8bc8418f30bd71e1440a8f19896cae2f8f72e4f39b",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-08-07",
+      "published": "2024-08-05",
+      "last_update": "2024-08-07",
+      "available_at_utc": "2024-08-06T04:00:00",
+      "week_start": "2024-07-29",
+      "observations": {
+        "2024-07-29": "124.4412",
+        "2024-07-30": "124.5760",
+        "2024-07-31": "123.9223",
+        "2024-08-01": "124.1551",
+        "2024-08-02": "123.7169"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240807/",
+      "sha256": "416822c82900022dcbc951620427001ff08c87b2521675897cb4c58d2234a63f",
+      "edition": "additional_archive"
+    },
+    {
+      "archive_date": "2024-08-12",
+      "published": "2024-08-12",
+      "last_update": "2024-08-12",
+      "available_at_utc": "2024-08-13T04:00:00",
+      "week_start": "2024-08-05",
+      "observations": {
+        "2024-08-05": "123.7919",
+        "2024-08-06": "123.8794",
+        "2024-08-07": "123.8126",
+        "2024-08-08": "123.6961",
+        "2024-08-09": "123.1964"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240812/",
+      "sha256": "335a8869e03f0014395bb69497d1f72b8f54009d85080ba0e8c7411ac0e81e8a",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-08-19",
+      "published": "2024-08-19",
+      "last_update": "2024-08-19",
+      "available_at_utc": "2024-08-20T04:00:00",
+      "week_start": "2024-08-12",
+      "observations": {
+        "2024-08-12": "123.4942",
+        "2024-08-13": "123.2819",
+        "2024-08-14": "122.7057",
+        "2024-08-15": "122.8791",
+        "2024-08-16": "122.6944"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240819/",
+      "sha256": "772775bca6bfb6cc29826d3b7acd40eea9015d6592944dcb8918366eb1684797",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-08-26",
+      "published": "2024-08-26",
+      "last_update": "2024-08-26",
+      "available_at_utc": "2024-08-27T04:00:00",
+      "week_start": "2024-08-19",
+      "observations": {
+        "2024-08-19": "122.1762",
+        "2024-08-20": "122.0677",
+        "2024-08-21": "122.1407",
+        "2024-08-22": "122.6371",
+        "2024-08-23": "121.7525"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240826/",
+      "sha256": "b6de43c65ac1282443575531c0084c23a39250b2ec6f83714e0e59d4632b1dfb",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-09-03",
+      "published": "2024-09-03",
+      "last_update": "2024-09-03",
+      "available_at_utc": "2024-09-04T04:00:00",
+      "week_start": "2024-08-26",
+      "observations": {
+        "2024-08-26": "121.9678",
+        "2024-08-27": "122.1318",
+        "2024-08-28": "122.1586",
+        "2024-08-29": "122.4706",
+        "2024-08-30": "122.5582"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240903/",
+      "sha256": "c67ce113f53b836ed57dcade54117a935460f83c7e5c1326874b3e94f1528ab2",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-09-09",
+      "published": "2024-09-09",
+      "last_update": "2024-09-09",
+      "available_at_utc": "2024-09-10T04:00:00",
+      "week_start": "2024-09-02",
+      "observations": {
+        "2024-09-03": "123.0052",
+        "2024-09-04": "122.7434",
+        "2024-09-05": "122.6747",
+        "2024-09-06": "122.7145"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240909/",
+      "sha256": "0c44e6671715c014263896f29878ff1977ab4eaeb1eca41263f8b141abb5b0ca",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-09-16",
+      "published": "2024-09-16",
+      "last_update": "2024-09-16",
+      "available_at_utc": "2024-09-17T04:00:00",
+      "week_start": "2024-09-09",
+      "observations": {
+        "2024-09-09": "122.9408",
+        "2024-09-10": "123.2266",
+        "2024-09-11": "123.0007",
+        "2024-09-12": "122.6840",
+        "2024-09-13": "121.9128"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240916/",
+      "sha256": "3dd0722a60d5527dc9ae230354b8e98f02402003bbb2512cb01a7dc59232352d",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-09-23",
+      "published": "2024-09-23",
+      "last_update": "2024-09-23",
+      "available_at_utc": "2024-09-24T04:00:00",
+      "week_start": "2024-09-16",
+      "observations": {
+        "2024-09-16": "121.7684",
+        "2024-09-17": "121.8724",
+        "2024-09-18": "121.8295",
+        "2024-09-19": "121.5773",
+        "2024-09-20": "121.6673"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240923/",
+      "sha256": "b5d2e7a9f383c0ebdf41719ad02d7ff359d57b32956715eac50ebd243fb296af",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-09-30",
+      "published": "2024-09-30",
+      "last_update": "2024-09-30",
+      "available_at_utc": "2024-10-01T04:00:00",
+      "week_start": "2024-09-23",
+      "observations": {
+        "2024-09-23": "121.6870",
+        "2024-09-24": "121.3868",
+        "2024-09-25": "121.6868",
+        "2024-09-26": "121.3274",
+        "2024-09-27": "121.3560"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20240930/",
+      "sha256": "40cfcab8f0d9797a55aa8cd5b166d62328c350070e682897bfecb34c01a02694",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-10-07",
+      "published": "2024-10-07",
+      "last_update": "2024-10-07",
+      "available_at_utc": "2024-10-08T04:00:00",
+      "week_start": "2024-09-30",
+      "observations": {
+        "2024-09-30": "121.5298",
+        "2024-10-01": "121.9152",
+        "2024-10-02": "121.8154",
+        "2024-10-03": "122.3469",
+        "2024-10-04": "122.4533"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241007/",
+      "sha256": "629fa8903fcf808dd107aeacbfcb9c001518cc9cea0f9564dfb2a97b3d586765",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-10-15",
+      "published": "2024-10-15",
+      "last_update": "2024-10-15",
+      "available_at_utc": "2024-10-16T04:00:00",
+      "week_start": "2024-10-07",
+      "observations": {
+        "2024-10-07": "122.6545",
+        "2024-10-08": "122.9111",
+        "2024-10-09": "123.1373",
+        "2024-10-10": "123.3431",
+        "2024-10-11": "123.2275"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241015/",
+      "sha256": "af2bb7c5d8f59ab75677ae9f8ca59f49be7e080b7c3fce27f95ae21748cd0e13",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-10-21",
+      "published": "2024-10-21",
+      "last_update": "2024-10-21",
+      "available_at_utc": "2024-10-22T04:00:00",
+      "week_start": "2024-10-14",
+      "observations": {
+        "2024-10-15": "123.7730",
+        "2024-10-16": "124.1606",
+        "2024-10-17": "124.3466",
+        "2024-10-18": "124.1511"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241021/",
+      "sha256": "2e8c468a1ce845c33c3c43e4fa08c35f7abf8fe13170e94a66ac1b2257471b1c",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-10-28",
+      "published": "2024-10-28",
+      "last_update": "2024-10-28",
+      "available_at_utc": "2024-10-29T04:00:00",
+      "week_start": "2024-10-21",
+      "observations": {
+        "2024-10-21": "124.7004",
+        "2024-10-22": "124.6396",
+        "2024-10-23": "124.9181",
+        "2024-10-24": "124.7430",
+        "2024-10-25": "124.8418"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241028/",
+      "sha256": "ff7dead5e23ad7d1d6b6a5d598a5817e8ab6b9ee697b18beeb32c6850f426175",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-11-04",
+      "published": "2024-11-04",
+      "last_update": "2024-11-04",
+      "available_at_utc": "2024-11-05T05:00:00",
+      "week_start": "2024-10-28",
+      "observations": {
+        "2024-10-28": "125.0385",
+        "2024-10-29": "125.0952",
+        "2024-10-30": "125.0444",
+        "2024-10-31": "125.0247",
+        "2024-11-01": "125.0403"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241104/",
+      "sha256": "e426672d8f32ff530dac0cb524428593e98657836d822920a812dd97a0574cbe",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-11-12",
+      "published": "2024-11-12",
+      "last_update": "2024-11-12",
+      "available_at_utc": "2024-11-13T05:00:00",
+      "week_start": "2024-11-04",
+      "observations": {
+        "2024-11-04": "124.8168",
+        "2024-11-05": "124.7803",
+        "2024-11-06": "125.9311",
+        "2024-11-07": "125.0160",
+        "2024-11-08": "125.8066"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241112/",
+      "sha256": "3b1e91692b2f5a575087e99366343dd0620025670cef5de2d486730182e7cea2",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-11-18",
+      "published": "2024-11-18",
+      "last_update": "2024-11-18",
+      "available_at_utc": "2024-11-19T05:00:00",
+      "week_start": "2024-11-11",
+      "observations": {
+        "2024-11-12": "126.9870",
+        "2024-11-13": "127.1591",
+        "2024-11-14": "127.2123",
+        "2024-11-15": "127.1021"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241118/",
+      "sha256": "1b947b446a87bd11ebe69eccd9e2306585b62cb009b5072dcbb55b572a4c5bd1",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-11-25",
+      "published": "2024-11-25",
+      "last_update": "2024-11-25",
+      "available_at_utc": "2024-11-26T05:00:00",
+      "week_start": "2024-11-18",
+      "observations": {
+        "2024-11-18": "126.8336",
+        "2024-11-19": "126.6361",
+        "2024-11-20": "127.1023",
+        "2024-11-21": "127.3063",
+        "2024-11-22": "127.6683"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241125/",
+      "sha256": "3361fa133454682caec8bfbda64378fcdb1816f3ad72f450a47cfd0661371366",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-12-02",
+      "published": "2024-12-02",
+      "last_update": "2024-12-02",
+      "available_at_utc": "2024-12-03T05:00:00",
+      "week_start": "2024-11-25",
+      "observations": {
+        "2024-11-25": "127.2110",
+        "2024-11-26": "127.6435",
+        "2024-11-27": "127.0601",
+        "2024-11-29": "126.8114"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241202/",
+      "sha256": "245b94d5c42ddf8313942bf3848eb7f9c2e5b089554383746a0ec8f6a44f1e72",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-12-09",
+      "published": "2024-12-09",
+      "last_update": "2024-12-09",
+      "available_at_utc": "2024-12-10T05:00:00",
+      "week_start": "2024-12-02",
+      "observations": {
+        "2024-12-02": "127.3499",
+        "2024-12-03": "127.1983",
+        "2024-12-04": "126.9956",
+        "2024-12-05": "126.6638",
+        "2024-12-06": "126.9271"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241209/",
+      "sha256": "25df73ca96c7d71ae5cb1c7581ffcbdba26825d51689dcc25fb5752d5a14494d",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-12-16",
+      "published": "2024-12-16",
+      "last_update": "2024-12-16",
+      "available_at_utc": "2024-12-17T05:00:00",
+      "week_start": "2024-12-09",
+      "observations": {
+        "2024-12-09": "126.8394",
+        "2024-12-10": "127.1884",
+        "2024-12-11": "127.0950",
+        "2024-12-12": "127.2039",
+        "2024-12-13": "127.5569"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241216/",
+      "sha256": "febe324bb08736d6e8d5441d13201aa1f01bd3e00a1a3fe4fddcbb6e8296c866",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-12-23",
+      "published": "2024-12-23",
+      "last_update": "2024-12-23",
+      "available_at_utc": "2024-12-24T05:00:00",
+      "week_start": "2024-12-16",
+      "observations": {
+        "2024-12-16": "127.5235",
+        "2024-12-17": "127.7565",
+        "2024-12-18": "127.8936",
+        "2024-12-19": "128.8598",
+        "2024-12-20": "128.1411"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241223/",
+      "sha256": "ecb1ff1969077f11da8170187ba6093aa34f34a3d0b338c62e5454bf8aa2922c",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2024-12-30",
+      "published": "2024-12-30",
+      "last_update": "2024-12-30",
+      "available_at_utc": "2024-12-31T05:00:00",
+      "week_start": "2024-12-23",
+      "observations": {
+        "2024-12-23": "128.5356",
+        "2024-12-24": "128.5651",
+        "2024-12-26": "128.5679",
+        "2024-12-27": "128.6972"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20241230/",
+      "sha256": "b4afc29682cec0e527d934927074c6b973bcfda249bb7eb1a6919b43288701de",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-01-06",
+      "published": "2025-01-06",
+      "last_update": "2025-01-06",
+      "available_at_utc": "2025-01-07T05:00:00",
+      "week_start": "2024-12-30",
+      "observations": {
+        "2024-12-30": "129.0474",
+        "2024-12-31": "129.4880",
+        "2025-01-02": "129.6666",
+        "2025-01-03": "129.6721"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250106/",
+      "sha256": "c31e8f8a44a3febb94238034630db02941ee560813bbc88b0e77fcf7d31f1cdf",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-01-07",
+      "published": "2025-01-07",
+      "last_update": "2025-01-07",
+      "available_at_utc": "2025-01-08T05:00:00",
+      "week_start": "2024-12-30",
+      "observations": {
+        "2024-12-30": "129.0474",
+        "2024-12-31": "129.4880",
+        "2025-01-02": "129.6666",
+        "2025-01-03": "129.6721"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250107/",
+      "sha256": "1515559d86bcd850daf34ed2af92f5ded7c43ee66c1b7b1da234202b8c275b4e",
+      "edition": "additional_archive"
+    },
+    {
+      "archive_date": "2025-01-13",
+      "published": "2025-01-13",
+      "last_update": "2025-01-13",
+      "available_at_utc": "2025-01-14T05:00:00",
+      "week_start": "2025-01-06",
+      "observations": {
+        "2025-01-06": "128.7878",
+        "2025-01-07": "128.8574",
+        "2025-01-08": "129.3038",
+        "2025-01-09": "129.4927",
+        "2025-01-10": "130.0513"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250113/",
+      "sha256": "482d93b409f210dc5b8122520d79383524b4c0c1c071ed0bca0cc14b9fa0aa88",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-01-21",
+      "published": "2025-01-21",
+      "last_update": "2025-01-21",
+      "available_at_utc": "2025-01-22T05:00:00",
+      "week_start": "2025-01-13",
+      "observations": {
+        "2025-01-13": "130.2142",
+        "2025-01-14": "129.5812",
+        "2025-01-15": "129.4107",
+        "2025-01-16": "129.6284",
+        "2025-01-17": "129.6771"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250121/",
+      "sha256": "5a3473db475d30d7dfe498ab1d699d8df8f5414235aa92be38b72eb77e8647c8",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-01-27",
+      "published": "2025-01-27",
+      "last_update": "2025-01-27",
+      "available_at_utc": "2025-01-28T05:00:00",
+      "week_start": "2025-01-20",
+      "observations": {
+        "2025-01-21": "128.6100",
+        "2025-01-22": "128.5428",
+        "2025-01-23": "128.4336",
+        "2025-01-24": "127.6833"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250127/",
+      "sha256": "477153a56257277d2178f825e7dfb4647a259b7712b115d524510baa8419105a",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-02-03",
+      "published": "2025-02-03",
+      "last_update": "2025-02-03",
+      "available_at_utc": "2025-02-04T05:00:00",
+      "week_start": "2025-01-27",
+      "observations": {
+        "2025-01-27": "128.2856",
+        "2025-01-28": "128.4710",
+        "2025-01-29": "128.5324",
+        "2025-01-30": "128.2958",
+        "2025-01-31": "128.6686"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250203/",
+      "sha256": "0ccbf169771663c568fbac6fc705bbec0e30bcad2c98201baff31ebd48393204",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-02-10",
+      "published": "2025-02-10",
+      "last_update": "2025-02-10",
+      "available_at_utc": "2025-02-11T05:00:00",
+      "week_start": "2025-02-03",
+      "observations": {
+        "2025-02-03": "129.2815",
+        "2025-02-04": "128.2993",
+        "2025-02-05": "128.1725",
+        "2025-02-06": "128.3958",
+        "2025-02-07": "128.6144"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250210/",
+      "sha256": "0e3992015d4d8a33538fddc7be781ec53ccd55591f2e896bf796a6dbdaa152b7",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-02-18",
+      "published": "2025-02-18",
+      "last_update": "2025-02-18",
+      "available_at_utc": "2025-02-19T05:00:00",
+      "week_start": "2025-02-10",
+      "observations": {
+        "2025-02-10": "128.8215",
+        "2025-02-11": "128.6290",
+        "2025-02-12": "128.5321",
+        "2025-02-13": "128.0821",
+        "2025-02-14": "127.3505"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250218/",
+      "sha256": "8d825246423d5eb32f6f1b117824c8807c9e1fd10bfcecfe3f0d9da24c1570f3",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-02-24",
+      "published": "2025-02-24",
+      "last_update": "2025-02-24",
+      "available_at_utc": "2025-02-25T05:00:00",
+      "week_start": "2025-02-17",
+      "observations": {
+        "2025-02-18": "127.5010",
+        "2025-02-19": "127.9207",
+        "2025-02-20": "127.3057",
+        "2025-02-21": "127.3285"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250224/",
+      "sha256": "39d75ba44716bb82944e15a8b94d7b55013dac339f5402102dd691b7d9c55b2b",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-03-03",
+      "published": "2025-03-03",
+      "last_update": "2025-03-03",
+      "available_at_utc": "2025-03-04T05:00:00",
+      "week_start": "2025-02-24",
+      "observations": {
+        "2025-02-24": "127.3749",
+        "2025-02-25": "127.5544",
+        "2025-02-26": "127.4762",
+        "2025-02-27": "128.1589",
+        "2025-02-28": "128.4646"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250303/",
+      "sha256": "7268078e64d1fc77e746e5371e75f5b4c84d8f994e0f0df3aaa628c31598c5ed",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-03-10",
+      "published": "2025-03-10",
+      "last_update": "2025-03-10",
+      "available_at_utc": "2025-03-11T04:00:00",
+      "week_start": "2025-03-03",
+      "observations": {
+        "2025-03-03": "127.9558",
+        "2025-03-04": "128.1864",
+        "2025-03-05": "126.7441",
+        "2025-03-06": "126.3526",
+        "2025-03-07": "126.2243"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250310/",
+      "sha256": "3c7cf96717853b6b470e07160cdd7570828f200474b0f9f9d5910c30ffe1552f",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-03-17",
+      "published": "2025-03-17",
+      "last_update": "2025-03-17",
+      "available_at_utc": "2025-03-18T04:00:00",
+      "week_start": "2025-03-10",
+      "observations": {
+        "2025-03-10": "126.5199",
+        "2025-03-11": "126.2896",
+        "2025-03-12": "126.1251",
+        "2025-03-13": "126.2551",
+        "2025-03-14": "125.9538"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250317/",
+      "sha256": "8304f905ba50891baf0832d511f9b9e9d36ccab3d216ef839f1c365096a5f750",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-03-24",
+      "published": "2025-03-24",
+      "last_update": "2025-03-24",
+      "available_at_utc": "2025-03-25T04:00:00",
+      "week_start": "2025-03-17",
+      "observations": {
+        "2025-03-17": "125.6291",
+        "2025-03-18": "125.7402",
+        "2025-03-19": "126.0515",
+        "2025-03-20": "126.2370",
+        "2025-03-21": "126.5090"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250324/",
+      "sha256": "7bbb52b32cce21933cdb77d3a1b3b4707005f5f6c1ad12c42cad8e1877561d5b",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-03-31",
+      "published": "2025-03-31",
+      "last_update": "2025-03-31",
+      "available_at_utc": "2025-04-01T04:00:00",
+      "week_start": "2025-03-24",
+      "observations": {
+        "2025-03-24": "126.4403",
+        "2025-03-25": "126.3075",
+        "2025-03-26": "126.4839",
+        "2025-03-27": "126.6098",
+        "2025-03-28": "126.6599"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250331/",
+      "sha256": "65a0e0afde1d948ca9ff03cb07783b6f1361bfd4c381a8bb4119d8956276b995",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-04-07",
+      "published": "2025-04-07",
+      "last_update": "2025-04-07",
+      "available_at_utc": "2025-04-08T04:00:00",
+      "week_start": "2025-03-31",
+      "observations": {
+        "2025-03-31": "126.9402",
+        "2025-04-01": "126.6783",
+        "2025-04-02": "126.6284",
+        "2025-04-03": "125.0254",
+        "2025-04-04": "126.0693"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250407/",
+      "sha256": "04f3006868738388387213379e3db1505610ccd4978421f2ec890f82ff133585",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-04-14",
+      "published": "2025-04-14",
+      "last_update": "2025-04-14",
+      "available_at_utc": "2025-04-15T04:00:00",
+      "week_start": "2025-04-07",
+      "observations": {
+        "2025-04-07": "127.0629",
+        "2025-04-08": "127.1122",
+        "2025-04-09": "126.8819",
+        "2025-04-10": "125.3694",
+        "2025-04-11": "124.3156"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250414/",
+      "sha256": "118c376cca32be1f772b9816dcd7e7d6fcc461b5ad08e4ec90088b40a16c7cd7",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-04-21",
+      "published": "2025-04-21",
+      "last_update": "2025-04-21",
+      "available_at_utc": "2025-04-22T04:00:00",
+      "week_start": "2025-04-14",
+      "observations": {
+        "2025-04-14": "123.9908",
+        "2025-04-15": "124.1129",
+        "2025-04-16": "123.6167",
+        "2025-04-17": "123.4733",
+        "2025-04-18": "123.3365"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250421/",
+      "sha256": "d247e89e6385b2cd770eadd3e6a4e000de7a5746b000749f69168d8dc883f447",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-04-28",
+      "published": "2025-04-28",
+      "last_update": "2025-04-28",
+      "available_at_utc": "2025-04-29T04:00:00",
+      "week_start": "2025-04-21",
+      "observations": {
+        "2025-04-21": "122.6770",
+        "2025-04-22": "122.7879",
+        "2025-04-23": "123.3750",
+        "2025-04-24": "123.2850",
+        "2025-04-25": "123.2454"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250428/",
+      "sha256": "05eb18eba08244922c9d2d50be4ff3ad81787f91b9129a5efafc658725786b1c",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-05-05",
+      "published": "2025-05-05",
+      "last_update": "2025-05-05",
+      "available_at_utc": "2025-05-06T04:00:00",
+      "week_start": "2025-04-28",
+      "observations": {
+        "2025-04-28": "123.0856",
+        "2025-04-29": "122.9514",
+        "2025-04-30": "122.9440",
+        "2025-05-01": "123.4811",
+        "2025-05-02": "122.8590"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250505/",
+      "sha256": "07d37096010f47422c87e891e51fc3120c546efc961dd0835d3fcc4aa6c5567a",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-05-12",
+      "published": "2025-05-12",
+      "last_update": "2025-05-12",
+      "available_at_utc": "2025-05-13T04:00:00",
+      "week_start": "2025-05-05",
+      "observations": {
+        "2025-05-05": "122.6335",
+        "2025-05-06": "122.3907",
+        "2025-05-07": "122.4652",
+        "2025-05-08": "123.1019",
+        "2025-05-09": "122.8790"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250512/",
+      "sha256": "8978cd24d09096f76b99a31c91c60080d86e69d99f0b6f8fe88281252a1cb38e",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-05-19",
+      "published": "2025-05-19",
+      "last_update": "2025-05-19",
+      "available_at_utc": "2025-05-20T04:00:00",
+      "week_start": "2025-05-12",
+      "observations": {
+        "2025-05-12": "123.7948",
+        "2025-05-13": "123.2905",
+        "2025-05-14": "123.0145",
+        "2025-05-15": "123.1492",
+        "2025-05-16": "123.3969"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250519/",
+      "sha256": "863173d889439e7c6f2f1e7f2fd67407e08cc958efbb00041b8ba04bfd24b6eb",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-05-27",
+      "published": "2025-05-27",
+      "last_update": "2025-05-27",
+      "available_at_utc": "2025-05-28T04:00:00",
+      "week_start": "2025-05-19",
+      "observations": {
+        "2025-05-19": "122.7649",
+        "2025-05-20": "122.6730",
+        "2025-05-21": "122.1012",
+        "2025-05-22": "122.3865",
+        "2025-05-23": "121.7283"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250527/",
+      "sha256": "03c8ef641bbb0aa7ce8c9c689c821b969f401ca32bdccfb5c8b34442be128d71",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-06-02",
+      "published": "2025-06-02",
+      "last_update": "2025-06-02",
+      "available_at_utc": "2025-06-03T04:00:00",
+      "week_start": "2025-05-26",
+      "observations": {
+        "2025-05-27": "121.9634",
+        "2025-05-28": "122.3295",
+        "2025-05-29": "121.9108",
+        "2025-05-30": "122.1112"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250602/",
+      "sha256": "2e49ef2e3ef35404ff40eda9d0b419fa14a90b3babab6b25483a7abdd4819134",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-06-09",
+      "published": "2025-06-09",
+      "last_update": "2025-06-09",
+      "available_at_utc": "2025-06-10T04:00:00",
+      "week_start": "2025-06-02",
+      "observations": {
+        "2025-06-02": "121.5490",
+        "2025-06-03": "121.8080",
+        "2025-06-04": "121.4093",
+        "2025-06-05": "121.3178",
+        "2025-06-06": "121.5217"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250609/",
+      "sha256": "f71b548d1e394900bac454cd3ca81e6f92b434a0e38b266600ac96db3a8065b8",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-06-16",
+      "published": "2025-06-16",
+      "last_update": "2025-06-16",
+      "available_at_utc": "2025-06-17T04:00:00",
+      "week_start": "2025-06-09",
+      "observations": {
+        "2025-06-09": "121.2757",
+        "2025-06-10": "121.4134",
+        "2025-06-11": "120.9763",
+        "2025-06-12": "120.5650",
+        "2025-06-13": "120.7131"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250616/",
+      "sha256": "ce63bbc9624ecc5f3e74230b8dfa879654dedb8c754c30c8923b175cf3d34029",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-06-23",
+      "published": "2025-06-23",
+      "last_update": "2025-06-23",
+      "available_at_utc": "2025-06-24T04:00:00",
+      "week_start": "2025-06-16",
+      "observations": {
+        "2025-06-16": "120.5449",
+        "2025-06-17": "120.8862",
+        "2025-06-18": "121.1093",
+        "2025-06-20": "121.4110"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250623/",
+      "sha256": "aeb3e013d3873a7305492c949e5b9d67b9135dd000abb33d7e511642afcb7feb",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-06-30",
+      "published": "2025-06-30",
+      "last_update": "2025-06-30",
+      "available_at_utc": "2025-07-01T04:00:00",
+      "week_start": "2025-06-23",
+      "observations": {
+        "2025-06-23": "121.5412",
+        "2025-06-24": "120.7549",
+        "2025-06-25": "120.7333",
+        "2025-06-26": "120.0587",
+        "2025-06-27": "120.0786"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250630/",
+      "sha256": "98038dcefde4aa75f259a225636bd5982dcee11ca59ce7d34a17ca04f054b503",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-07-07",
+      "published": "2025-07-07",
+      "last_update": "2025-07-07",
+      "available_at_utc": "2025-07-08T04:00:00",
+      "week_start": "2025-06-30",
+      "observations": {
+        "2025-06-30": "119.8269",
+        "2025-07-01": "119.7678",
+        "2025-07-02": "119.7289",
+        "2025-07-03": "119.6678"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250707/",
+      "sha256": "fea7ae2c245e9df9816fdb129833c505af45f8a77919ca55cf30156919b33923",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-07-14",
+      "published": "2025-07-14",
+      "last_update": "2025-07-14",
+      "available_at_utc": "2025-07-15T04:00:00",
+      "week_start": "2025-07-07",
+      "observations": {
+        "2025-07-07": "120.0481",
+        "2025-07-08": "120.2589",
+        "2025-07-09": "120.1608",
+        "2025-07-10": "120.2530",
+        "2025-07-11": "120.3354"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250714/",
+      "sha256": "98f0e64c8d43cc17d6826cd626d5226840f02541ff863c85a5070c6e34bed13c",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-07-21",
+      "published": "2025-07-21",
+      "last_update": "2025-07-21",
+      "available_at_utc": "2025-07-22T04:00:00",
+      "week_start": "2025-07-14",
+      "observations": {
+        "2025-07-14": "120.6252",
+        "2025-07-15": "120.9095",
+        "2025-07-16": "120.8232",
+        "2025-07-17": "121.0417",
+        "2025-07-18": "120.7674"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250721/",
+      "sha256": "5b3f1bd51a975bcf6850999d8bc4d4a765dc7d0185f1d9fdef3e12e3a4ba5369",
+      "edition": "first_weekly"
+    },
+    {
+      "archive_date": "2025-07-28",
+      "published": "2025-07-28",
+      "last_update": "2025-07-28",
+      "available_at_utc": "2025-07-29T04:00:00",
+      "week_start": "2025-07-21",
+      "observations": {
+        "2025-07-21": "120.4157",
+        "2025-07-22": "120.1036",
+        "2025-07-23": "119.9888",
+        "2025-07-24": "119.9892",
+        "2025-07-25": "120.4082"
+      },
+      "url": "https://www.federalreserve.gov/releases/h10/20250728/",
+      "sha256": "90825e57fc161b0b280fa67c6ef0778c453d7d7f2475e409ce0220c01fdbc500",
+      "edition": "first_weekly"
+    }
+  ],
+  "vintage_checks": [
+    {
+      "vintage_date": "2021-12-13",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&cosd=2021-12-06&coed=2021-12-10&vintage_date=2021-12-13",
+      "sha256": "c501a9920323e02cab9c424400fab5eae7052a9e6d967bed89154b9212a866f3",
+      "matched": true,
+      "published_values": 5,
+      "vintage_values": 5
+    },
+    {
+      "vintage_date": "2022-07-05",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&cosd=2022-06-27&coed=2022-07-01&vintage_date=2022-07-05",
+      "sha256": "4603fddce12c9b0295d9bdc28f703dc2921028824cb3326e24eaed8f9ba7d814",
+      "matched": true,
+      "published_values": 5,
+      "vintage_values": 5
+    },
+    {
+      "vintage_date": "2022-12-27",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&cosd=2022-12-19&coed=2022-12-23&vintage_date=2022-12-27",
+      "sha256": "cbc1257816d812a145461d7c9d1b82cc23bba8cabe01b5c54064e3d58169f190",
+      "matched": true,
+      "published_values": 5,
+      "vintage_values": 5
+    },
+    {
+      "vintage_date": "2023-01-09",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&cosd=2023-01-02&coed=2023-01-06&vintage_date=2023-01-09",
+      "sha256": "f38fa85f98fccac15854dd0ec6ef9f888bc881b8d03eb29a4d894f05eb4bb074",
+      "matched": true,
+      "published_values": 4,
+      "vintage_values": 4
+    },
+    {
+      "vintage_date": "2024-01-08",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&cosd=2024-01-01&coed=2024-01-05&vintage_date=2024-01-08",
+      "sha256": "e72f169542a155eeebd1e6c6948cbc9dd549783487bde50807229d5d18a1509b",
+      "matched": true,
+      "published_values": 4,
+      "vintage_values": 4
+    },
+    {
+      "vintage_date": "2024-01-16",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&cosd=2024-01-08&coed=2024-01-12&vintage_date=2024-01-16",
+      "sha256": "734604953f099d4b75f587dd03d6d1ab4d9d9f3efb1503ddc7211a6f37fea905",
+      "matched": true,
+      "published_values": 5,
+      "vintage_values": 5
+    },
+    {
+      "vintage_date": "2024-08-05",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&cosd=2024-07-29&coed=2024-08-02&vintage_date=2024-08-05",
+      "sha256": "5593044725ba71b6cdc3c17e0baa561d6dc88e5b54e17b1b5ed517152f22f9a9",
+      "matched": true,
+      "published_values": 5,
+      "vintage_values": 5
+    },
+    {
+      "vintage_date": "2025-01-06",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&cosd=2024-12-30&coed=2025-01-03&vintage_date=2025-01-06",
+      "sha256": "ce9607b8d8b09d4bc93b9adef3b80586f6e6de2705fa040efa51adfb3ababd3f",
+      "matched": true,
+      "published_values": 4,
+      "vintage_values": 4
+    },
+    {
+      "vintage_date": "2025-07-28",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&cosd=2025-07-21&coed=2025-07-25&vintage_date=2025-07-28",
+      "sha256": "8a57268c444533f554cc6ebad13849876dcdaa4f8726ad73a4109ac3deda8dc4",
+      "matched": true,
+      "published_values": 5,
+      "vintage_values": 5
+    }
+  ]
+}

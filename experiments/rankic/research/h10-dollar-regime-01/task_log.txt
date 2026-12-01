@@ -1,0 +1,2 @@
+[qwen-research] H.10 fit 2023-01-01: 1280 training, 1795 evaluation rows
+[qwen-research] H.10 fit 2024-01-01: 1280 training, 2860 evaluation rows

@@ -3,21 +3,22 @@
   "reviewed_reference": "56389cc96e93ec3783547c568ecf9fb673636df0",
   "starting_head": "fdd8c8f40c8542092af50bf25b6cf3fa27904d7f",
   "starting_tree": "clean",
-  "phase": "future_asset_pairs_complete",
+  "phase": "h10_dollar_regime_complete",
   "budget": {"gpu_total_limit_seconds": 28800, "diagnostic_limit_seconds": 3600, "charged_seconds": 3418, "charged_diagnostic_seconds": 3418, "counting": "按每次分配至释放的墙钟秒数向上取整。诊断账本保守计入同一分配落在诊断时限内的时间。", "receipt_directory": ".colab-downloads/research-runtime"},
-  "remote": {"platform": "Colab", "accelerator": "NONE", "session": "qwen-research-6eab213f37", "batch": "future-asset-pairs-cpu-01", "status": "released", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0, "assigned": 1796106047.6033702, "released": 1796106165.6535878, "persistent_storage": null, "source_bundle_sha256": "22b24f3910d546bcbd30d527de99cca1acea482d5b4df86435f0af8fbfd5eb4b"},
+  "remote": {"platform": "Colab", "accelerator": "NONE", "session": "qwen-research-73ecb472d8", "batch": "h10-dollar-cpu-01", "status": "released", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0, "assigned": 1796110515.893711, "released": 1796110628.710099, "controller_exit_code": 0, "persistent_storage": null, "source_bundle_sha256": "efe2d7f291105056ea4e62bc022d2222ce6f1bcd3cff31c5b9b99332dfaf8101"},
   "previous_batches": [
     {"batch": "development-t4-01", "session": "qwen-research-f7cc1764cc", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 1684, "assigned": 1796052067.0679245, "released": 1796053750.3136723, "controller_exit_code": 1, "source_bundle_sha256": "4d32b510daa40cc431d316b87c43befc5d086ca4bfe16921ffdb0a5a6e525a55"},
     {"batch": "development-t4-02", "session": "qwen-research-4fc3f0978e", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 1337, "assigned": 1796053943.6503968, "released": 1796055279.7555003, "controller_exit_code": 1, "source_bundle_sha256": "c5573965e8b9170d8b09ce538cf7ccb5fc9f470acccac0266585ce102784151c"},
-    {"batch": "readout-curve-t4-01", "session": "qwen-research-264116ab6a", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 397, "assigned": 1796059086.3670042, "released": 1796059482.5470047, "controller_exit_code": 0, "source_bundle_sha256": "fc7c78dbb6e6335a9ed8f42d9aff2d6ae30318d099f9f2eaa03f992b67b580f4"}
+    {"batch": "readout-curve-t4-01", "session": "qwen-research-264116ab6a", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 397, "assigned": 1796059086.3670042, "released": 1796059482.5470047, "controller_exit_code": 0, "source_bundle_sha256": "fc7c78dbb6e6335a9ed8f42d9aff2d6ae30318d099f9f2eaa03f992b67b580f4"},
+    {"batch": "future-asset-pairs-cpu-01", "accelerator": "NONE", "session": "qwen-research-6eab213f37", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0, "assigned": 1796106047.6033702, "released": 1796106165.6535878, "source_bundle_sha256": "22b24f3910d546bcbd30d527de99cca1acea482d5b4df86435f0af8fbfd5eb4b"}
   ],
   "qwen": {"model": "Qwen/Qwen3-0.6B", "revision": "c1899de289a04d12100db370d81485cdf75e47ca", "remote_cache_status": "verified_then_released", "manifest": "prepare-readout-curve-t4-01/report.json", "first_manifest": "prepare-t4-01/report.json"},
-  "model_code_sha256": "bdb6da3b3db40216fb7b3745ddcf42b6370dc31605452b4afe95e2cbb84dae3f",
+  "model_code_sha256": "2e6e8eb090d88c76800c56bbe5f2781980949e005d89dd638ef2e2c290fff64e",
   "data_scope": {"phase": "validation", "raw_stop_exclusive": "2025-08-01", "spent_confirmation": "../forward-confirmation/validation/holdout_access.jsonl"},
-  "completed": ["archive-evidence", "prepare-t4-01", "resume-t4-01", "input-numeric-cpu", "input-t4-01", "control-labels-cpu", "candidate-audit", "readout-t4-01", "descriptor-numeric-01", "compare-public-price-01", "windows-worker-smoke", "readout-latest-numeric-01", "readout-single-latent-01", "sync-refresh-check", "prepare-t4-02", "future-qwen-screen-02", "verify-and-release", "readout-curve-source-coverage", "readout-curve-public-coverage", "readout-curve-numeric-01", "prepare-readout-curve-t4-01", "readout-curve-qwen-01", "verify-readout-curve-and-release", "future-asset-pairs-01", "verify-future-asset-pairs-and-release"],
+  "completed": ["archive-evidence", "prepare-t4-01", "resume-t4-01", "input-numeric-cpu", "input-t4-01", "control-labels-cpu", "candidate-audit", "readout-t4-01", "descriptor-numeric-01", "compare-public-price-01", "windows-worker-smoke", "readout-latest-numeric-01", "readout-single-latent-01", "sync-refresh-check", "prepare-t4-02", "future-qwen-screen-02", "verify-and-release", "readout-curve-source-coverage", "readout-curve-public-coverage", "readout-curve-numeric-01", "prepare-readout-curve-t4-01", "readout-curve-qwen-01", "verify-readout-curve-and-release", "future-asset-pairs-01", "verify-future-asset-pairs-and-release", "h10-dollar-regime-01-audit", "h10-dollar-regime-01", "verify-h10-dollar-regime-and-release"],
   "active": [],
   "pending": [],
-  "decision": {"engineering_baseline": "factor_train_median", "expand_qwen": false, "expand_public_price_controls": false, "evidence": "future-asset-pairs-01/report.json"},
+  "decision": {"engineering_baseline": "factor_train_median", "expand_qwen": false, "expand_public_price_controls": false, "evidence": "h10-dollar-regime-01/report.json"},
   "readout_learning_curve": {
     "tier_days": [16, 64, 256], "evaluation_days_per_fold": 90, "source_assets": 32, "public_alpha_channels": 145,
     "specification": "specs/readout-curve-numeric-01.json", "model_code_sha256": "e2cac8c946b822a7ea56c0d9cc3321f1accfbcbfe74a7f289b2d8b715a149c22",
@@ -25,5 +26,6 @@
     "qwen": {"batch": "readout-curve-t4-01", "status": "released", "specification": "specs/readout-curve-qwen-01.json", "gpu_diagnostic_seconds_at_start": 579, "gate_model": "cross_section_ridge", "gate_training_days": 16, "report": "readout-curve-qwen-01/report.json"},
     "decision": {"readout": "cross_section_ridge", "passing_train_days": [16, 64, 256], "prioritize_explicit_asset_pairs": true, "expand_qwen": false, "public_alpha_gain_consistent": false, "raw_stop_exclusive": "2024-04-01"}
   },
-  "future_asset_pairs": {"specification": "specs/future-asset-pairs-01.json", "report": "future-asset-pairs-01/report.json", "receipt": "future-asset-pairs-01/receipt.json", "train_days_per_fold": 96, "paired_validation_days": 931, "completed_fits": 6, "mae_gate_passed": false, "top3_gate_passed": false}
+  "future_asset_pairs": {"specification": "specs/future-asset-pairs-01.json", "report": "future-asset-pairs-01/report.json", "receipt": "future-asset-pairs-01/receipt.json", "train_days_per_fold": 96, "paired_validation_days": 931, "completed_fits": 6, "mae_gate_passed": false, "top3_gate_passed": false},
+  "h10_dollar_regime": {"specification": "specs/h10-dollar-regime-01.json", "audit": "h10-dollar-regime-01-audit/coverage_audit.json", "report": "h10-dollar-regime-01/report.json", "receipt": "h10-dollar-regime-01/receipt.json", "train_days_per_fold": 256, "paired_validation_days": 931, "completed_fits": 4, "supports_development_followup": false}
 }

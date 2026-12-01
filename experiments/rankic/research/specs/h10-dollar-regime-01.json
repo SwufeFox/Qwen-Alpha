@@ -1,0 +1,1442 @@
+{
+  "task_id": "h10-dollar-regime-01",
+  "stage": "h10_dollar_regime",
+  "device": "cpu",
+  "timeout_seconds": 600,
+  "config": {
+    "data": {
+      "start": "2022-01-01",
+      "end": "2025-08-01",
+      "assets": [
+        "btc",
+        "eth",
+        "ltc",
+        "xrp",
+        "bch",
+        "etc",
+        "xmr",
+        "zec",
+        "dash",
+        "doge",
+        "ada",
+        "xlm",
+        "eos",
+        "xtz",
+        "link",
+        "dcr",
+        "dot",
+        "uni",
+        "aave",
+        "dgb",
+        "neo",
+        "zrx",
+        "algo",
+        "sushi",
+        "trx",
+        "yfi",
+        "bat",
+        "comp",
+        "mkr",
+        "icp",
+        "crv",
+        "snx"
+      ],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "test_start": "2025-08-01",
+      "holdout_families": [
+        "drawdown"
+      ],
+      "gap_days": 0,
+      "max_train_dates": null,
+      "max_eval_dates": null
+    },
+    "encoder": {
+      "window": 64
+    },
+    "inference": {
+      "block_length": 28,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    }
+  },
+  "dataset_sha256": "a2edaca4c4c10379d08ac8aed1502b078094f929116a1e627bf94950fe65ed1a",
+  "parent_experiment": "future-qwen-screen-02",
+  "expected_development_folds": [
+    {
+      "fold": "2023-01-01",
+      "train": {
+        "samples": 480,
+        "dates": 96
+      },
+      "evaluate": {
+        "seen": {
+          "samples": 1795,
+          "dates": 359
+        }
+      }
+    },
+    {
+      "fold": "2024-01-01",
+      "train": {
+        "samples": 480,
+        "dates": 96
+      },
+      "evaluate": {
+        "seen": {
+          "samples": 2860,
+          "dates": 572
+        }
+      }
+    }
+  ],
+  "h10_source_manifest_sha256": "9d991600a2b3e7e4597e131aa9583c79f2e4e29a43ed7a16bd0a7e4bdfcea476",
+  "releases": [
+    {
+      "published": "2021-12-13",
+      "available_at_utc": "2021-12-14T05:00:00",
+      "week_start": "2021-12-06",
+      "observation": "2021-12-10",
+      "value": "115.9847"
+    },
+    {
+      "published": "2021-12-20",
+      "available_at_utc": "2021-12-21T05:00:00",
+      "week_start": "2021-12-13",
+      "observation": "2021-12-17",
+      "value": "116.2114"
+    },
+    {
+      "published": "2021-12-27",
+      "available_at_utc": "2021-12-28T05:00:00",
+      "week_start": "2021-12-20",
+      "observation": "2021-12-23",
+      "value": "115.9533"
+    },
+    {
+      "published": "2022-01-03",
+      "available_at_utc": "2022-01-04T05:00:00",
+      "week_start": "2021-12-27",
+      "observation": "2021-12-30",
+      "value": "115.3163"
+    },
+    {
+      "published": "2022-01-10",
+      "available_at_utc": "2022-01-11T05:00:00",
+      "week_start": "2022-01-03",
+      "observation": "2022-01-07",
+      "value": "115.0949"
+    },
+    {
+      "published": "2022-01-18",
+      "available_at_utc": "2022-01-19T05:00:00",
+      "week_start": "2022-01-10",
+      "observation": "2022-01-14",
+      "value": "114.4295"
+    },
+    {
+      "published": "2022-01-24",
+      "available_at_utc": "2022-01-25T05:00:00",
+      "week_start": "2022-01-17",
+      "observation": "2022-01-21",
+      "value": "114.6534"
+    },
+    {
+      "published": "2022-01-31",
+      "available_at_utc": "2022-02-01T05:00:00",
+      "week_start": "2022-01-24",
+      "observation": "2022-01-28",
+      "value": "116.0637"
+    },
+    {
+      "published": "2022-02-07",
+      "available_at_utc": "2022-02-08T05:00:00",
+      "week_start": "2022-01-31",
+      "observation": "2022-02-04",
+      "value": "115.1732"
+    },
+    {
+      "published": "2022-02-14",
+      "available_at_utc": "2022-02-15T05:00:00",
+      "week_start": "2022-02-07",
+      "observation": "2022-02-11",
+      "value": "114.8964"
+    },
+    {
+      "published": "2022-02-22",
+      "available_at_utc": "2022-02-23T05:00:00",
+      "week_start": "2022-02-14",
+      "observation": "2022-02-18",
+      "value": "114.8487"
+    },
+    {
+      "published": "2022-02-28",
+      "available_at_utc": "2022-03-01T05:00:00",
+      "week_start": "2022-02-21",
+      "observation": "2022-02-25",
+      "value": "115.3149"
+    },
+    {
+      "published": "2022-03-07",
+      "available_at_utc": "2022-03-08T05:00:00",
+      "week_start": "2022-02-28",
+      "observation": "2022-03-04",
+      "value": "116.7313"
+    },
+    {
+      "published": "2022-03-14",
+      "available_at_utc": "2022-03-15T04:00:00",
+      "week_start": "2022-03-07",
+      "observation": "2022-03-11",
+      "value": "117.1415"
+    },
+    {
+      "published": "2022-03-21",
+      "available_at_utc": "2022-03-22T04:00:00",
+      "week_start": "2022-03-14",
+      "observation": "2022-03-18",
+      "value": "116.2705"
+    },
+    {
+      "published": "2022-03-28",
+      "available_at_utc": "2022-03-29T04:00:00",
+      "week_start": "2022-03-21",
+      "observation": "2022-03-25",
+      "value": "115.9580"
+    },
+    {
+      "published": "2022-04-04",
+      "available_at_utc": "2022-04-05T04:00:00",
+      "week_start": "2022-03-28",
+      "observation": "2022-04-01",
+      "value": "115.6251"
+    },
+    {
+      "published": "2022-04-11",
+      "available_at_utc": "2022-04-12T04:00:00",
+      "week_start": "2022-04-04",
+      "observation": "2022-04-08",
+      "value": "116.5353"
+    },
+    {
+      "published": "2022-04-18",
+      "available_at_utc": "2022-04-19T04:00:00",
+      "week_start": "2022-04-11",
+      "observation": "2022-04-15",
+      "value": "116.8441"
+    },
+    {
+      "published": "2022-04-25",
+      "available_at_utc": "2022-04-26T04:00:00",
+      "week_start": "2022-04-18",
+      "observation": "2022-04-22",
+      "value": "118.1736"
+    },
+    {
+      "published": "2022-05-02",
+      "available_at_utc": "2022-05-03T04:00:00",
+      "week_start": "2022-04-25",
+      "observation": "2022-04-29",
+      "value": "119.6421"
+    },
+    {
+      "published": "2022-05-09",
+      "available_at_utc": "2022-05-10T04:00:00",
+      "week_start": "2022-05-02",
+      "observation": "2022-05-06",
+      "value": "120.0159"
+    },
+    {
+      "published": "2022-05-16",
+      "available_at_utc": "2022-05-17T04:00:00",
+      "week_start": "2022-05-09",
+      "observation": "2022-05-13",
+      "value": "120.9998"
+    },
+    {
+      "published": "2022-05-23",
+      "available_at_utc": "2022-05-24T04:00:00",
+      "week_start": "2022-05-16",
+      "observation": "2022-05-20",
+      "value": "119.5020"
+    },
+    {
+      "published": "2022-05-31",
+      "available_at_utc": "2022-06-01T04:00:00",
+      "week_start": "2022-05-23",
+      "observation": "2022-05-27",
+      "value": "118.4545"
+    },
+    {
+      "published": "2022-06-06",
+      "available_at_utc": "2022-06-07T04:00:00",
+      "week_start": "2022-05-30",
+      "observation": "2022-06-03",
+      "value": "118.4066"
+    },
+    {
+      "published": "2022-06-13",
+      "available_at_utc": "2022-06-14T04:00:00",
+      "week_start": "2022-06-06",
+      "observation": "2022-06-10",
+      "value": "120.1624"
+    },
+    {
+      "published": "2022-06-21",
+      "available_at_utc": "2022-06-22T04:00:00",
+      "week_start": "2022-06-13",
+      "observation": "2022-06-17",
+      "value": "121.3486"
+    },
+    {
+      "published": "2022-06-27",
+      "available_at_utc": "2022-06-28T04:00:00",
+      "week_start": "2022-06-20",
+      "observation": "2022-06-24",
+      "value": "120.5844"
+    },
+    {
+      "published": "2022-07-05",
+      "available_at_utc": "2022-07-06T04:00:00",
+      "week_start": "2022-06-27",
+      "observation": "2022-07-01",
+      "value": "121.5779"
+    },
+    {
+      "published": "2022-07-11",
+      "available_at_utc": "2022-07-12T04:00:00",
+      "week_start": "2022-07-04",
+      "observation": "2022-07-08",
+      "value": "122.5503"
+    },
+    {
+      "published": "2022-07-18",
+      "available_at_utc": "2022-07-19T04:00:00",
+      "week_start": "2022-07-11",
+      "observation": "2022-07-15",
+      "value": "123.5454"
+    },
+    {
+      "published": "2022-07-25",
+      "available_at_utc": "2022-07-26T04:00:00",
+      "week_start": "2022-07-18",
+      "observation": "2022-07-22",
+      "value": "122.5116"
+    },
+    {
+      "published": "2022-08-01",
+      "available_at_utc": "2022-08-02T04:00:00",
+      "week_start": "2022-07-25",
+      "observation": "2022-07-29",
+      "value": "121.8526"
+    },
+    {
+      "published": "2022-08-08",
+      "available_at_utc": "2022-08-09T04:00:00",
+      "week_start": "2022-08-01",
+      "observation": "2022-08-05",
+      "value": "122.4107"
+    },
+    {
+      "published": "2022-08-15",
+      "available_at_utc": "2022-08-16T04:00:00",
+      "week_start": "2022-08-08",
+      "observation": "2022-08-12",
+      "value": "121.1306"
+    },
+    {
+      "published": "2022-08-22",
+      "available_at_utc": "2022-08-23T04:00:00",
+      "week_start": "2022-08-15",
+      "observation": "2022-08-19",
+      "value": "123.1541"
+    },
+    {
+      "published": "2022-08-29",
+      "available_at_utc": "2022-08-30T04:00:00",
+      "week_start": "2022-08-22",
+      "observation": "2022-08-26",
+      "value": "123.2019"
+    },
+    {
+      "published": "2022-09-06",
+      "available_at_utc": "2022-09-07T04:00:00",
+      "week_start": "2022-08-29",
+      "observation": "2022-09-02",
+      "value": "123.9261"
+    },
+    {
+      "published": "2022-09-12",
+      "available_at_utc": "2022-09-13T04:00:00",
+      "week_start": "2022-09-05",
+      "observation": "2022-09-09",
+      "value": "123.9551"
+    },
+    {
+      "published": "2022-09-19",
+      "available_at_utc": "2022-09-20T04:00:00",
+      "week_start": "2022-09-12",
+      "observation": "2022-09-16",
+      "value": "125.0338"
+    },
+    {
+      "published": "2022-09-26",
+      "available_at_utc": "2022-09-27T04:00:00",
+      "week_start": "2022-09-19",
+      "observation": "2022-09-23",
+      "value": "127.4232"
+    },
+    {
+      "published": "2022-10-03",
+      "available_at_utc": "2022-10-04T04:00:00",
+      "week_start": "2022-09-26",
+      "observation": "2022-09-30",
+      "value": "127.6413"
+    },
+    {
+      "published": "2022-10-11",
+      "available_at_utc": "2022-10-12T04:00:00",
+      "week_start": "2022-10-03",
+      "observation": "2022-10-07",
+      "value": "127.4628"
+    },
+    {
+      "published": "2022-10-17",
+      "available_at_utc": "2022-10-18T04:00:00",
+      "week_start": "2022-10-10",
+      "observation": "2022-10-14",
+      "value": "128.4973"
+    },
+    {
+      "published": "2022-10-24",
+      "available_at_utc": "2022-10-25T04:00:00",
+      "week_start": "2022-10-17",
+      "observation": "2022-10-21",
+      "value": "127.8337"
+    },
+    {
+      "published": "2022-10-31",
+      "available_at_utc": "2022-11-01T04:00:00",
+      "week_start": "2022-10-24",
+      "observation": "2022-10-28",
+      "value": "127.3892"
+    },
+    {
+      "published": "2022-11-07",
+      "available_at_utc": "2022-11-08T05:00:00",
+      "week_start": "2022-10-31",
+      "observation": "2022-11-04",
+      "value": "127.3506"
+    },
+    {
+      "published": "2022-11-14",
+      "available_at_utc": "2022-11-15T05:00:00",
+      "week_start": "2022-11-07",
+      "observation": "2022-11-10",
+      "value": "124.8818"
+    },
+    {
+      "published": "2022-11-21",
+      "available_at_utc": "2022-11-22T05:00:00",
+      "week_start": "2022-11-14",
+      "observation": "2022-11-18",
+      "value": "123.9828"
+    },
+    {
+      "published": "2022-11-28",
+      "available_at_utc": "2022-11-29T05:00:00",
+      "week_start": "2022-11-21",
+      "observation": "2022-11-25",
+      "value": "123.4863"
+    },
+    {
+      "published": "2022-12-05",
+      "available_at_utc": "2022-12-06T05:00:00",
+      "week_start": "2022-11-28",
+      "observation": "2022-12-02",
+      "value": "122.1251"
+    },
+    {
+      "published": "2022-12-12",
+      "available_at_utc": "2022-12-13T05:00:00",
+      "week_start": "2022-12-05",
+      "observation": "2022-12-09",
+      "value": "122.5047"
+    },
+    {
+      "published": "2022-12-19",
+      "available_at_utc": "2022-12-20T05:00:00",
+      "week_start": "2022-12-12",
+      "observation": "2022-12-16",
+      "value": "122.7419"
+    },
+    {
+      "published": "2022-12-27",
+      "available_at_utc": "2022-12-28T05:00:00",
+      "week_start": "2022-12-19",
+      "observation": "2022-12-23",
+      "value": "122.0889"
+    },
+    {
+      "published": "2023-01-03",
+      "available_at_utc": "2023-01-04T05:00:00",
+      "week_start": "2022-12-26",
+      "observation": "2022-12-30",
+      "value": "121.5147"
+    },
+    {
+      "published": "2023-01-09",
+      "available_at_utc": "2023-01-10T05:00:00",
+      "week_start": "2023-01-02",
+      "observation": "2023-01-06",
+      "value": "121.1711"
+    },
+    {
+      "published": "2023-01-17",
+      "available_at_utc": "2023-01-18T05:00:00",
+      "week_start": "2023-01-09",
+      "observation": "2023-01-13",
+      "value": "119.2232"
+    },
+    {
+      "published": "2023-01-23",
+      "available_at_utc": "2023-01-24T05:00:00",
+      "week_start": "2023-01-16",
+      "observation": "2023-01-20",
+      "value": "119.4619"
+    },
+    {
+      "published": "2023-01-30",
+      "available_at_utc": "2023-01-31T05:00:00",
+      "week_start": "2023-01-23",
+      "observation": "2023-01-27",
+      "value": "119.0724"
+    },
+    {
+      "published": "2023-02-06",
+      "available_at_utc": "2023-02-07T05:00:00",
+      "week_start": "2023-01-30",
+      "observation": "2023-02-03",
+      "value": "119.4642"
+    },
+    {
+      "published": "2023-02-13",
+      "available_at_utc": "2023-02-14T05:00:00",
+      "week_start": "2023-02-06",
+      "observation": "2023-02-10",
+      "value": "120.1228"
+    },
+    {
+      "published": "2023-02-21",
+      "available_at_utc": "2023-02-22T05:00:00",
+      "week_start": "2023-02-13",
+      "observation": "2023-02-17",
+      "value": "120.5898"
+    },
+    {
+      "published": "2023-02-27",
+      "available_at_utc": "2023-02-28T05:00:00",
+      "week_start": "2023-02-20",
+      "observation": "2023-02-24",
+      "value": "121.6304"
+    },
+    {
+      "published": "2023-03-06",
+      "available_at_utc": "2023-03-07T05:00:00",
+      "week_start": "2023-02-27",
+      "observation": "2023-03-03",
+      "value": "120.8531"
+    },
+    {
+      "published": "2023-03-13",
+      "available_at_utc": "2023-03-14T04:00:00",
+      "week_start": "2023-03-06",
+      "observation": "2023-03-10",
+      "value": "121.2924"
+    },
+    {
+      "published": "2023-03-20",
+      "available_at_utc": "2023-03-21T04:00:00",
+      "week_start": "2023-03-13",
+      "observation": "2023-03-17",
+      "value": "121.5752"
+    },
+    {
+      "published": "2023-03-27",
+      "available_at_utc": "2023-03-28T04:00:00",
+      "week_start": "2023-03-20",
+      "observation": "2023-03-24",
+      "value": "120.5030"
+    },
+    {
+      "published": "2023-04-03",
+      "available_at_utc": "2023-04-04T04:00:00",
+      "week_start": "2023-03-27",
+      "observation": "2023-03-31",
+      "value": "119.4828"
+    },
+    {
+      "published": "2023-04-10",
+      "available_at_utc": "2023-04-11T04:00:00",
+      "week_start": "2023-04-03",
+      "observation": "2023-04-07",
+      "value": "119.5033"
+    },
+    {
+      "published": "2023-04-17",
+      "available_at_utc": "2023-04-18T04:00:00",
+      "week_start": "2023-04-10",
+      "observation": "2023-04-14",
+      "value": "119.0301"
+    },
+    {
+      "published": "2023-04-24",
+      "available_at_utc": "2023-04-25T04:00:00",
+      "week_start": "2023-04-17",
+      "observation": "2023-04-21",
+      "value": "119.4921"
+    },
+    {
+      "published": "2023-05-01",
+      "available_at_utc": "2023-05-02T04:00:00",
+      "week_start": "2023-04-24",
+      "observation": "2023-04-28",
+      "value": "119.4312"
+    },
+    {
+      "published": "2023-05-08",
+      "available_at_utc": "2023-05-09T04:00:00",
+      "week_start": "2023-05-01",
+      "observation": "2023-05-05",
+      "value": "118.7707"
+    },
+    {
+      "published": "2023-05-15",
+      "available_at_utc": "2023-05-16T04:00:00",
+      "week_start": "2023-05-08",
+      "observation": "2023-05-12",
+      "value": "119.5680"
+    },
+    {
+      "published": "2023-05-22",
+      "available_at_utc": "2023-05-23T04:00:00",
+      "week_start": "2023-05-15",
+      "observation": "2023-05-19",
+      "value": "120.0134"
+    },
+    {
+      "published": "2023-05-30",
+      "available_at_utc": "2023-05-31T04:00:00",
+      "week_start": "2023-05-22",
+      "observation": "2023-05-26",
+      "value": "120.8713"
+    },
+    {
+      "published": "2023-06-05",
+      "available_at_utc": "2023-06-06T04:00:00",
+      "week_start": "2023-05-29",
+      "observation": "2023-06-02",
+      "value": "120.2952"
+    },
+    {
+      "published": "2023-06-12",
+      "available_at_utc": "2023-06-13T04:00:00",
+      "week_start": "2023-06-05",
+      "observation": "2023-06-09",
+      "value": "119.7892"
+    },
+    {
+      "published": "2023-06-20",
+      "available_at_utc": "2023-06-21T04:00:00",
+      "week_start": "2023-06-12",
+      "observation": "2023-06-16",
+      "value": "118.8586"
+    },
+    {
+      "published": "2023-06-26",
+      "available_at_utc": "2023-06-27T04:00:00",
+      "week_start": "2023-06-19",
+      "observation": "2023-06-23",
+      "value": "119.6068"
+    },
+    {
+      "published": "2023-07-03",
+      "available_at_utc": "2023-07-04T04:00:00",
+      "week_start": "2023-06-26",
+      "observation": "2023-06-30",
+      "value": "119.8885"
+    },
+    {
+      "published": "2023-07-10",
+      "available_at_utc": "2023-07-11T04:00:00",
+      "week_start": "2023-07-03",
+      "observation": "2023-07-07",
+      "value": "119.6019"
+    },
+    {
+      "published": "2023-07-17",
+      "available_at_utc": "2023-07-18T04:00:00",
+      "week_start": "2023-07-10",
+      "observation": "2023-07-14",
+      "value": "117.5952"
+    },
+    {
+      "published": "2023-07-24",
+      "available_at_utc": "2023-07-25T04:00:00",
+      "week_start": "2023-07-17",
+      "observation": "2023-07-21",
+      "value": "118.4822"
+    },
+    {
+      "published": "2023-07-31",
+      "available_at_utc": "2023-08-01T04:00:00",
+      "week_start": "2023-07-24",
+      "observation": "2023-07-28",
+      "value": "118.3110"
+    },
+    {
+      "published": "2023-08-07",
+      "available_at_utc": "2023-08-08T04:00:00",
+      "week_start": "2023-07-31",
+      "observation": "2023-08-04",
+      "value": "119.3321"
+    },
+    {
+      "published": "2023-08-14",
+      "available_at_utc": "2023-08-15T04:00:00",
+      "week_start": "2023-08-07",
+      "observation": "2023-08-11",
+      "value": "120.1754"
+    },
+    {
+      "published": "2023-08-21",
+      "available_at_utc": "2023-08-22T04:00:00",
+      "week_start": "2023-08-14",
+      "observation": "2023-08-18",
+      "value": "120.9433"
+    },
+    {
+      "published": "2023-08-28",
+      "available_at_utc": "2023-08-29T04:00:00",
+      "week_start": "2023-08-21",
+      "observation": "2023-08-25",
+      "value": "121.0314"
+    },
+    {
+      "published": "2023-09-05",
+      "available_at_utc": "2023-09-06T04:00:00",
+      "week_start": "2023-08-28",
+      "observation": "2023-09-01",
+      "value": "121.2476"
+    },
+    {
+      "published": "2023-09-11",
+      "available_at_utc": "2023-09-12T04:00:00",
+      "week_start": "2023-09-04",
+      "observation": "2023-09-08",
+      "value": "122.4476"
+    },
+    {
+      "published": "2023-09-18",
+      "available_at_utc": "2023-09-19T04:00:00",
+      "week_start": "2023-09-11",
+      "observation": "2023-09-15",
+      "value": "121.6815"
+    },
+    {
+      "published": "2023-09-25",
+      "available_at_utc": "2023-09-26T04:00:00",
+      "week_start": "2023-09-18",
+      "observation": "2023-09-22",
+      "value": "122.0164"
+    },
+    {
+      "published": "2023-10-02",
+      "available_at_utc": "2023-10-03T04:00:00",
+      "week_start": "2023-09-25",
+      "observation": "2023-09-29",
+      "value": "122.7675"
+    },
+    {
+      "published": "2023-10-10",
+      "available_at_utc": "2023-10-11T04:00:00",
+      "week_start": "2023-10-02",
+      "observation": "2023-10-06",
+      "value": "123.7760"
+    },
+    {
+      "published": "2023-10-16",
+      "available_at_utc": "2023-10-17T04:00:00",
+      "week_start": "2023-10-09",
+      "observation": "2023-10-13",
+      "value": "123.9889"
+    },
+    {
+      "published": "2023-10-23",
+      "available_at_utc": "2023-10-24T04:00:00",
+      "week_start": "2023-10-16",
+      "observation": "2023-10-20",
+      "value": "124.0137"
+    },
+    {
+      "published": "2023-10-30",
+      "available_at_utc": "2023-10-31T04:00:00",
+      "week_start": "2023-10-23",
+      "observation": "2023-10-27",
+      "value": "124.0232"
+    },
+    {
+      "published": "2023-11-06",
+      "available_at_utc": "2023-11-07T05:00:00",
+      "week_start": "2023-10-30",
+      "observation": "2023-11-03",
+      "value": "122.2337"
+    },
+    {
+      "published": "2023-11-13",
+      "available_at_utc": "2023-11-14T05:00:00",
+      "week_start": "2023-11-06",
+      "observation": "2023-11-09",
+      "value": "122.5677"
+    },
+    {
+      "published": "2023-11-20",
+      "available_at_utc": "2023-11-21T05:00:00",
+      "week_start": "2023-11-13",
+      "observation": "2023-11-17",
+      "value": "121.2886"
+    },
+    {
+      "published": "2023-11-27",
+      "available_at_utc": "2023-11-28T05:00:00",
+      "week_start": "2023-11-20",
+      "observation": "2023-11-24",
+      "value": "120.6465"
+    },
+    {
+      "published": "2023-12-04",
+      "available_at_utc": "2023-12-05T05:00:00",
+      "week_start": "2023-11-27",
+      "observation": "2023-12-01",
+      "value": "120.3697"
+    },
+    {
+      "published": "2023-12-11",
+      "available_at_utc": "2023-12-12T05:00:00",
+      "week_start": "2023-12-04",
+      "observation": "2023-12-08",
+      "value": "121.1516"
+    },
+    {
+      "published": "2023-12-18",
+      "available_at_utc": "2023-12-19T05:00:00",
+      "week_start": "2023-12-11",
+      "observation": "2023-12-15",
+      "value": "120.0620"
+    },
+    {
+      "published": "2023-12-26",
+      "available_at_utc": "2023-12-27T05:00:00",
+      "week_start": "2023-12-18",
+      "observation": "2023-12-22",
+      "value": "119.4214"
+    },
+    {
+      "published": "2024-01-02",
+      "available_at_utc": "2024-01-03T05:00:00",
+      "week_start": "2023-12-25",
+      "observation": "2023-12-29",
+      "value": "118.7686"
+    },
+    {
+      "published": "2024-01-08",
+      "available_at_utc": "2024-01-09T05:00:00",
+      "week_start": "2024-01-01",
+      "observation": "2024-01-05",
+      "value": "119.7474"
+    },
+    {
+      "published": "2024-01-16",
+      "available_at_utc": "2024-01-17T05:00:00",
+      "week_start": "2024-01-08",
+      "observation": "2024-01-12",
+      "value": "119.9009"
+    },
+    {
+      "published": "2024-01-22",
+      "available_at_utc": "2024-01-23T05:00:00",
+      "week_start": "2024-01-15",
+      "observation": "2024-01-19",
+      "value": "120.9947"
+    },
+    {
+      "published": "2024-01-29",
+      "available_at_utc": "2024-01-30T05:00:00",
+      "week_start": "2024-01-22",
+      "observation": "2024-01-26",
+      "value": "120.9665"
+    },
+    {
+      "published": "2024-02-05",
+      "available_at_utc": "2024-02-06T05:00:00",
+      "week_start": "2024-01-29",
+      "observation": "2024-02-02",
+      "value": "121.2438"
+    },
+    {
+      "published": "2024-02-12",
+      "available_at_utc": "2024-02-13T05:00:00",
+      "week_start": "2024-02-05",
+      "observation": "2024-02-09",
+      "value": "121.3851"
+    },
+    {
+      "published": "2024-02-20",
+      "available_at_utc": "2024-02-21T05:00:00",
+      "week_start": "2024-02-12",
+      "observation": "2024-02-16",
+      "value": "121.4984"
+    },
+    {
+      "published": "2024-02-26",
+      "available_at_utc": "2024-02-27T05:00:00",
+      "week_start": "2024-02-19",
+      "observation": "2024-02-23",
+      "value": "121.3991"
+    },
+    {
+      "published": "2024-03-04",
+      "available_at_utc": "2024-03-05T05:00:00",
+      "week_start": "2024-02-26",
+      "observation": "2024-03-01",
+      "value": "121.3741"
+    },
+    {
+      "published": "2024-03-11",
+      "available_at_utc": "2024-03-12T04:00:00",
+      "week_start": "2024-03-04",
+      "observation": "2024-03-08",
+      "value": "120.3612"
+    },
+    {
+      "published": "2024-03-18",
+      "available_at_utc": "2024-03-19T04:00:00",
+      "week_start": "2024-03-11",
+      "observation": "2024-03-15",
+      "value": "120.7884"
+    },
+    {
+      "published": "2024-03-25",
+      "available_at_utc": "2024-03-26T04:00:00",
+      "week_start": "2024-03-18",
+      "observation": "2024-03-22",
+      "value": "121.5694"
+    },
+    {
+      "published": "2024-04-01",
+      "available_at_utc": "2024-04-02T04:00:00",
+      "week_start": "2024-03-25",
+      "observation": "2024-03-29",
+      "value": "121.4062"
+    },
+    {
+      "published": "2024-04-08",
+      "available_at_utc": "2024-04-09T04:00:00",
+      "week_start": "2024-04-01",
+      "observation": "2024-04-05",
+      "value": "121.3671"
+    },
+    {
+      "published": "2024-04-15",
+      "available_at_utc": "2024-04-16T04:00:00",
+      "week_start": "2024-04-08",
+      "observation": "2024-04-12",
+      "value": "122.6566"
+    },
+    {
+      "published": "2024-04-22",
+      "available_at_utc": "2024-04-23T04:00:00",
+      "week_start": "2024-04-15",
+      "observation": "2024-04-19",
+      "value": "123.4459"
+    },
+    {
+      "published": "2024-04-29",
+      "available_at_utc": "2024-04-30T04:00:00",
+      "week_start": "2024-04-22",
+      "observation": "2024-04-26",
+      "value": "123.3004"
+    },
+    {
+      "published": "2024-05-06",
+      "available_at_utc": "2024-05-07T04:00:00",
+      "week_start": "2024-04-29",
+      "observation": "2024-05-03",
+      "value": "122.5056"
+    },
+    {
+      "published": "2024-05-13",
+      "available_at_utc": "2024-05-14T04:00:00",
+      "week_start": "2024-05-06",
+      "observation": "2024-05-10",
+      "value": "122.3898"
+    },
+    {
+      "published": "2024-05-20",
+      "available_at_utc": "2024-05-21T04:00:00",
+      "week_start": "2024-05-13",
+      "observation": "2024-05-17",
+      "value": "121.6380"
+    },
+    {
+      "published": "2024-05-28",
+      "available_at_utc": "2024-05-29T04:00:00",
+      "week_start": "2024-05-20",
+      "observation": "2024-05-24",
+      "value": "122.0215"
+    },
+    {
+      "published": "2024-06-03",
+      "available_at_utc": "2024-06-04T04:00:00",
+      "week_start": "2024-05-27",
+      "observation": "2024-05-31",
+      "value": "122.4845"
+    },
+    {
+      "published": "2024-06-10",
+      "available_at_utc": "2024-06-11T04:00:00",
+      "week_start": "2024-06-03",
+      "observation": "2024-06-07",
+      "value": "123.8707"
+    },
+    {
+      "published": "2024-06-17",
+      "available_at_utc": "2024-06-18T04:00:00",
+      "week_start": "2024-06-10",
+      "observation": "2024-06-14",
+      "value": "124.4755"
+    },
+    {
+      "published": "2024-06-24",
+      "available_at_utc": "2024-06-25T04:00:00",
+      "week_start": "2024-06-17",
+      "observation": "2024-06-21",
+      "value": "124.4247"
+    },
+    {
+      "published": "2024-07-01",
+      "available_at_utc": "2024-07-02T04:00:00",
+      "week_start": "2024-06-24",
+      "observation": "2024-06-28",
+      "value": "124.5172"
+    },
+    {
+      "published": "2024-07-08",
+      "available_at_utc": "2024-07-09T04:00:00",
+      "week_start": "2024-07-01",
+      "observation": "2024-07-05",
+      "value": "123.8192"
+    },
+    {
+      "published": "2024-07-15",
+      "available_at_utc": "2024-07-16T04:00:00",
+      "week_start": "2024-07-08",
+      "observation": "2024-07-12",
+      "value": "122.8093"
+    },
+    {
+      "published": "2024-07-22",
+      "available_at_utc": "2024-07-23T04:00:00",
+      "week_start": "2024-07-15",
+      "observation": "2024-07-19",
+      "value": "123.5033"
+    },
+    {
+      "published": "2024-07-29",
+      "available_at_utc": "2024-07-30T04:00:00",
+      "week_start": "2024-07-22",
+      "observation": "2024-07-26",
+      "value": "123.9862"
+    },
+    {
+      "published": "2024-08-05",
+      "available_at_utc": "2024-08-06T04:00:00",
+      "week_start": "2024-07-29",
+      "observation": "2024-08-02",
+      "value": "123.7169"
+    },
+    {
+      "published": "2024-08-12",
+      "available_at_utc": "2024-08-13T04:00:00",
+      "week_start": "2024-08-05",
+      "observation": "2024-08-09",
+      "value": "123.1964"
+    },
+    {
+      "published": "2024-08-19",
+      "available_at_utc": "2024-08-20T04:00:00",
+      "week_start": "2024-08-12",
+      "observation": "2024-08-16",
+      "value": "122.6944"
+    },
+    {
+      "published": "2024-08-26",
+      "available_at_utc": "2024-08-27T04:00:00",
+      "week_start": "2024-08-19",
+      "observation": "2024-08-23",
+      "value": "121.7525"
+    },
+    {
+      "published": "2024-09-03",
+      "available_at_utc": "2024-09-04T04:00:00",
+      "week_start": "2024-08-26",
+      "observation": "2024-08-30",
+      "value": "122.5582"
+    },
+    {
+      "published": "2024-09-09",
+      "available_at_utc": "2024-09-10T04:00:00",
+      "week_start": "2024-09-02",
+      "observation": "2024-09-06",
+      "value": "122.7145"
+    },
+    {
+      "published": "2024-09-16",
+      "available_at_utc": "2024-09-17T04:00:00",
+      "week_start": "2024-09-09",
+      "observation": "2024-09-13",
+      "value": "121.9128"
+    },
+    {
+      "published": "2024-09-23",
+      "available_at_utc": "2024-09-24T04:00:00",
+      "week_start": "2024-09-16",
+      "observation": "2024-09-20",
+      "value": "121.6673"
+    },
+    {
+      "published": "2024-09-30",
+      "available_at_utc": "2024-10-01T04:00:00",
+      "week_start": "2024-09-23",
+      "observation": "2024-09-27",
+      "value": "121.3560"
+    },
+    {
+      "published": "2024-10-07",
+      "available_at_utc": "2024-10-08T04:00:00",
+      "week_start": "2024-09-30",
+      "observation": "2024-10-04",
+      "value": "122.4533"
+    },
+    {
+      "published": "2024-10-15",
+      "available_at_utc": "2024-10-16T04:00:00",
+      "week_start": "2024-10-07",
+      "observation": "2024-10-11",
+      "value": "123.2275"
+    },
+    {
+      "published": "2024-10-21",
+      "available_at_utc": "2024-10-22T04:00:00",
+      "week_start": "2024-10-14",
+      "observation": "2024-10-18",
+      "value": "124.1511"
+    },
+    {
+      "published": "2024-10-28",
+      "available_at_utc": "2024-10-29T04:00:00",
+      "week_start": "2024-10-21",
+      "observation": "2024-10-25",
+      "value": "124.8418"
+    },
+    {
+      "published": "2024-11-04",
+      "available_at_utc": "2024-11-05T05:00:00",
+      "week_start": "2024-10-28",
+      "observation": "2024-11-01",
+      "value": "125.0403"
+    },
+    {
+      "published": "2024-11-12",
+      "available_at_utc": "2024-11-13T05:00:00",
+      "week_start": "2024-11-04",
+      "observation": "2024-11-08",
+      "value": "125.8066"
+    },
+    {
+      "published": "2024-11-18",
+      "available_at_utc": "2024-11-19T05:00:00",
+      "week_start": "2024-11-11",
+      "observation": "2024-11-15",
+      "value": "127.1021"
+    },
+    {
+      "published": "2024-11-25",
+      "available_at_utc": "2024-11-26T05:00:00",
+      "week_start": "2024-11-18",
+      "observation": "2024-11-22",
+      "value": "127.6683"
+    },
+    {
+      "published": "2024-12-02",
+      "available_at_utc": "2024-12-03T05:00:00",
+      "week_start": "2024-11-25",
+      "observation": "2024-11-29",
+      "value": "126.8114"
+    },
+    {
+      "published": "2024-12-09",
+      "available_at_utc": "2024-12-10T05:00:00",
+      "week_start": "2024-12-02",
+      "observation": "2024-12-06",
+      "value": "126.9271"
+    },
+    {
+      "published": "2024-12-16",
+      "available_at_utc": "2024-12-17T05:00:00",
+      "week_start": "2024-12-09",
+      "observation": "2024-12-13",
+      "value": "127.5569"
+    },
+    {
+      "published": "2024-12-23",
+      "available_at_utc": "2024-12-24T05:00:00",
+      "week_start": "2024-12-16",
+      "observation": "2024-12-20",
+      "value": "128.1411"
+    },
+    {
+      "published": "2024-12-30",
+      "available_at_utc": "2024-12-31T05:00:00",
+      "week_start": "2024-12-23",
+      "observation": "2024-12-27",
+      "value": "128.6972"
+    },
+    {
+      "published": "2025-01-06",
+      "available_at_utc": "2025-01-07T05:00:00",
+      "week_start": "2024-12-30",
+      "observation": "2025-01-03",
+      "value": "129.6721"
+    },
+    {
+      "published": "2025-01-13",
+      "available_at_utc": "2025-01-14T05:00:00",
+      "week_start": "2025-01-06",
+      "observation": "2025-01-10",
+      "value": "130.0513"
+    },
+    {
+      "published": "2025-01-21",
+      "available_at_utc": "2025-01-22T05:00:00",
+      "week_start": "2025-01-13",
+      "observation": "2025-01-17",
+      "value": "129.6771"
+    },
+    {
+      "published": "2025-01-27",
+      "available_at_utc": "2025-01-28T05:00:00",
+      "week_start": "2025-01-20",
+      "observation": "2025-01-24",
+      "value": "127.6833"
+    },
+    {
+      "published": "2025-02-03",
+      "available_at_utc": "2025-02-04T05:00:00",
+      "week_start": "2025-01-27",
+      "observation": "2025-01-31",
+      "value": "128.6686"
+    },
+    {
+      "published": "2025-02-10",
+      "available_at_utc": "2025-02-11T05:00:00",
+      "week_start": "2025-02-03",
+      "observation": "2025-02-07",
+      "value": "128.6144"
+    },
+    {
+      "published": "2025-02-18",
+      "available_at_utc": "2025-02-19T05:00:00",
+      "week_start": "2025-02-10",
+      "observation": "2025-02-14",
+      "value": "127.3505"
+    },
+    {
+      "published": "2025-02-24",
+      "available_at_utc": "2025-02-25T05:00:00",
+      "week_start": "2025-02-17",
+      "observation": "2025-02-21",
+      "value": "127.3285"
+    },
+    {
+      "published": "2025-03-03",
+      "available_at_utc": "2025-03-04T05:00:00",
+      "week_start": "2025-02-24",
+      "observation": "2025-02-28",
+      "value": "128.4646"
+    },
+    {
+      "published": "2025-03-10",
+      "available_at_utc": "2025-03-11T04:00:00",
+      "week_start": "2025-03-03",
+      "observation": "2025-03-07",
+      "value": "126.2243"
+    },
+    {
+      "published": "2025-03-17",
+      "available_at_utc": "2025-03-18T04:00:00",
+      "week_start": "2025-03-10",
+      "observation": "2025-03-14",
+      "value": "125.9538"
+    },
+    {
+      "published": "2025-03-24",
+      "available_at_utc": "2025-03-25T04:00:00",
+      "week_start": "2025-03-17",
+      "observation": "2025-03-21",
+      "value": "126.5090"
+    },
+    {
+      "published": "2025-03-31",
+      "available_at_utc": "2025-04-01T04:00:00",
+      "week_start": "2025-03-24",
+      "observation": "2025-03-28",
+      "value": "126.6599"
+    },
+    {
+      "published": "2025-04-07",
+      "available_at_utc": "2025-04-08T04:00:00",
+      "week_start": "2025-03-31",
+      "observation": "2025-04-04",
+      "value": "126.0693"
+    },
+    {
+      "published": "2025-04-14",
+      "available_at_utc": "2025-04-15T04:00:00",
+      "week_start": "2025-04-07",
+      "observation": "2025-04-11",
+      "value": "124.3156"
+    },
+    {
+      "published": "2025-04-21",
+      "available_at_utc": "2025-04-22T04:00:00",
+      "week_start": "2025-04-14",
+      "observation": "2025-04-18",
+      "value": "123.3365"
+    },
+    {
+      "published": "2025-04-28",
+      "available_at_utc": "2025-04-29T04:00:00",
+      "week_start": "2025-04-21",
+      "observation": "2025-04-25",
+      "value": "123.2454"
+    },
+    {
+      "published": "2025-05-05",
+      "available_at_utc": "2025-05-06T04:00:00",
+      "week_start": "2025-04-28",
+      "observation": "2025-05-02",
+      "value": "122.8590"
+    },
+    {
+      "published": "2025-05-12",
+      "available_at_utc": "2025-05-13T04:00:00",
+      "week_start": "2025-05-05",
+      "observation": "2025-05-09",
+      "value": "122.8790"
+    },
+    {
+      "published": "2025-05-19",
+      "available_at_utc": "2025-05-20T04:00:00",
+      "week_start": "2025-05-12",
+      "observation": "2025-05-16",
+      "value": "123.3969"
+    },
+    {
+      "published": "2025-05-27",
+      "available_at_utc": "2025-05-28T04:00:00",
+      "week_start": "2025-05-19",
+      "observation": "2025-05-23",
+      "value": "121.7283"
+    },
+    {
+      "published": "2025-06-02",
+      "available_at_utc": "2025-06-03T04:00:00",
+      "week_start": "2025-05-26",
+      "observation": "2025-05-30",
+      "value": "122.1112"
+    },
+    {
+      "published": "2025-06-09",
+      "available_at_utc": "2025-06-10T04:00:00",
+      "week_start": "2025-06-02",
+      "observation": "2025-06-06",
+      "value": "121.5217"
+    },
+    {
+      "published": "2025-06-16",
+      "available_at_utc": "2025-06-17T04:00:00",
+      "week_start": "2025-06-09",
+      "observation": "2025-06-13",
+      "value": "120.7131"
+    },
+    {
+      "published": "2025-06-23",
+      "available_at_utc": "2025-06-24T04:00:00",
+      "week_start": "2025-06-16",
+      "observation": "2025-06-20",
+      "value": "121.4110"
+    },
+    {
+      "published": "2025-06-30",
+      "available_at_utc": "2025-07-01T04:00:00",
+      "week_start": "2025-06-23",
+      "observation": "2025-06-27",
+      "value": "120.0786"
+    },
+    {
+      "published": "2025-07-07",
+      "available_at_utc": "2025-07-08T04:00:00",
+      "week_start": "2025-06-30",
+      "observation": "2025-07-03",
+      "value": "119.6678"
+    },
+    {
+      "published": "2025-07-14",
+      "available_at_utc": "2025-07-15T04:00:00",
+      "week_start": "2025-07-07",
+      "observation": "2025-07-11",
+      "value": "120.3354"
+    },
+    {
+      "published": "2025-07-21",
+      "available_at_utc": "2025-07-22T04:00:00",
+      "week_start": "2025-07-14",
+      "observation": "2025-07-18",
+      "value": "120.7674"
+    },
+    {
+      "published": "2025-07-28",
+      "available_at_utc": "2025-07-29T04:00:00",
+      "week_start": "2025-07-21",
+      "observation": "2025-07-25",
+      "value": "120.4082"
+    }
+  ],
+  "train_dates": 256,
+  "min_training_releases": 30,
+  "min_evaluation_fraction": 0.95,
+  "max_release_age_days": 10,
+  "ridge_penalty": 10.0,
+  "coverage_sha256": "f10ddd94302e13dead643be6c89bfec7e092dd0e276ffc82c2ac8b1d08ae84e1"
+}

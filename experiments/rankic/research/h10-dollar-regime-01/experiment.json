@@ -1,0 +1,124 @@
+{
+  "claim_scope": "exploratory, reused validation periods",
+  "dataset_sha256": "a2edaca4c4c10379d08ac8aed1502b078094f929116a1e627bf94950fe65ed1a",
+  "coverage_sha256": "f10ddd94302e13dead643be6c89bfec7e092dd0e276ffc82c2ac8b1d08ae84e1",
+  "h10_source_manifest_sha256": "9d991600a2b3e7e4597e131aa9583c79f2e4e29a43ed7a16bd0a7e4bdfcea476",
+  "parent_experiment": "future-qwen-screen-02",
+  "feature_names": [
+    "r5_mean",
+    "r5_std",
+    "aligned_crypto_return",
+    "h10_dollar_return"
+  ],
+  "model_feature_counts": {
+    "price_ridge": 3,
+    "price_h10_ridge": 4
+  },
+  "ridge_penalty": 10.0,
+  "seed": 11,
+  "folds": [
+    {
+      "fold": "2023-01-01",
+      "train": {
+        "samples": 1280,
+        "dates": 256
+      },
+      "evaluate": {
+        "seen": {
+          "samples": 1795,
+          "dates": 359
+        }
+      }
+    },
+    {
+      "fold": "2024-01-01",
+      "train": {
+        "samples": 1280,
+        "dates": 256
+      },
+      "evaluate": {
+        "seen": {
+          "samples": 2860,
+          "dates": 572
+        }
+      }
+    }
+  ],
+  "primary_comparison": "h10_vs_price",
+  "stage": "h10_dollar_regime",
+  "phase": "validation",
+  "task_id": "h10-dollar-regime-01",
+  "config": {
+    "data": {
+      "start": "2022-01-01",
+      "end": "2025-08-01",
+      "assets": [
+        "btc",
+        "eth",
+        "ltc",
+        "xrp",
+        "bch",
+        "etc",
+        "xmr",
+        "zec",
+        "dash",
+        "doge",
+        "ada",
+        "xlm",
+        "eos",
+        "xtz",
+        "link",
+        "dcr",
+        "dot",
+        "uni",
+        "aave",
+        "dgb",
+        "neo",
+        "zrx",
+        "algo",
+        "sushi",
+        "trx",
+        "yfi",
+        "bat",
+        "comp",
+        "mkr",
+        "icp",
+        "crv",
+        "snx"
+      ],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": [
+        "2023-01-01",
+        "2024-01-01"
+      ],
+      "test_start": "2025-08-01",
+      "holdout_families": [
+        "drawdown"
+      ],
+      "gap_days": 0,
+      "max_train_dates": null,
+      "max_eval_dates": null
+    },
+    "encoder": {
+      "window": 64
+    },
+    "inference": {
+      "block_length": 28,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    }
+  },
+  "environment": {
+    "device": "cpu",
+    "python": "3.13.18",
+    "numpy": "2.4.6"
+  },
+  "code_sha256": "2e6e8eb090d88c76800c56bbe5f2781980949e005d89dd638ef2e2c290fff64e"
+}

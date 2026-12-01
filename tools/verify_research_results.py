@@ -478,6 +478,131 @@ def asset_pair_prediction(folder):
                                           "secondary_top3_by_fold", "gates")}
 
 
+def h10_prediction(folder):
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    import numpy as np
+    from qwen_alpha.data import eligible_train_indices
+    from qwen_alpha.rankic import _digest
+    from qwen_alpha.research_h10 import evaluate
+    from qwen_alpha.research_rankic import BASELINE
+
+    recipe, report = experiment(folder)
+    spec = read_json(folder / "spec.json")
+    audit = read_json(folder / "coverage_audit.json")
+    local_audit = folder.with_name(folder.name + "-audit")
+    source = read_json(local_audit / "h10_source_manifest.json")
+    parent = folder.with_name(recipe["parent_experiment"])
+    if (audit["status"] != "pass" or audit != read_json(local_audit / "coverage_audit.json")
+            or _digest(audit) != recipe["coverage_sha256"] or _digest(source) != recipe["h10_source_manifest_sha256"]
+            or _digest(read_json(folder / "data_manifest.json")) != recipe["dataset_sha256"]
+            or read_json(parent / "experiment.json")["dataset_sha256"] != recipe["dataset_sha256"]
+            or any(recipe[key] != spec[key] for key in ("config", "coverage_sha256", "h10_source_manifest_sha256",
+                                                       "dataset_sha256", "parent_experiment", "ridge_penalty"))):
+        raise ValueError("H.10 experiment inputs differ from the approved coverage audit")
+
+    widths = recipe["model_feature_counts"]
+    expected = {f"{fold['fold']}/{model}" for fold in recipe["folds"] for model in widths}
+    if any(len(report[key]) != len(expected) or set(report[key]) != expected
+           for key in ("expected_runs", "completed_runs")):
+        raise ValueError("Incomplete H.10 fit inventory")
+    fits = read_json(folder / "fit_details.json")
+    factor_names = set(next(iter(fits.values()))["factor_medians"])
+    releases = {row["published"]: row for row in spec["releases"]}
+    features = {}
+    for row in read_rows(folder / "daily_features.csv"):
+        day = row["date"]
+        source_row = audit["selected_days"][day]
+        if day in features or any(row[key] != str(value) for key, value in source_row.items()):
+            raise ValueError(f"Duplicated or altered H.10 feature provenance at {day}")
+        current, previous = (releases[row[key]] for key in ("published", "previous_published"))
+        feature = np.array([float(row[name]) for name in recipe["feature_names"]])
+        equal(feature[-1], np.log(float(current["value"]) / float(previous["value"])))
+        if not np.isfinite(feature).all():
+            raise ValueError(f"Nonfinite H.10 or price features at {day}")
+        features[day] = feature
+    if features.keys() != audit["selected_days"].keys():
+        raise ValueError("Daily feature dates differ from the H.10 audit")
+
+    def key(row):
+        return row["fold"], row["date"], row["factor"]
+
+    training = defaultdict(dict)
+    for row in read_rows(folder / "training_labels.csv"):
+        fold, day, factor = key(row)
+        if (day, factor) in training[fold]:
+            raise ValueError(f"Duplicated training label at {fold}/{day}/{factor}")
+        training[fold][day, factor] = row
+    section, split = (recipe["config"][key] for key in ("data", "split"))
+    hour = section["decision_hour"]
+    cutoff = np.timedelta64(hour, "h")
+    gap = split["gap_days"] * 86400 + hour * 3600
+    normalized = {}
+    for fold, inventory in audit["folds"].items():
+        days = inventory["train_dates"]
+        observed = training[fold]
+        if observed.keys() != {(day, factor) for day in days for factor in factor_names}:
+            raise ValueError(f"Training labels differ from the common dates and factors for {fold}")
+        labels = list(observed.values())
+        eligible = eligible_train_indices(
+            np.array([row["date"] for row in labels], dtype="datetime64[s]") + cutoff,
+            np.array([row["label_end"] for row in labels], dtype="datetime64[s]"),
+            np.datetime64(fold, "s") + cutoff, gap=gap,
+            label_available_time=np.array([row["label_available"] for row in labels], dtype="datetime64[s]"),
+        )
+        if len(eligible) != len(labels):
+            raise ValueError(f"Immature training labels for {fold}")
+        fit = fits[fold]
+        raw = np.stack([features[day] for day in days])
+        constant = np.ptp(raw, axis=0) == 0
+        scale = np.where(constant, 1, raw.std(axis=0))
+        if (constant.tolist() != fit["constant"] or not np.allclose(raw.mean(axis=0), fit["mean"], atol=1e-12, rtol=0)
+                or not np.allclose(scale, fit["scale"], atol=1e-12, rtol=0)):
+            raise ValueError(f"Feature normalization differs from the training data for {fold}")
+        design = np.where(constant, 0, (raw - fit["mean"]) / fit["scale"])
+        for factor in factor_names:
+            target = np.asarray([float(observed[day, factor]["target"]) for day in days], dtype=np.float32)
+            offset = fit["factor_medians"][factor]
+            equal(offset, float(np.median(target)))
+            residual = target.astype(np.float64) - offset
+            for model, width in widths.items():
+                x = design[:, :width]
+                weights = np.asarray(fit["coefficients"][model][factor])
+                gram = x.T @ x + recipe["ridge_penalty"] * np.eye(width)
+                if weights.shape != (width,) or not np.allclose(gram @ weights, x.T @ residual, atol=1e-10, rtol=1e-8):
+                    raise ValueError(f"Ridge coefficients fail the normal equations for {fold}/{model}/{factor}")
+        normalized[fold] = {day: np.where(constant, 0, (features[day] - fit["mean"]) / fit["scale"])
+                            for day in inventory["evaluation_dates"]}
+
+    label_fields = ("scope", "view", "family", "assets", "target", "label_end", "label_available", "seed")
+    dates = {(fold, day) for fold, days in normalized.items() for day in days}
+    reference = {key(row): tuple(row[name] for name in label_fields)
+                 for row in read_rows(parent / "predictions.csv") if row["model"] == BASELINE and (row["fold"], row["date"]) in dates}
+    if reference.keys() != {(fold, day, factor) for fold, day in dates for factor in factor_names}:
+        raise ValueError("Frozen evaluation records are missing from the parent study")
+    observed = {arm: set() for arm in (BASELINE, *widths)}
+    rows = []
+    for row in read_rows(folder / "predictions.csv"):
+        fold, day, factor = context = key(row)
+        model = row["model"]
+        if context in observed[model] or reference.get(context) != tuple(row[name] for name in label_fields):
+            raise ValueError(f"Prediction differs from the frozen development row at {context}")
+        observed[model].add(context)
+        fit = fits[fold]
+        expected = fit["factor_medians"][factor]
+        if model != BASELINE:
+            expected += normalized[fold][day][:widths[model]] @ fit["coefficients"][model][factor]
+        prediction = float(row["prediction"])
+        equal(prediction, float(np.clip(expected, -1, 1)))
+        rows.append({**row, "target": float(row["target"]), "prediction": prediction, "seed": int(row["seed"])})
+    if any(keys != reference.keys() for keys in observed.values()):
+        raise ValueError("H.10 prediction inventory differs across methods")
+    replayed = evaluate(rows, recipe["config"]["inference"])
+    if any(report[key] != value for key, value in replayed.items()):
+        raise ValueError("H.10 paired scores, intervals, or decision gate differ from the prediction replay")
+    return {key: replayed[key] for key in ("comparisons", "by_fold", "secondary_top3_by_seed",
+                                          "secondary_top3_by_fold", "supports_development_followup")}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--research", type=Path, default=ARCHIVE / "research")
@@ -499,6 +624,8 @@ def main():
             verified[folder.name] = readout_curve(folder)
         elif current.get("stage") == "future_asset_pairs":
             verified[folder.name] = asset_pair_prediction(folder)
+        elif current.get("stage") == "h10_dollar_regime":
+            verified[folder.name] = h10_prediction(folder)
         elif (folder / "paired_gains_by_date.csv").exists():
             verified[folder.name] = candidate_comparison(folder)
         elif current.get("primary_comparison") in ("descriptor_off_vs_on", "pretrained_vs_history") or (

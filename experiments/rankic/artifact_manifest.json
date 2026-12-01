@@ -6,6 +6,8 @@
     "decisions": "experiments/rankic/research/decisions.md",
     "receipt_pattern": "experiments/rankic/research/*/receipt.json",
     "checkpoint_manifest_pattern": "experiments/rankic/research/*/checkpoint_manifest.json",
+    "coverage_audit_pattern": "experiments/rankic/research/*-audit/coverage_audit.json",
+    "h10_source_manifest": "experiments/rankic/research/h10-dollar-regime-01-audit/h10_source_manifest.json",
     "verification_script": "tools/verify_research_results.py"
   },
   "experiments": {
