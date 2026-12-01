@@ -15,7 +15,6 @@ from .rankic import (
     _prediction_records, _read_json, _record, _write_csv, _write_json,
 )
 from .rankic_data import FoldInputs, make_folds
-from .rankic_fit import fit
 from .ranking_study import pair_statistics, rank_order
 from .reporting import evaluate_predictions
 from .residual_study import history_offsets, inner_fold
@@ -95,6 +94,7 @@ def _arm_plan(spec):
 
 def run(spec: dict, output: Path, batch: Path) -> None:
     import torch
+    from .rankic_fit import fit
 
     began = time.perf_counter()
     device = torch.device(spec["device"])

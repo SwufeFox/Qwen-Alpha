@@ -391,6 +391,93 @@ def readout_curve(folder):
     return {"forward": scores, "passing_train_dates": passing}
 
 
+def asset_pair_prediction(folder):
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    import numpy as np
+    from qwen_alpha.data import eligible_train_indices
+    from qwen_alpha.rankic import _digest
+    from qwen_alpha.research_asset_pairs import _evaluate
+    from qwen_alpha.research_rankic import BASELINE
+
+    recipe, report = experiment(folder)
+    spec = read_json(folder / "spec.json")
+    parent_name, public_parent_name = recipe["parent_experiments"]
+    parent = read_json(folder.with_name(parent_name) / "experiment.json")
+    manifests = (read_json(folder / "data_manifest.json"), read_json(folder / "public_alpha_manifest.json"))
+    if (recipe["dataset_sha256"] != parent["dataset_sha256"] or _digest(manifests[0]) != recipe["dataset_sha256"]
+            or _digest(manifests[1]) != recipe["public_alpha_manifest_sha256"]
+            or recipe["folds"] != [fold["outer"] for fold in parent["folds"]]
+            or any(recipe[key] != spec[key] for key in ("config", "folds", "dataset_sha256", "ridge_penalty"))):
+        raise ValueError("The asset-pair experiment differs from its frozen data or fold inventory")
+    public_parent = read_json(folder.with_name(public_parent_name) / "public_alpha_manifest.json")
+    if manifests[1]["features"]["channels"] != public_parent["features"]["channels"]:
+        raise ValueError("The public Alpha channels differ from the learning curve")
+
+    widths = recipe["model_feature_counts"]
+    expected = {f"{fold['fold']}/{model}" for fold in recipe["folds"] for model in widths}
+    if any(len(report[key]) != len(expected) or set(report[key]) != expected
+           for key in ("expected_runs", "completed_runs")):
+        raise ValueError("The asset-pair experiment has incomplete fits")
+    fits = read_json(folder / "fit_details.json")
+    training = defaultdict(list)
+    for row in read_rows(folder / "training_labels.csv"):
+        training[row["fold"]].append(row)
+    hour = recipe["config"]["data"]["decision_hour"]
+    gap = recipe["config"]["split"]["gap_days"] * 86400 + hour * 3600
+    offsets = {}
+    for inventory in recipe["folds"]:
+        fold = inventory["fold"]
+        labels = training.pop(fold)
+        count = inventory["train"]
+        keys = {(row["date"], row["factor"]) for row in labels}
+        dates = np.array([row["date"] for row in labels], dtype="datetime64[s]")
+        cutoff = np.timedelta64(hour, "h")
+        eligible = eligible_train_indices(
+            dates + cutoff, np.array([row["label_end"] for row in labels], dtype="datetime64[s]"),
+            np.datetime64(fold, "s") + cutoff, gap=gap,
+            label_available_time=np.array([row["label_available"] for row in labels], dtype="datetime64[s]"),
+        )
+        if (len(labels) != count["samples"] or len(keys) != len(labels) or len(eligible) != len(labels)
+                or len(np.unique(dates)) != count["dates"]):
+            raise ValueError(f"Training labels were duplicated or immature in {fold}")
+        targets = defaultdict(list)
+        for row in labels:
+            targets[row["factor"]].append(float(row["target"]))
+        medians = {factor: float(np.median(np.asarray(values, dtype=np.float32))) for factor, values in targets.items()}
+        if medians != fits[fold]["factor_medians"] or any(
+                len(fits[fold]["models"][model]["coefficients"]) != width for model, width in widths.items()):
+            raise ValueError(f"Fit inventory or training medians disagree in {fold}")
+        offsets[fold] = medians
+    if training:
+        raise ValueError("Unexpected training folds in the asset-pair experiment")
+
+    def key(row):
+        return row["fold"], row["date"], row["factor"]
+
+    label_fields = ("scope", "view", "family", "assets", "target", "label_end", "label_available", "seed")
+    reference = {key(row): tuple(row[field] for field in label_fields)
+                 for row in read_rows(folder.with_name(parent_name) / "predictions.csv") if row["model"] == BASELINE}
+    groups = {model: set() for model in (BASELINE, *widths)}
+    rows = []
+    for row in read_rows(folder / "predictions.csv"):
+        fold, _, factor = entry = key(row)
+        group = groups[row["model"]]
+        if entry in group or reference.get(entry) != tuple(row[field] for field in label_fields):
+            raise ValueError(f"Asset-pair prediction differs from the frozen evaluation row {entry}")
+        group.add(entry)
+        prediction = float(row["prediction"])
+        if not -1 <= prediction <= 1 or (row["model"] == BASELINE and prediction != offsets[fold][factor]):
+            raise ValueError(f"Invalid prediction or historical baseline at {entry}")
+        rows.append({**row, "prediction": prediction, "target": float(row["target"]), "seed": int(row["seed"])})
+    if any(group != reference.keys() for group in groups.values()):
+        raise ValueError("Asset-pair evaluation rows are missing")
+    replayed = _evaluate(rows, recipe["config"]["inference"])
+    if any(report[key] != result for key, result in replayed.items()):
+        raise ValueError("Asset-pair MAE, Top-3 RankIC, or inference gates disagree with the predictions")
+    return {key: replayed[key] for key in ("comparisons", "by_fold", "secondary_top3_by_seed",
+                                          "secondary_top3_by_fold", "gates")}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--research", type=Path, default=ARCHIVE / "research")
@@ -410,6 +497,8 @@ def main():
             verified[folder.name] = readout(folder)
         elif current.get("stage") == "readout_curve":
             verified[folder.name] = readout_curve(folder)
+        elif current.get("stage") == "future_asset_pairs":
+            verified[folder.name] = asset_pair_prediction(folder)
         elif (folder / "paired_gains_by_date.csv").exists():
             verified[folder.name] = candidate_comparison(folder)
         elif current.get("primary_comparison") in ("descriptor_off_vs_on", "pretrained_vs_history") or (

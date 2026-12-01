@@ -1,0 +1,62 @@
+{
+  "stage": "future_asset_pairs",
+  "spec_sha256": "7ca0b37c39d2274e51b905b77c3b9f7ccdfb9a5dba7d80a7c6a614cbee087cca",
+  "started": 1796106084.0053847,
+  "status": "complete",
+  "files": [
+    {
+      "name": "checkpoint_manifest.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "data_manifest.json",
+      "bytes": 20778,
+      "sha256": "d88d5ce8a38f3670a2de569bf5bb0d959c57c1f1f6131ec4f5b2522a1abbcdc7"
+    },
+    {
+      "name": "experiment.json",
+      "bytes": 12660,
+      "sha256": "9ec6b15f6913b4eacd340665ae4ec73a39e163a414dc96a3311017187e65d630"
+    },
+    {
+      "name": "fit_details.json",
+      "bytes": 98535,
+      "sha256": "e01ba0eff0d86746c7cfc250c86f79fd6ec79eeacd2778bc39a6c52532ec16fb"
+    },
+    {
+      "name": "predictions.csv",
+      "bytes": 3115677,
+      "sha256": "fa94e2d2a5922acb0d9467b3570d4a02723dcc2e5451d38f69cad4169543851e"
+    },
+    {
+      "name": "public_alpha_manifest.json",
+      "bytes": 33621,
+      "sha256": "5a79f23946b1b1ad19b007bdb01a124c2d1881839424ad6bc67443cfc6a11226"
+    },
+    {
+      "name": "report.json",
+      "bytes": 53445,
+      "sha256": "63a5363f70b485b20c50dc9f42def98f1315dfab58c255e728745c30d19e2696"
+    },
+    {
+      "name": "spec.json",
+      "bytes": 4161,
+      "sha256": "7ca0b37c39d2274e51b905b77c3b9f7ccdfb9a5dba7d80a7c6a614cbee087cca"
+    },
+    {
+      "name": "task_log.txt",
+      "bytes": 140,
+      "sha256": "ff57bd46c0773a2a3f3849705f8a775c8c4d9bb70ec9be03a918d17c1d6f48a4"
+    },
+    {
+      "name": "training_labels.csv",
+      "bytes": 98404,
+      "sha256": "37e12dac7b8474d8a90c4773d7ab540cf0060c5b5000e785f0f3e1464c196a78"
+    }
+  ],
+  "checkpoint_count": 0,
+  "exit_code": 0,
+  "finished": 1796106096.0256112,
+  "batch": "future-asset-pairs-cpu-01"
+}

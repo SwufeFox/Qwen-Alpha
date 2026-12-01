@@ -1,0 +1,48 @@
+{
+  "task_id": "future-asset-pairs-01",
+  "stage": "future_asset_pairs",
+  "device": "cpu",
+  "timeout_seconds": 540,
+  "parent_experiments": ["future-qwen-screen-02", "readout-curve-numeric-01"],
+  "dataset_sha256": "a2edaca4c4c10379d08ac8aed1502b078094f929116a1e627bf94950fe65ed1a",
+  "config": {
+    "data": {
+      "start": "2022-01-01",
+      "end": "2025-08-01",
+      "assets": ["btc", "eth", "ltc", "xrp", "bch", "etc", "xmr", "zec", "dash", "doge", "ada", "xlm", "eos", "xtz", "link", "dcr", "dot", "uni", "aave", "dgb", "neo", "zrx", "algo", "sushi", "trx", "yfi", "bat", "comp", "mkr", "icp", "crv", "snx"],
+      "decision_hour": 2,
+      "snapshot_lag_hours": 1,
+      "min_assets": 16,
+      "data_csv": null,
+      "universe_csv": null
+    },
+    "split": {
+      "validation_starts": ["2023-01-01", "2024-01-01"],
+      "test_start": "2025-08-01",
+      "holdout_families": ["drawdown"],
+      "gap_days": 0,
+      "max_train_dates": 96,
+      "max_eval_dates": null
+    },
+    "encoder": {"window": 64},
+    "inference": {"block_length": 20, "replicates": 2000, "seed": 1729, "min_blocks": 20}
+  },
+  "folds": [
+    {"fold": "2023-01-01", "train": {"samples": 480, "dates": 96}, "evaluate": {"seen": {"samples": 1795, "dates": 359}}},
+    {"fold": "2024-01-01", "train": {"samples": 480, "dates": 96}, "evaluate": {"seen": {"samples": 2860, "dates": 572}}}
+  ],
+  "price_channels": ["r1", "r5", "r20", "vol20", "drawdown20"],
+  "ridge_penalty": 10.0,
+  "question": "同期读数所用的显式资产配对，能否改善真实未来五日 RankIC 预测？公开价格 Alpha 的配对是否有进一步增量？",
+  "target": "沿用真实五日筛查的两折、五个已见因子及成熟标签 Spearman(alpha[t], log(P[t+6] / P[t+1]))。价格面板止于 2025-08-01 当日之前。",
+  "design": {
+    "factor_train_median": "每折从相同的 96 个成熟训练日按因子计算历史标签中位数。",
+    "marginal_ridge": "数值读出只使用候选截面标准差和观测数，以及五个原始价格通道各自的截面均值、标准差和观测数。各统计按自己的观测掩码计算，空截面的矩为零且观测数为零。",
+    "price_pair_ridge": "保留全部边际特征，加上候选秩与五个价格通道逐资产匹配后的截面 Pearson 系数及可用标记。",
+    "public_pair_ridge": "保留价格配对读出的全部特征，再加入同样方法计算的 145 个公开价格 Alpha 配对系数及可用标记。公开通道沿用同期学习曲线的 WorldQuant 101、Qlib Alpha158 和 Alpha360 定义。",
+    "masks": "配对使用两边均观测的同日资产。交集少于 16 或任一截面为常量时，系数和可用标记均为零。各臂保留同一标签和候选行。",
+    "fit": "各折按训练因子中心化，并用中心化后全训练行的均方根缩放。小于 1e-8 的尺度替换为 1。在历史中位数偏移上拟合共享岭回归斜率，目标为残差平方和加 10 倍系数平方和，预测裁剪到 [-1, 1]。每折每臂拟合一次，超参数预先固定。"
+  },
+  "primary": "价格配对读出相对因子历史中位数的日期等权 MAE 改善。分别比较价格配对与边际读出、公开配对与价格配对，并记录各方法的同日 Top-3 平均实际 RankIC。",
+  "decision": "MAE 改善须两折方向均为正，合并配对连续日期块 95% 区间下限为正且满足块数。相对历史中位数还须达到合并 5% 改善。Top-3 单独要求两折点差为正且合并区间下限为正并满足块数。结论限定于复用的开发期。"
+}

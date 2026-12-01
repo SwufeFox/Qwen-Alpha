@@ -1,30 +1,43 @@
-# 恢复入口
+# 复算与恢复
 
-先读 [研究状态](research_state.json)、[实验账本](experiments.jsonl) 和 [决策](decisions.md)，以 `receipt.json` 的终态及文件哈希核对每个远端结果。
+## 已归档结果
+
+先读 [研究状态](research_state.json)、[实验账本](experiments.jsonl) 和 [研究决策](decisions.md)。`experiment.json` 记录实际配置和折，`report.json` 记录结果与门槛，`receipt.json` 绑定 Colab 回传文件的 SHA-256。
+
+从仓库根目录运行下列命令，使用 NumPy 与已归档文件复算开发期 MAE、Top-3 和配对区间。
 
 ```bash
 python -B tools/verify_research_results.py
-python -B tools/colab/run_qwen_alpha_research.py status readout-curve-cpu-01
-python -B tools/colab/run_qwen_alpha_research.py status readout-curve-t4-01
 ```
 
-复算只需 NumPy 与已归档的小文件。Colab 调度通过已授权的 `google-colab-cli` 环境运行。会话仍在服务端时，恢复控制端沿用原批次 ID，同一时间由一个控制端持有队列锁。续训规格使用新的任务 ID 并设置 `resume_from` 指向同批次的终止任务，保留原训练配置。`resume.pt` 从训练端会话磁盘恢复，JSON 里的 checkpoint manifest 提供对应路径、字节数和哈希。
+最近的 [资产配对研究](future-asset-pairs-01/report.json) 已完成，两类门槛均未通过。CPU 会话已释放。确认本地控制端记录可用时，可查阅该批次的 [回执](future-asset-pairs-01/receipt.json) 和状态。
 
-如需实际重放，进入已授权的 Colab CLI Python 环境，在仓库根目录运行以下命令。先设置 `QWEN_BATCH` 为新批次 ID，准备带新任务 ID 的规格文件并将路径设为 `QWEN_SPEC`。全量复用 Quick checkpoint 的批次需要本地原始 Quick 归档。
+```bash
+python -B tools/colab/run_qwen_alpha_research.py status future-asset-pairs-cpu-01
+```
+
+## 启动与恢复批次
+
+在仓库根目录使用已授权的 `google-colab-cli==0.8.0` Python 环境。`QWEN_BATCH` 为新批次 ID，`QWEN_SPEC` 为已固定的任务规格路径。CPU 任务使用 `QWEN_ACCELERATOR=NONE`，T4 任务按规格设置为 `T4`。`QWEN_BATCH_SECONDS` 采用本批次预算。当前工作站通过系统代理连接时，为联网命令设置 `QWEN_COLAB_USE_PROXY=1`。
 
 ```bash
 python -B tools/colab/run_qwen_alpha_research.py check-account
-python -u -B tools/colab/run_qwen_alpha_research.py serve "$QWEN_BATCH" --accelerator T4 --seconds 28800 --quick-checkpoints
+python -B tools/colab/run_qwen_alpha_research.py submit "$QWEN_BATCH" "$QWEN_SPEC"
+python -u -B tools/colab/run_qwen_alpha_research.py serve "$QWEN_BATCH" \
+  --accelerator "$QWEN_ACCELERATOR" --seconds "$QWEN_BATCH_SECONDS"
 ```
 
-`serve` 在控制终端持续运行。在另一终端先提交缓存准备和续训测试规格，核对完成回执后再依次提交开发规格，批次结束时提交停止标记。
+会话仍在服务端时，沿用原批次 ID 恢复控制端。同一时间由一个控制端持有队列锁。依赖原 Quick checkpoint 的批次用 `--quick-checkpoints`，原始归档从 `.colab-downloads/` 读取。同一会话内可用新任务 ID 和 `resume_from` 从终止任务的 `resume.pt` 恢复，续训沿用原实验配置。会话磁盘随释放失效，新会话从固定 revision 恢复底座缓存。
+
+回传结果并核对回执后，在另一控制终端结束会话。以控制端输出的释放确认和服务端活动分配数为准。
 
 ```bash
-python -B tools/colab/run_qwen_alpha_research.py submit "$QWEN_BATCH" "$QWEN_SPEC"
-python -B tools/colab/run_qwen_alpha_research.py status "$QWEN_BATCH"
 python -B tools/colab/run_qwen_alpha_research.py stop "$QWEN_BATCH"
 ```
 
-保留控制端已有预算记录。当前工作站通过系统代理连接时，给联网的命令设置 `QWEN_COLAB_USE_PROXY=1`。缺少授权的远端持久存储时，新会话从固定 revision 恢复底座缓存，原会话的续训文件随临时磁盘释放而失效。
+前向复验用现有归档复核。新的确认期需要独立日期、覆盖审计和新的冻结锁。[前向报告](../forward-confirmation/validation/report.json) · [访问日志](../forward-confirmation/validation/holdout_access.jsonl)
 
-同期学习曲线已完成，CPU 和 T4 会话均已释放。同期读数优先采用显式资产配对的数值表示。公开因子扩展和 Qwen 复测的结果见 [数值学习曲线](readout-curve-numeric-01/report.json) 和 [T4 复测](readout-curve-qwen-01/report.json)。真实五日 RankIC 的工程基线仍是因子训练期中位数。[真实预测筛查](future-qwen-screen-02/report.json)
+## 下一轮的数据审计
+
+按草案核对 H.10 原始周报、发布时间与两折共同覆盖。覆盖达标后，再锁定输入清单和可执行规格。[H.10 增量实验设计](specs/h10-dollar-regime-01.md)
+
