@@ -8,6 +8,8 @@
     "checkpoint_manifest_pattern": "experiments/rankic/research/*/checkpoint_manifest.json",
     "coverage_audit_pattern": "experiments/rankic/research/*-audit/coverage_audit.json",
     "h10_source_manifest": "experiments/rankic/research/h10-dollar-regime-01-audit/h10_source_manifest.json",
+    "market_rotation_report": "experiments/rankic/research/market-rotation-01/report.json",
+    "market_rotation_control_report": "experiments/rankic/research/market-rotation-control-01/report.json",
     "verification_script": "tools/verify_research_results.py"
   },
   "experiments": {

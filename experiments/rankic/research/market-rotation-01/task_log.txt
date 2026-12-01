@@ -1,0 +1,15 @@
+[qwen-research] Recomputing the frozen market rotation coverage audit
+[qwen-research] Fitting rotation fold 2023-01-01
+[qwen-research] Rotation 2023-01-01 epoch 1: 32 steps, mean batch loss 0.375293
+[qwen-research] Rotation 2023-01-01 epoch 2: 64 steps, mean batch loss 0.375116
+[qwen-research] Rotation 2023-01-01 epoch 3: 96 steps, mean batch loss 0.373533
+[qwen-research] Rotation 2023-01-01 epoch 4: 128 steps, mean batch loss 0.378400
+[qwen-research] Scoring rotation fold 2023-01-01 on 365 dates
+[qwen-research] Fitting rotation fold 2024-01-01
+[qwen-research] Rotation 2024-01-01 epoch 1: 32 steps, mean batch loss 0.314172
+[qwen-research] Rotation 2024-01-01 epoch 2: 64 steps, mean batch loss 0.316565
+[qwen-research] Rotation 2024-01-01 epoch 3: 96 steps, mean batch loss 0.317073
+[qwen-research] Rotation 2024-01-01 epoch 4: 128 steps, mean batch loss 0.315896
+[qwen-research] Scoring rotation fold 2024-01-01 on 578 dates
+[qwen-research] Computing paired rotation metrics
+[qwen-research] Rotation completed in 75.2s

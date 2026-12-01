@@ -1,0 +1,62 @@
+{
+  "stage": "market_rotation_control",
+  "spec_sha256": "dfe83843282ede61a37ad70d7e09109cefc4bdd0cf180c6b0adf9c2401697189",
+  "started": 1796121438.3193483,
+  "status": "complete",
+  "files": [
+    {
+      "name": "checkpoint_manifest.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "coverage_audit.json",
+      "bytes": 35839,
+      "sha256": "31661f2f0718872e6cd21144f9524e6ccb3cecf39e4acfb8abe97c3bf441b737"
+    },
+    {
+      "name": "data_manifest.json",
+      "bytes": 20778,
+      "sha256": "d88d5ce8a38f3670a2de569bf5bb0d959c57c1f1f6131ec4f5b2522a1abbcdc7"
+    },
+    {
+      "name": "experiment.json",
+      "bytes": 4565,
+      "sha256": "54eab395f6a05505291362da8c3c6e7ffc1d420bed65d3a453431dc74cca4dec"
+    },
+    {
+      "name": "natural_predictions.csv",
+      "bytes": 142884,
+      "sha256": "f626049705b1b8e58ba99001a7abfe594677eb00d401639be051bbd6a3bcaf2e"
+    },
+    {
+      "name": "permutation_predictions.csv",
+      "bytes": 1782800,
+      "sha256": "6f6da30da4ed2fa619b81210841fd14f356dc5639eeea66f3301cea93dec4bbc"
+    },
+    {
+      "name": "report.json",
+      "bytes": 24715,
+      "sha256": "822e34f3103dfa130bbe3b27e1f895293a21d87c566d61da03239ea278b9218c"
+    },
+    {
+      "name": "spec.json",
+      "bytes": 3485,
+      "sha256": "dfe83843282ede61a37ad70d7e09109cefc4bdd0cf180c6b0adf9c2401697189"
+    },
+    {
+      "name": "task_log.txt",
+      "bytes": 511,
+      "sha256": "6c3aae7c44a15c6fc2ba0ddb4b17d85d10bf3631de701a7898e6ae384f970a75"
+    },
+    {
+      "name": "train_labels.csv",
+      "bytes": 23762,
+      "sha256": "7c4c8aa6b7e33670b44c72f8cb4bd0fde3579acb6e8612b8f4074ba0c431ed69"
+    }
+  ],
+  "checkpoint_count": 0,
+  "exit_code": 0,
+  "finished": 1796121618.42275,
+  "batch": "market-rotation-control-cpu-01"
+}

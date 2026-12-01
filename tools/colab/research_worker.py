@@ -25,6 +25,8 @@ MODULES = {
     "future_rankic": "research_rankic",
     "future_asset_pairs": "research_asset_pairs",
     "h10_dollar_regime": "research_h10",
+    "market_rotation": "research_rotation_run",
+    "market_rotation_control": "research_rotation_control",
     "compare": "research_candidates",
 }
 DIAGNOSTICS = {"prepare", "resume_smoke", "input_dependency", "positive_control", "readout_curve"}
@@ -100,6 +102,8 @@ def validate(spec: dict) -> str:
         raise ValueError("The asset-pair study uses CPU")
     if spec["stage"] == "h10_dollar_regime" and spec["device"] != "cpu":
         raise ValueError("The H.10 study uses CPU")
+    if spec["stage"] in {"market_rotation", "market_rotation_control"} and spec["device"] != "cpu":
+        raise ValueError("The market rotation study uses CPU")
     if source := spec.get("resume_from"):
         if task_id(source) == name or spec["stage"] not in {"positive_control", "readout_curve", "descriptor_ablation", "future_rankic"}:
             raise ValueError("Use a different interrupted training task as a resume source")

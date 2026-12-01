@@ -603,6 +603,184 @@ def h10_prediction(folder):
                                           "secondary_top3_by_fold", "supports_development_followup")}
 
 
+def rotation_prediction(folder):
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    from qwen_alpha.rankic import _digest
+    from qwen_alpha.research_rotation_metrics import _asset_count, _score, evaluate_rotation
+
+    recipe, report = experiment(folder)
+    spec = read_json(folder / "spec.json")
+    protocol = read_json(folder.parent / "specs" / f"{folder.name}.json")
+    audit = read_json(folder / "coverage_audit.json")
+    local_audit = read_json(folder.with_name(folder.name + "-audit") / "coverage_audit.json")
+    identity = {"task_id": protocol["task_id"], "stage": "market_rotation", "phase": protocol["phase"],
+                "protocol_sha256": _digest(protocol), "coverage_sha256": _digest(local_audit),
+                "price_manifest_sha256": protocol["price_manifest_sha256"], "config": protocol,
+                "environment": report["environment"]}
+    if (folder.name != protocol["task_id"] or spec["protocol"] != protocol
+            or any(spec[key] != identity[key] for key in ("task_id", "stage", "coverage_sha256"))
+            or not spec["device"] == protocol["device"] == report["environment"]["device"] == "cpu"
+            or spec["timeout_seconds"] != protocol["pretraining"]["timeout_seconds"]
+            or report["status"] != "complete" or report["claim_scope"] != protocol["claim_scope"]
+            or any(recipe[key] != value or report[key] != value for key, value in identity.items())
+            or audit != local_audit or audit["status"] != "pass" or audit["phase"] != "coverage_only"
+            or audit["experiment_sha256"] != identity["protocol_sha256"]
+            or audit["price_manifest_sha256"] != identity["price_manifest_sha256"]
+            or _digest(read_json(folder / "data_manifest.json")) != identity["price_manifest_sha256"]
+            or audit["claim_scope"] != protocol["claim_scope"]):
+        raise ValueError("Market rotation identity differs from the frozen protocol or coverage audit")
+
+    price = protocol["price_config"]
+    folds = price["split"]["validation_starts"]
+    inventory = audit["folds"]
+    expected_runs = {f"{fold}/{stage}" for fold in folds for stage in ("pretraining", "probe/random", "probe/pretrained")}
+    if (set(inventory) != set(folds) or report["runs"].keys() != expected_runs
+            or any(len(report[key]) != len(expected_runs) or set(report[key]) != expected_runs
+                   for key in ("expected_runs", "completed_runs"))):
+        raise ValueError("Market rotation fit inventory differs from the audited development folds")
+
+    natural = list(read_rows(folder / "natural_predictions.csv"))
+    evaluation_dates = {(fold, day) for fold, entry in inventory.items() for day in entry["evaluation_dates"]}
+    if len(natural) != len(evaluation_dates) or {(row["fold"], row["date"]) for row in natural} != evaluation_dates:
+        raise ValueError("Natural rotation evaluation dates differ from the coverage audit")
+    observed_assets = defaultdict(list)
+    for row in natural:
+        observed_assets[row["fold"]].append(_asset_count(row, price["data"]))
+    if any(min(observed_assets[fold], default=None) != inventory[fold]["evaluation_assets_min"] for fold in folds):
+        raise ValueError("Natural rotation asset counts differ from the coverage audit")
+
+    probe_dates = {(fold, day) for fold, entry in inventory.items() for day in entry["probe_dates"]}
+    labels = {}
+    for row in read_rows(folder / "probe_labels.csv"):
+        key = row["fold"], row["date"]
+        if key not in probe_dates or key in labels:
+            raise ValueError(f"Unexpected or duplicate market rotation probe date at {key}")
+        _asset_count(row, price["data"])
+        labels[key] = _score(row, "target")
+    if labels.keys() != probe_dates:
+        raise ValueError("Market rotation probe dates differ from the coverage audit")
+    medians = {}
+    for fold, entry in inventory.items():
+        if len(entry["probe_dates"]) != protocol["probe"]["train_dates"]:
+            raise ValueError(f"Market rotation probe length differs from the protocol at {fold}")
+        medians[fold] = median(labels[fold, day] for day in entry["probe_dates"])
+        for arm in ("random", "pretrained"):
+            if _score(report["runs"][f"{fold}/probe/{arm}"], "intercept") != medians[fold]:
+                raise ValueError(f"Market rotation probe intercept differs from the training median at {fold}")
+    if any(_score(row, "median") != medians[row["fold"]] for row in natural):
+        raise ValueError("Natural rotation median predictions differ from the probe labels")
+
+    replayed = evaluate_rotation(natural, read_rows(folder / "permutation_predictions.csv"), protocol)
+    if any(report[key] != value for key, value in replayed.items()):
+        raise ValueError("Market rotation scores, intervals or decision gates differ from the prediction replay")
+    return replayed
+
+
+def rotation_control_prediction(folder):
+    sys.path.insert(0, str(ROOT / "qwen-alpha-starter"))
+    from qwen_alpha.rankic import _digest
+    from qwen_alpha.research_rotation_metrics import CONTROL_ARMS, _asset_count, _score, evaluate_rotation_control
+
+    recipe, report = experiment(folder)
+    spec = read_json(folder / "spec.json")
+    specs = folder.parent / "specs"
+    frozen_spec = read_json(specs / "market-rotation-control-01.json")
+    protocol = read_json(specs / "market-rotation-01.json")
+    parent = folder.with_name("market-rotation-01")
+    parent_recipe, parent_report = experiment(parent)
+    audit = read_json(folder / "coverage_audit.json")
+    frozen_audit = read_json(parent.with_name("market-rotation-01-audit") / "coverage_audit.json")
+    protocol_digest = _digest(protocol)
+    coverage_digest = _digest(frozen_audit)
+    parent_digest = parent_report["experiment_sha256"]
+    manifest_digest = protocol["price_manifest_sha256"]
+    identity = {"task_id": "market-rotation-control-01", "stage": "market_rotation_control",
+                "phase": "validation", "parent_experiment_sha256": parent_digest,
+                "rotation_protocol_sha256": protocol_digest, "coverage_sha256": coverage_digest,
+                "price_manifest_sha256": manifest_digest, "config": spec, "environment": report["environment"]}
+    spec_identity = ("task_id", "stage", "phase", "parent_experiment_sha256", "rotation_protocol_sha256",
+                     "coverage_sha256")
+    scope = protocol["claim_scope"]
+    if (folder.name != identity["task_id"] or spec != frozen_spec or spec["protocol"] != protocol
+            or any(spec[key] != identity[key] for key in spec_identity)
+            or any(recipe[key] != value or report[key] != value for key, value in identity.items())
+            or not spec["device"] == protocol["device"] == report["environment"]["device"] == "cpu"
+            or not report["claim_scope"] == spec["claim_scope"] == audit["claim_scope"] == scope
+            or report["status"] != "complete" or parent_report["status"] != "complete"
+            or parent_recipe["task_id"] != protocol["task_id"] or parent_recipe["stage"] != "market_rotation"
+            or parent_recipe["config"] != protocol or parent_recipe["protocol_sha256"] != protocol_digest
+            or parent_recipe["coverage_sha256"] != coverage_digest
+            or parent_recipe["price_manifest_sha256"] != manifest_digest
+            or audit != frozen_audit or audit != read_json(parent / "coverage_audit.json")
+            or audit["status"] != "pass" or audit["phase"] != "coverage_only"
+            or audit["experiment_sha256"] != protocol_digest or audit["price_manifest_sha256"] != manifest_digest
+            or _digest(read_json(folder / "data_manifest.json")) != manifest_digest
+            or spec["gates"] != {"tracking_slope_min": 0.8, "tracking_slope_max": 1.2}):
+        raise ValueError("Market rotation control identity differs from the frozen spec, parent recipe, or coverage audit")
+
+    price = protocol["price_config"]
+    folds = price["split"]["validation_starts"]
+    inventory = audit["folds"]
+    expected_runs = {f"{fold}/{arm}" for fold in folds for arm in CONTROL_ARMS}
+    if (set(inventory) != set(folds) or set(spec["arms"]) != set(CONTROL_ARMS)
+            or report["runs"].keys() != expected_runs
+            or any(len(report[key]) != len(expected_runs) or set(report[key]) != expected_runs
+                   for key in ("expected_runs", "completed_runs"))):
+        raise ValueError("Market rotation control fit inventory differs from the audited development folds")
+
+    def scores(rows, key_fields, score_fields):
+        result = {}
+        for row in rows:
+            key = tuple(row[field] for field in key_fields)
+            if key in result:
+                raise ValueError(f"Duplicate market rotation control inventory key {key}")
+            result[key] = (_asset_count(row, price["data"]), *(_score(row, field) for field in score_fields))
+        return result
+
+    def same_targets(actual, frozen):
+        return actual.keys() == frozen.keys() and all(
+            count == frozen[key][0] and all(isclose(left, right, rel_tol=0, abs_tol=1e-12)
+                                            for left, right in zip(targets, frozen[key][1:], strict=True))
+            for key, (count, *targets) in actual.items())
+
+    dates = ("fold", "date")
+    natural = list(read_rows(folder / "natural_predictions.csv"))
+    permutations = list(read_rows(folder / "permutation_predictions.csv"))
+    evaluation_dates = {(fold, day) for fold, entry in inventory.items() for day in entry["evaluation_dates"]}
+    natural_labels = scores(natural, dates, ("target",))
+    if (natural_labels.keys() != evaluation_dates
+            or not same_targets(natural_labels, scores(read_rows(parent / "natural_predictions.csv"), dates, ("target",)))
+            or any(min((natural_labels[fold, day][0] for day in entry["evaluation_dates"]), default=None)
+                   != entry["evaluation_assets_min"] for fold, entry in inventory.items())):
+        raise ValueError("Market rotation control evaluation dates, asset counts, or targets differ from the frozen study")
+    draw_keys = (*dates, "permutation")
+    targets = ("original_target", "target")
+    if not same_targets(scores(permutations, draw_keys, targets),
+                        scores(read_rows(parent / "permutation_predictions.csv"), draw_keys, targets)):
+        raise ValueError("Market rotation control permutation targets differ from the frozen study")
+
+    labels = scores(read_rows(folder / "train_labels.csv"), dates, ("target",))
+    train_dates = {(fold, day) for fold, entry in inventory.items() for day in entry["pretraining_dates"]}
+    train_count = spec["training"]["train_dates"]
+    if (labels.keys() != train_dates or train_count != protocol["pretraining"]["train_dates"]
+            or any(len(entry["pretraining_dates"]) != train_count for entry in inventory.values())):
+        raise ValueError("Market rotation control training dates differ from the frozen coverage audit")
+    probe_labels = scores(read_rows(parent / "probe_labels.csv"), dates, ("target",))
+    probe_dates = {(fold, day) for fold, entry in inventory.items() for day in entry["probe_dates"]}
+    if (probe_labels.keys() != probe_dates or not probe_dates <= train_dates
+            or not same_targets({key: labels[key] for key in probe_dates}, probe_labels)):
+        raise ValueError("Market rotation control training labels disagree with the frozen probe labels")
+    medians = {fold: median(labels[fold, day][1] for day in entry["pretraining_dates"])
+               for fold, entry in inventory.items()}
+    if any(_score(row, "median") != medians[row["fold"]] for row in natural):
+        raise ValueError("Market rotation control median predictions differ from the training labels")
+
+    replayed = evaluate_rotation_control(natural, permutations, spec)
+    if any(report[key] != value for key, value in replayed.items()):
+        raise ValueError("Market rotation control metrics, contrasts, or gates differ from the prediction replay")
+    return replayed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--research", type=Path, default=ARCHIVE / "research")
@@ -626,6 +804,10 @@ def main():
             verified[folder.name] = asset_pair_prediction(folder)
         elif current.get("stage") == "h10_dollar_regime":
             verified[folder.name] = h10_prediction(folder)
+        elif current.get("stage") == "market_rotation":
+            verified[folder.name] = rotation_prediction(folder)
+        elif current.get("stage") == "market_rotation_control":
+            verified[folder.name] = rotation_control_prediction(folder)
         elif (folder / "paired_gains_by_date.csv").exists():
             verified[folder.name] = candidate_comparison(folder)
         elif current.get("primary_comparison") in ("descriptor_off_vs_on", "pretrained_vs_history") or (

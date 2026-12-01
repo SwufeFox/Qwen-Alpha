@@ -51,7 +51,7 @@ class FinancialEncoder(nn.Module):
         safe[empty, 0] = True
         return ~safe, empty
 
-    def forward(self, market, observed, alpha, alpha_observed):
+    def _project_patches(self, market, observed, alpha, alpha_observed):
         c = self.cfg
         if market.ndim != 4:
             raise ValueError("market must be B,T,N,D")
@@ -74,22 +74,58 @@ class FinancialEncoder(nn.Module):
         h = self.fuse(torch.cat((self.market_patch(mv), self.alpha_patch(av)), dim=-1))
         h = h + self.time_embedding.unsqueeze(0)
         h = torch.where(valid.unsqueeze(-1), h, 0.0)
-        key_mask, empty = self._safe_key_mask(valid)
+        return h.reshape(b, n, k, c.width), valid.reshape(b, n, k)
+
+    def _attend_temporal(self, h, valid):
+        b, n, k, width = h.shape
+        h = h.reshape(b * n, k, width)
+        valid = valid.reshape(b * n, k)
+        key_mask, _ = self._safe_key_mask(valid)
         h = self.temporal(h, src_key_padding_mask=key_mask)
-        h = torch.where(valid.unsqueeze(-1), h, 0.0)
-        h = h.reshape(b,n,k,c.width).permute(0,2,1,3).reshape(b*k,n,c.width)
-        valid = valid.reshape(b,n,k).permute(0,2,1).reshape(b*k,n)
-        key_mask, empty = self._safe_key_mask(valid)
-        attended = self.cross_assets(h,h,h,key_padding_mask=key_mask,need_weights=False)[0]
+        return torch.where(valid.unsqueeze(-1), h, 0.0).reshape(b, n, k, width)
+
+    def _attend_assets(self, h, valid):
+        b, k, n, width = h.shape
+        h = h.reshape(b * k, n, width)
+        valid = valid.reshape(b * k, n)
+        key_mask, _ = self._safe_key_mask(valid)
+        attended = self.cross_assets(h, h, h, key_padding_mask=key_mask, need_weights=False)[0]
         h = self.asset_norm(h + attended)
-        h = torch.where(valid.unsqueeze(-1),h,0.0)
-        h, valid = h.reshape(b,k*n,c.width), valid.reshape(b,k*n)
+        return torch.where(valid.unsqueeze(-1), h, 0.0).reshape(b, k, n, width)
+
+    def _pool_tokens(self, h, valid):
+        b = h.shape[0]
         key_mask, empty = self._safe_key_mask(valid)
         q = self.latent_query.unsqueeze(0).expand(b,-1,-1)
         z = self.pool(q,h,h,key_padding_mask=key_mask,need_weights=False)[0]
         z = self.output_norm(z)
         # A wholly absent sample gets a canonical zero representation.
         return torch.where(empty[:,None,None], 0.0, z)
+
+    def forward(self, market, observed, alpha, alpha_observed):
+        h, valid = self._project_patches(market, observed, alpha, alpha_observed)
+        h = self._attend_temporal(h, valid)
+        valid = valid.transpose(1, 2)
+        h = self._attend_assets(h.transpose(1, 2), valid)
+        return self._pool_tokens(h.flatten(1, 2), valid.flatten(1, 2))
+
+
+class _LastPatchEncoder(FinancialEncoder):
+    def __init__(self, cfg, *, cross_assets_first: bool):
+        super().__init__(cfg)
+        self._cross_assets_first = cross_assets_first
+
+    def forward(self, market, observed, alpha, alpha_observed):
+        h, valid = self._project_patches(market, observed, alpha, alpha_observed)
+        asset_valid = valid.transpose(1, 2)
+        if self._cross_assets_first:
+            h = self._attend_assets(h.transpose(1, 2), asset_valid)
+            h = self._attend_temporal(h.transpose(1, 2), valid)
+            return self._pool_tokens(h[:, :, -1], valid[:, :, -1])
+
+        h = self._attend_temporal(h, valid)
+        h = self._attend_assets(h.transpose(1, 2), asset_valid)
+        return self._pool_tokens(h[:, -1], asset_valid[:, -1])
 
 
 class NumericClassifier(nn.Module):

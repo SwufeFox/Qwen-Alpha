@@ -10,10 +10,10 @@
 python -B tools/verify_research_results.py
 ```
 
-最近的 H.10 实验已完成。研究结果及回传文件指纹见归档。控制端记录可用时，可查询本地批次状态。[H.10 报告](h10-dollar-regime-01/report.json) · [回执](h10-dollar-regime-01/receipt.json)
+市场模态轮动的 CPU 监督架构正控制已完成。控制端记录可用时，可查询本地批次状态。[正控制报告](market-rotation-control-01/report.json) · [回执](market-rotation-control-01/receipt.json)
 
 ```bash
-python -B tools/colab/run_qwen_alpha_research.py status h10-dollar-cpu-01
+python -B tools/colab/run_qwen_alpha_research.py status market-rotation-control-cpu-01
 ```
 
 ## 启动与恢复批次
@@ -49,4 +49,19 @@ python -B tools/audit_h10_dollar.py \
   --spec experiments/rankic/research/specs/h10-dollar-regime-01.json
 ```
 
+
+## 市场模态轮动读出
+
+CPU 实验采用纯 `r1` 与 60 日窗口。可从仓库根目录用既有价格缓存复核固定规格及共同资产覆盖。[实验规格](specs/market-rotation-01.md) · [覆盖审计](market-rotation-01-audit/coverage_audit.json)
+
+```bash
+PYTHONPATH=qwen-alpha-starter python -B -m qwen_alpha.research_market_rotation \
+  --spec experiments/rankic/research/specs/market-rotation-01.json \
+  --cache .colab-downloads/candidate-audit/cache \
+  --output experiments/rankic/research/market-rotation-01-audit/coverage_audit.json
+```
+
+归档复算核对两折的训练标签、自然预测和置换预测。两折权重保存在 `.colab-downloads/research-runtime/market-rotation-cpu-01/` 下，文件相对路径和校验值见清单。[权重清单](market-rotation-01/checkpoint_manifest.json)
+
+监督架构正控制沿用同一覆盖审计与置换，复算入口同时核对配对 MAE 差和跟踪斜率差。[正控制规格](specs/market-rotation-control-01.json) · [正控制报告](market-rotation-control-01/report.json)
 

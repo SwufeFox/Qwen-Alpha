@@ -4,12 +4,13 @@ from __future__ import annotations
 import argparse
 from base64 import b64encode
 from contextlib import suppress
+from datetime import date
 from hashlib import sha256
 from io import BytesIO
 import json
 import math
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -208,6 +209,20 @@ def _collect(files: _Files, name: str, result: dict) -> None:
         if data is None or len(data) != entry["bytes"] or sha256(data).hexdigest() != entry["sha256"]:
             raise RuntimeError(f"Checksum mismatch for {name}/{filename}")
         atomic_bytes(folder / filename, data)
+    if result.get("stage") == "market_rotation" and result.get("checkpoint_count"):
+        checkpoints = read_json(folder / "checkpoint_manifest.json")
+        if len(checkpoints) != result["checkpoint_count"] or len({entry["path"] for entry in checkpoints}) != len(checkpoints):
+            raise ValueError(f"Checkpoint inventory mismatch for {name}")
+        batch = LOCAL / task_id(summary["batch"])
+        for entry in checkpoints:
+            path = PurePosixPath(entry["path"])
+            if path.parts[:3] != ("results", name, "runs") or len(path.parts) != 5 or path.name != "encoder.pt":
+                raise ValueError(f"Unsupported remote checkpoint path for {name}")
+            date.fromisoformat(path.parts[3])
+            checkpoint = files.get(path.as_posix())
+            if checkpoint is None or len(checkpoint) != entry["bytes"] or sha256(checkpoint).hexdigest() != entry["sha256"]:
+                raise RuntimeError(f"Checkpoint checksum mismatch for {path}")
+            atomic_bytes(batch.joinpath(*path.parts), checkpoint)
     atomic_json(receipt, summary)
     _print(f"{name}: {result['status']}")
 
