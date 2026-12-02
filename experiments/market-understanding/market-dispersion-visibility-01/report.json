@@ -1,0 +1,37 @@
+{
+  "phase": "validation",
+  "claim_scope": "exploratory, reused validation periods",
+  "status": "complete",
+  "experiment_sha256": "633b2bb7a99021a28f225478b5c66c98bc20e7324e0cb487f1f6c3292e85db0f",
+  "expected_runs": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "completed_runs": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "max_independent_label_error": 3.3306690738754696e-16,
+  "predictions_sha256": "9e114a18dbe4414d0790e062a671d6ede40680957e5c919debdf82d00adfe27a",
+  "rows": 8487,
+  "dates": 943,
+  "mean_absolute_drift": {
+    "ten_day_common": 0.0019482020026496641,
+    "recent_five_day_complete": 0.0011344912984961582
+  },
+  "drift_reduction": 0.0008137107041535057,
+  "drift_reduction_ci": [
+    0.000720270792388084,
+    0.000916460236245699
+  ],
+  "by_fold": {
+    "2023-01-01": {
+      "ten_day_common": 0.0026053051259070496,
+      "recent_five_day_complete": 0.0014645965893703879
+    },
+    "2024-01-01": {
+      "ten_day_common": 0.0015332493383089273,
+      "recent_five_day_complete": 0.0009260338051240237
+    }
+  }
+}

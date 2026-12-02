@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "dates": 943,
+  "rows": 8487,
+  "max_independent_label_error": 3.3306690738754696e-16,
+  "equal_common_asset_targets_between_domains": true,
+  "prior_isolation_drift_absolute_difference": 1.0627301339286022e-11,
+  "paired_report_recomputed": true
+}
