@@ -14,12 +14,16 @@ from .rankic import _code_revision, _read_json, _write_json
 
 MODEL = "Qwen/Qwen3-0.6B"
 REVISION = "c1899de289a04d12100db370d81485cdf75e47ca"
+PINNED_MODELS = {MODEL: REVISION, "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c"}
 
 
 def _prepare(spec, batch):
     train = spec.get("prepare_qwen", True)
     dependency = ".[train,ranking]" if train else ".[ranking]"
-    subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "-q", "-e", dependency], check=True)
+    install = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "-q", "-e", dependency]
+    if train and spec.get("prepare_lora"):
+        install.append("peft==0.15.2")
+    subprocess.run(install, check=True)
     import numpy as np
     import scipy
 
@@ -36,21 +40,28 @@ def _prepare(spec, batch):
     if spec["device"] == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("The assigned runtime did not expose CUDA")
     qwen = spec["base_config"]["qwen"]
-    if (qwen["model"], qwen["revision"]) != (MODEL, REVISION):
-        raise ValueError("The initial research backbone must match the pinned Qwen revision")
+    model, revision = qwen["model"], qwen["revision"]
+    if PINNED_MODELS.get(model) != revision:
+        raise ValueError("The research backbone must match a pinned Qwen revision")
     result["runtime"].update(torch=torch.__version__, transformers=transformers.__version__,
                              cuda=torch.version.cuda, gpu=torch.cuda.get_device_name() if spec["device"] == "cuda" else None)
-    snapshot = Path(snapshot_download(MODEL, revision=REVISION,
+    snapshot = Path(snapshot_download(model, revision=revision,
                                       allow_patterns=("config.json", "model*.safetensors*", "tokenizer*", "vocab.json",
                                                       "merges.txt", "added_tokens.json", "special_tokens_map.json")))
-    if snapshot.name != REVISION:
+    if snapshot.name != revision:
         raise ValueError("Hugging Face returned a different model revision")
     files = [{"name": path.name, "bytes": path.stat().st_size} for path in sorted(snapshot.iterdir()) if path.is_file()]
     if not any(file["name"].endswith(".safetensors") and file["bytes"] > 0 for file in files):
         raise ValueError("The pinned snapshot has no complete safetensors weights")
-    AutoConfig.from_pretrained(MODEL, revision=REVISION, local_files_only=True, trust_remote_code=False)
-    AutoTokenizer.from_pretrained(MODEL, revision=REVISION, local_files_only=True, trust_remote_code=False)
-    result["cache"] = {"model": MODEL, "revision": REVISION, "snapshot": str(snapshot), "cache_root": str(batch / "cache/huggingface"),
+    config = AutoConfig.from_pretrained(model, revision=revision, local_files_only=True, trust_remote_code=False)
+    for index in snapshot.glob("*.safetensors.index.json"):
+        shards = set(_read_json(index)["weight_map"].values())
+        present = {file["name"] for file in files if file["bytes"] > 0}
+        if not shards or not shards.issubset(present):
+            raise ValueError("The pinned sharded snapshot is incomplete")
+    result["runtime"]["hidden_size"] = config.hidden_size
+    AutoTokenizer.from_pretrained(model, revision=revision, local_files_only=True, trust_remote_code=False)
+    result["cache"] = {"model": model, "revision": revision, "snapshot": str(snapshot), "cache_root": str(batch / "cache/huggingface"),
                        "storage": "session_disk", "files": files}
     return result
 

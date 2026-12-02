@@ -106,7 +106,7 @@ def validate(spec: dict) -> str:
     if spec["stage"] in {"market_rotation", "market_rotation_control"} and spec["device"] != "cpu":
         raise ValueError("The market rotation study uses CPU")
     if source := spec.get("resume_from"):
-        if task_id(source) == name or spec["stage"] not in {"positive_control", "readout_curve", "descriptor_ablation", "future_rankic"}:
+        if task_id(source) == name or spec["stage"] not in {"positive_control", "readout_curve", "descriptor_ablation", "future_rankic", "market_qwen_readout"}:
             raise ValueError("Use a different interrupted training task as a resume source")
     return name
 

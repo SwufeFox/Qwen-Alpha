@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from datetime import date
 from hashlib import sha256
+from importlib.metadata import version
 import math
 import os
 from pathlib import Path
@@ -12,7 +13,7 @@ import time
 
 import numpy as np
 
-from .rankic import _digest, _environment, _read_json, _write_csv, _write_json
+from .rankic import _code_revision, _digest, _environment, _read_json, _write_csv, _write_json
 from .reporting import _segments
 from .research_diagnostics import _experiment
 from .research_market_rotation import _PATCH, _common_assets, _encode_market, _inputs, _intervention_terms, _permutations, _prepare_rotation
@@ -25,6 +26,9 @@ QUESTIONS = ("rotation", "breadth", "dispersion")
 SCALES = ("native", "global_rms", "token_rms")
 QWEN_ARMS = tuple(f"{backbone}_{scale}" for backbone in ("random", "pretrained") for scale in SCALES)
 ALL_ARMS = ("ridge", "numeric", *QWEN_ARMS)
+NEW_ARMS = ("direct", "random_encoder_ridge", "numeric_text", "pretrained_lora")
+SUPPORTED_ARMS = (*ALL_ARMS, *NEW_ARMS)
+QWEN_TRAINING_ARMS = (*QWEN_ARMS, "pretrained_lora")
 FIELDS = ("fold", "date", "permutation", "assets", "question", "target", "median", *ALL_ARMS)
 _BOUNDS = (np.array([-1.0, 0.0, 0.0], dtype=np.float64), np.array([1.0, 1.0, np.inf], dtype=np.float64))
 
@@ -69,7 +73,7 @@ def _predict_ridge(features: np.ndarray, fits: list[dict]) -> np.ndarray:
     return np.column_stack(columns).reshape(*features.shape[:-1], len(fits))
 
 
-def _build_numeric_readout(width: int, heads: int = 4):
+def _build_numeric_readout(width: int, heads: int = 4, *, query_features=None):
     import torch
     from torch import nn
 
@@ -79,6 +83,9 @@ def _build_numeric_readout(width: int, heads: int = 4):
         def __init__(self):
             super().__init__()
             self.query = nn.Parameter(torch.randn(len(QUESTIONS), width) * width ** -0.5)
+            if query_features is not None:
+                self.register_buffer("query_features", torch.as_tensor(query_features, dtype=torch.float32))
+                self.query = nn.Parameter(torch.randn(self.query_features.shape[-1], width) * width ** -0.5)
             self.norm_q = nn.LayerNorm(width)
             self.norm_z = nn.LayerNorm(width)
             self.attention = nn.MultiheadAttention(width, heads, batch_first=True)
@@ -94,7 +101,8 @@ def _build_numeric_readout(width: int, heads: int = 4):
             nn.init.zeros_(self.head.bias)
 
         def forward(self, z):
-            q = self.query.unsqueeze(0).expand(len(z), -1, -1)
+            query = self.query if query_features is None else self.query_features @ self.query
+            q = query.unsqueeze(0).expand(len(z), -1, -1)
             h = q + self.attention(self.norm_q(q), self.norm_z(z), self.norm_z(z), need_weights=False)[0]
             h = h + self.ffn(h)
             return self.head(self.out_norm(h)).squeeze(-1)
@@ -105,7 +113,7 @@ def _build_numeric_readout(width: int, heads: int = 4):
     return NumericQueryBlockReadout()
 
 
-def _build_qwen_readout(backbone, encoded, width: int, projector_hidden: int, scale: str):
+def _build_qwen_readout(backbone, encoded, width: int, projector_hidden: int, scale: str, *, lora=None):
     import torch
     from torch import nn
     from transformers.cache_utils import DynamicCache
@@ -119,6 +127,13 @@ def _build_qwen_readout(backbone, encoded, width: int, projector_hidden: int, sc
         def __init__(self):
             super().__init__()
             self.backbone = backbone.eval().requires_grad_(False)
+            if lora is not None:
+                from peft import LoraConfig, get_peft_model
+
+                self.backbone = get_peft_model(self.backbone, LoraConfig(
+                    r=lora["rank"], lora_alpha=lora["alpha"], lora_dropout=lora["dropout"],
+                    target_modules=lora["targets"], bias="none",
+                ))
             self.backbone.config.use_cache = False
             self.scale = scale
             embedding = backbone.get_input_embeddings()
@@ -150,7 +165,8 @@ def _build_qwen_readout(backbone, encoded, width: int, projector_hidden: int, sc
 
         def train(self, mode: bool = True):
             super().train(mode)
-            self.backbone.eval()
+            if lora is None:
+                self.backbone.eval()
             return self
 
         @torch.no_grad()
@@ -168,7 +184,7 @@ def _build_qwen_readout(backbone, encoded, width: int, projector_hidden: int, sc
                 return projected * factor.to(projected.dtype)
             return projected * self.multiplier.to(projected.dtype)
 
-        def forward(self, z):
+        def _read(self, z, layers=()):
             projected = self.project(z)
             count, length, dim = projected.shape
             questions = len(self.prompt)
@@ -178,10 +194,24 @@ def _build_qwen_readout(backbone, encoded, width: int, projector_hidden: int, sc
             mask = torch.cat((self.prompt_mask.new_ones(len(x), length), self.prompt_mask.repeat(count, 1)), dim=1)
             position_ids = mask.cumsum(-1) - 1
             position_ids = position_ids.clamp_min(0)
-            hidden = self.backbone(inputs_embeds=x, attention_mask=mask, position_ids=position_ids,
-                                   use_cache=False, return_dict=True).last_hidden_state
-            last = hidden[torch.arange(len(x), device=x.device), mask.sum(1) - 1]
-            return self.head(self.out_norm(last.float())).reshape(count, questions)
+            selected = torch.arange(len(x), device=x.device), mask.sum(1) - 1
+            out = self.backbone(inputs_embeds=x, attention_mask=mask, position_ids=position_ids,
+                                output_hidden_states=bool(layers), use_cache=False, return_dict=True)
+            last = out.last_hidden_state[selected].float()
+            score = self.head(self.out_norm(last)).reshape(count, questions)
+            features = {}
+            if layers:
+                features = {"projector": projected.float().mean(1),
+                            **{f"layer_{i}": out.hidden_states[i][selected].float().reshape(count, questions, dim)
+                               for i in layers},
+                            "final": last.reshape(count, questions, dim)}
+            return score, features
+
+        def forward(self, z):
+            return self._read(z)[0]
+
+        def diagnostic_features(self, z, layers):
+            return self._read(z, layers)[1]
 
         @torch.inference_mode()
         def predict_batch(self, z):
@@ -237,9 +267,13 @@ def _cosine_lr(step: int, total: int, warmup: int, peak_lr: float, min_ratio: fl
 
 
 def _fit_and_predict(model, train_z, train_target: np.ndarray, test_z, *, lr: float, settings: dict,
-                     schedule: list[tuple[np.ndarray, np.ndarray]], check_budget) -> tuple[np.ndarray, dict]:
+                     schedule: list[tuple[np.ndarray, np.ndarray]], check_budget,
+                     checkpoint: Path | None = None, identity: dict | None = None,
+                     preflight: bool = False) -> tuple[np.ndarray, dict]:
     import torch
     from torch.nn import functional as F
+
+    from .rankic_fit import _rng_state, _save_resume, _restore_rng, _trainable_state
 
     device = next(p.device for p in model.parameters())
     if device.type == "cuda":
@@ -265,12 +299,74 @@ def _fit_and_predict(model, train_z, train_target: np.ndarray, test_z, *, lr: fl
     if microbatch < 2 or microbatch % 2:
         raise ValueError("Use an even microbatch_panels count so natural/permuted pairs stay aligned")
 
+    if preflight:
+        schedule = [schedule[0]] * updates
+    checkpoint_every = settings.get("checkpoint_every", 8)
+    if type(checkpoint_every) is not int or checkpoint_every < 1:
+        raise ValueError("Use a positive checkpoint interval")
     started = time.perf_counter()
     losses = []
     first_grad_info = {}
+    first_step_seconds = None
+    prior_fit_seconds = 0.0
+    rng = np.random.default_rng(settings.get("seed", 0))
+    parameters = dict(trainable)
+    buffers = {name: buffer for name, buffer in model.named_buffers() if name in {"multiplier", "text_rms"}}
+    state_identity = {
+        "format": 1, "run": identity,
+        "optimizer": "AdamW", "scheduler": "cosine_from_step", "grad_scaler": None,
+        "schedule_sha256": _digest([[days.tolist(), draws.tolist()] for days, draws in schedule]),
+        "settings_sha256": _digest(settings), "learning_rate": lr, "torch": str(torch.__version__),
+        "target_mean": mean.tolist(), "target_std": std.tolist(),
+        "trainable": {name: list(param.shape) for name, param in trainable},
+    }
+    if checkpoint is not None:
+        if identity is None:
+            raise ValueError("A readout checkpoint requires data and model identity")
+        checkpoint.parent.mkdir(parents=True, exist_ok=True)
+        if checkpoint.is_file():
+            state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+            if state["identity"] != state_identity:
+                raise ValueError(f"Market readout checkpoint identity mismatch: {checkpoint}")
+            if state["parameters"].keys() != parameters.keys() or state["buffers"].keys() != buffers.keys():
+                raise ValueError(f"Market readout checkpoint parameters mismatch: {checkpoint}")
+            with torch.no_grad():
+                for name, value in {**parameters, **buffers}.items():
+                    value.copy_(state["parameters"].get(name, state["buffers"].get(name)))
+            optimizer.load_state_dict(state["optimizer"])
+            losses = state["losses"]
+            if state["step"] != len(losses) or len(losses) > updates:
+                raise ValueError(f"Invalid sampler cursor: {checkpoint}")
+            first_grad_info = state["first_grad_info"]
+            first_step_seconds = state["first_step_seconds"]
+            prior_fit_seconds = state["fit_seconds"]
+            _restore_rng(state["rng"], rng, device)
+            np.random.set_state(state["numpy_rng"])
+            if device.type == "cuda":
+                torch.cuda.set_rng_state_all(state["cuda_rng_all"])
+            if "prediction" in state:
+                return state["prediction"], state["details"]
+
+    def save(fit_seconds, **extra):
+        if checkpoint is not None:
+            _save_resume(checkpoint, {
+                "identity": state_identity, "step": len(losses), "parameters": _trainable_state(model),
+                "buffers": {name: value.detach().cpu() for name, value in buffers.items()},
+                "optimizer": optimizer.state_dict(), "rng": _rng_state(rng, device),
+                "numpy_rng": np.random.get_state(),
+                "cuda_rng_all": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
+                "losses": losses, "first_grad_info": first_grad_info, "first_step_seconds": first_step_seconds,
+                "fit_seconds": fit_seconds, **extra,
+            })
+
     model.train()
-    for step, (days, draws) in enumerate(schedule):
+    for step in range(len(losses), updates):
+        days, draws = schedule[step]
         check_budget()
+        if step == 0:
+            first_step_start = time.perf_counter()
+            initial = {name: p.detach().clone() for name, p in trainable}
+            frozen_versions = {name: p._version for name, p in model.named_parameters() if not p.requires_grad}
         current_lr = _cosine_lr(step, updates, warmup, lr, min_ratio)
         for group in optimizer.param_groups:
             group["lr"] = current_lr
@@ -287,6 +383,8 @@ def _fit_and_predict(model, train_z, train_target: np.ndarray, test_z, *, lr: fl
             zb = z_batch[start:start + microbatch].to(device)
             yb = y_batch[start:start + microbatch]
             pred = model(zb)
+            if not torch.isfinite(zb).all() or not torch.isfinite(pred).all():
+                raise FloatingPointError(f"Nonfinite readout input or output at step {step + 1}")
             loss = F.huber_loss(pred, yb, reduction="sum", delta=delta) / (total_panels * yb.shape[-1])
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"Readout training produced nonfinite loss at step {step + 1}")
@@ -296,13 +394,35 @@ def _fit_and_predict(model, train_z, train_target: np.ndarray, test_z, *, lr: fl
             proj_sq = sum(float(p.grad.detach().float().square().sum()) for name, p in trainable if name.startswith("projector.") and p.grad is not None)
             head_sq = sum(float(p.grad.detach().float().square().sum()) for name, p in trainable if name.startswith("head.") and p.grad is not None)
             total_sq = sum(float(p.grad.detach().float().square().sum()) for _, p in trainable if p.grad is not None)
-            first_grad_info = {"total": total_sq ** 0.5, "projector": proj_sq ** 0.5, "head": head_sq ** 0.5}
+            lora_sq = sum(float(p.grad.detach().float().square().sum()) for name, p in trainable
+                          if ".lora_" in name and p.grad is not None)
+            first_grad_info = {"total": total_sq ** 0.5, "projector": proj_sq ** 0.5,
+                               "head": head_sq ** 0.5, "lora": lora_sq ** 0.5}
         torch.nn.utils.clip_grad_norm_(params, clip, error_if_nonfinite=True)
         optimizer.step()
         losses.append(step_loss)
+        if step == 0:
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            first_step_seconds = time.perf_counter() - first_step_start
+            deltas = {name: float((p.detach().float() - initial[name].float()).norm()) for name, p in trainable}
+            first_grad_info.update(
+                projector_update=sum(v for name, v in deltas.items() if name.startswith("projector.")),
+                lora_update=sum(v for name, v in deltas.items() if ".lora_" in name),
+                frozen_unchanged=all(p._version == frozen_versions[name] and p.grad is None
+                                     for name, p in model.named_parameters() if not p.requires_grad),
+            )
+            for group, present in (("projector", hasattr(model, "projector")),
+                                   ("lora", any(".lora_" in name for name in parameters))):
+                if present and not (first_grad_info[group] > 0 and first_grad_info[f"{group}_update"] > 0):
+                    raise RuntimeError(f"The {group} received no gradient or update")
+            if not first_grad_info["frozen_unchanged"]:
+                raise RuntimeError("A frozen parameter changed in the first readout step")
+        if step == 0 or (step + 1) % checkpoint_every == 0 or step + 1 == updates:
+            save(prior_fit_seconds + time.perf_counter() - started)
     if device.type == "cuda":
         torch.cuda.synchronize(device)
-    fit_seconds = time.perf_counter() - started
+    fit_seconds = prior_fit_seconds + time.perf_counter() - started
 
     model.eval()
     eval_start = time.perf_counter()
@@ -332,6 +452,8 @@ def _fit_and_predict(model, train_z, train_target: np.ndarray, test_z, *, lr: fl
         "updates": updates,
         "trainable_parameters": sum(p.numel() for p in params),
         "first_step_grad_norms": first_grad_info,
+        "first_step_seconds": first_step_seconds,
+        "trainable_parameter_names": list(parameters),
         "initial_loss": losses[0],
         "final_loss": losses[-1],
         "mean_last_16_loss": float(np.mean(losses[-16:])),
@@ -342,6 +464,22 @@ def _fit_and_predict(model, train_z, train_target: np.ndarray, test_z, *, lr: fl
         "target_std": std.tolist(),
         **vram,
     }
+    if preflight:
+        with torch.inference_mode():
+            sample = train_z[:2, 0].to(device)
+            observed = model(sample)
+            zero_market = model(torch.zeros_like(sample))
+            details["preflight"] = {
+                "fixed_batch_loss_ratio": losses[-1] / max(losses[0], 1e-12),
+                "market_ablation_max_abs_delta": float((observed - zero_market).abs().max()),
+                "question_max_abs_delta": float((observed - observed[:, :1]).abs().max()),
+            }
+        repeat = details["preflight"]
+        if not (repeat["fixed_batch_loss_ratio"] <= settings.get("preflight_max_loss_ratio", 0.8)
+                and repeat["market_ablation_max_abs_delta"] > 1e-6
+                and repeat["question_max_abs_delta"] > 1e-6):
+            raise RuntimeError(f"Market readout failed the preflight: {repeat}")
+    save(fit_seconds, prediction=prediction, details=details)
     return prediction, details
 
 
@@ -516,13 +654,16 @@ def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS)
                 if f"{backbone}_{scale}" in nat_losses and f"{backbone}_native" in nat_losses:
                     pair_specs.append((f"{backbone}_{scale}_vs_native", f"{backbone}_native", f"{backbone}_{scale}"))
         for arm in arms:
-            if arm in QWEN_ARMS:
+            if arm in QWEN_TRAINING_ARMS:
                 if "numeric" in nat_losses:
                     pair_specs.append((f"{arm}_vs_numeric", "numeric", arm))
                 if "ridge" in nat_losses:
                     pair_specs.append((f"{arm}_vs_ridge", "ridge", arm))
-        if "numeric" in nat_losses and "ridge" in nat_losses:
-            pair_specs.append(("numeric_vs_ridge", "ridge", "numeric"))
+        for base, candidate in (("ridge", "numeric"), ("ridge", "numeric_text"),
+                                ("numeric", "numeric_text"), ("random_encoder_ridge", "ridge"),
+                                ("pretrained_native", "pretrained_lora")):
+            if base in nat_losses and candidate in nat_losses:
+                pair_specs.append((f"{candidate}_vs_{base}", base, candidate))
 
         for name, base, cand in pair_specs:
             if question == "rotation":
@@ -541,7 +682,76 @@ def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS)
     return {"coverage": coverage_report, "metrics": per_arm, "contrasts": contrasts}
 
 
+def _text_query_features(prompts: list[str]) -> np.ndarray:
+    tokens = [set(re.findall(r"[a-z]+", prompt.lower())) for prompt in prompts]
+    vocabulary = sorted(set.union(*tokens))
+    features = np.asarray([[word in words for word in vocabulary] for words in tokens], dtype=np.float32)
+    return features / np.linalg.norm(features, axis=1, keepdims=True)
+
+
+def _cached_tokens(path: Path, identity: dict, build):
+    import torch
+
+    from .rankic_fit import _save_resume
+
+    if path.is_file():
+        saved = torch.load(path, map_location="cpu", weights_only=True)
+        if saved["identity"] != identity:
+            raise ValueError(f"Market token cache identity mismatch: {path}")
+        return tuple(saved["tensors"])
+    tensors = build()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _save_resume(path, {"identity": identity, "tensors": tensors})
+    return tensors
+
+
+def _layer_probes(model, entry, settings, protocol, check_budget):
+    import torch
+
+    layer_count = model.backbone.config.num_hidden_layers
+    layers = tuple(sorted({1, layer_count // 2} - {0, layer_count}))
+    width = entry["train_z"].shape[-1]
+    generator = torch.Generator().manual_seed(settings["seed"])
+    sketch = torch.randn((model.backbone.config.hidden_size, width), generator=generator) / width ** 0.5
+    device = next(model.parameters()).device
+    train, test = {}, {}
+    with torch.inference_mode():
+        for panels, storage in ((entry["train_z"].flatten(0, 1), train), (entry["test_z"], test)):
+            for part in panels.split(settings["inference_batch_panels"]):
+                check_budget()
+                values = model.diagnostic_features(part.to(device), layers)
+                values["Z"] = part.mean(dim=-2)
+                for name, value in values.items():
+                    small = value.cpu() if name == "Z" else value.cpu() @ sketch
+                    if not torch.isfinite(small).all():
+                        raise FloatingPointError(f"Nonfinite diagnostic features at {name}")
+                    storage.setdefault(name, []).append(small.numpy())
+    result = {}
+    for name in train:
+        train_features = np.concatenate(train[name])
+        test_features = np.concatenate(test[name])
+        train_y, test_y = entry["train_y"], entry["test_y"]
+        columns = {}
+        for q, question in enumerate(QUESTIONS):
+            tr = train_features if train_features.ndim == 2 else train_features[:, q]
+            te = test_features if test_features.ndim == 2 else test_features[:, q]
+            fit = _fit_weighted_ridge(tr.reshape(*train_y.shape[:2], width), train_y[..., q],
+                                     entry["median"][q], protocol["probe"]["ridge_penalty"],
+                                     protocol["probe"]["feature_scale_floor"], 0.5)
+            prediction = _predict_ridge(te, [fit]).reshape(test_y.shape[:2])
+            prediction = np.clip(prediction, _BOUNDS[0][q], _BOUNDS[1][q])
+            columns[question] = {
+                "natural_mae": float(np.abs(prediction[:, 0] - test_y[:, 0, q]).mean()),
+                "permutation_mae": float(np.abs(prediction[:, 1:] - test_y[:, 1:, q]).mean()),
+                "prediction_abs_change": float(np.abs(prediction[:, 1:] - prediction[:, :1]).mean()),
+            }
+        result[name] = columns
+    return result
+
+
 def _validate_spec(spec: dict) -> None:
+    from .research_runtime import PINNED_MODELS
+
     if (spec.get("stage") != STAGE or spec.get("phase") != "validation"
             or spec.get("device") not in {"cpu", "cuda"}
             or spec.get("train_date_split") not in {"pretraining_dates", "probe_dates"}
@@ -552,16 +762,20 @@ def _validate_spec(spec: dict) -> None:
             or re.fullmatch(r"[0-9a-f]{64}", spec.get("parent_experiment_sha256", "")) is None):
         raise ValueError("Use an approved frozen market Qwen readout specification")
     arms = tuple(spec.get("arms", ALL_ARMS))
-    if not arms or len(arms) != len(set(arms)) or any(arm not in ALL_ARMS for arm in arms):
+    if not arms or len(arms) != len(set(arms)) or any(arm not in SUPPORTED_ARMS for arm in arms):
         raise ValueError("Specify a deduplicated nonempty subset of approved readout arms")
+    if any(arm in QWEN_TRAINING_ARMS for arm in arms) and PINNED_MODELS.get(spec.get("model")) != spec["revision"]:
+        raise ValueError("Use a pinned research backbone")
+    if "pretrained_lora" in arms and not spec.get("lora"):
+        raise ValueError("The LoRA arm requires a frozen adapter configuration")
+    if spec.get("backbone_precision", "auto") not in {"auto", "float16"}:
+        raise ValueError("Unsupported backbone precision")
 
 
 def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
-        parent_dir: Path | None = None, checkpoint_root: Path | None = None) -> None:
+        parent_dir: Path | None = None, checkpoint_root: Path | None = None,
+        state_root: Path | None = None, token_cache: Path | None = None) -> None:
     import torch
-    from transformers import AutoTokenizer
-
-    from .backbone import load_qwen
     from .encoder import EncoderConfig, MarketPanelEncoder
     from .rankic_models import qwen_dtype
 
@@ -598,7 +812,15 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
     arms = tuple(spec.get("arms", ALL_ARMS))
     folds = list(audit["folds"])
     dtype = qwen_dtype(device)
-    has_qwen = any(arm in QWEN_ARMS for arm in arms)
+    has_qwen = any(arm in QWEN_TRAINING_ARMS for arm in arms)
+    if spec.get("backbone_precision") == "float16":
+        if device.type != "cuda":
+            raise ValueError("The float16 backbone arm requires CUDA")
+        dtype = torch.float16
+    state_root = state_root if state_root is not None else output / "runs"
+    token_cache = token_cache if token_cache is not None else batch / "cache" / "market-tokens"
+    code_sha = _code_revision()
+    training = spec["training"]
     identity = {
         "parent": parent_name,
         "parent_experiment_sha256": reference["experiment_sha256"],
@@ -606,6 +828,8 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
         "price_manifest_sha256": protocol["price_manifest_sha256"],
         "arms": list(arms),
     }
+    run_spec = {k: v for k, v in spec.items() if k not in {"task_id", "timeout_seconds", "resume_from"}}
+    run_spec_digest = _digest(run_spec)
     report = {
         "schema_version": 1,
         "task_id": spec["task_id"],
@@ -614,7 +838,10 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
         "claim_scope": protocol["claim_scope"],
         "status": "running",
         "config": spec,
-        "environment": {**_environment(device, require_transformers=has_qwen), "backbone_dtype": str(dtype)},
+        "environment": {**_environment(device, require_transformers=has_qwen), "backbone_dtype": str(dtype),
+                        "quantization": None,
+                        "peft": version("peft")
+                        if "pretrained_lora" in arms else None},
         **identity,
         "expected_runs": [f"{fold}/{arm}" for arm in arms for fold in folds],
         "completed_runs": [],
@@ -624,6 +851,7 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
     _experiment(output, report, identity)
     _write_json(output / "coverage_audit.json", audit)
     _write_json(output / "data_manifest.json", data.manifest)
+    state_root.mkdir(parents=True, exist_ok=True)
 
     checkpoints = {row["path"]: row for row in _read_json(parent / "checkpoint_manifest.json")}
     indices = {str(day): idx for idx, day in enumerate(data.dates)}
@@ -649,7 +877,7 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
         encoder.to(device)
         normalization = reference["runs"][f"{fold}/pretraining"]["normalization"]
 
-        def encode_split(dates, draws, seed):
+        def encode_split(dates, draws, seed, market_encoder):
             z_list, y_list, counts = [], [], []
             with torch.inference_mode():
                 for day in dates:
@@ -661,19 +889,49 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
                     if len(set(c)) != 1 or np.any(targets[:, 1:] != targets[:1, 1:]):
                         raise ValueError(f"Earlier-patch permutation changed coverage or recent-patch labels on {day}")
                     vals, obs = map(torch.from_numpy, _standardize(windows, normalization))
-                    tokens = _encode_market(encoder, vals.to(device), obs.to(device)).cpu()
+                    tokens = _encode_market(market_encoder, vals.to(device), obs.to(device)).cpu()
+                    if not torch.isfinite(tokens).all():
+                        raise FloatingPointError(f"Nonfinite frozen market tokens on {day}")
                     z_list.append(tokens)
                     y_list.append(targets)
                     counts.append(int(c[0]))
-            return torch.stack(z_list), np.stack(y_list), counts
+            return torch.stack(z_list), torch.from_numpy(np.stack(y_list)), torch.tensor(counts)
 
         train_dates = coverage[spec["train_date_split"]]
         eval_dates = coverage["evaluation_dates"]
         if spec.get("max_eval_dates"):
             eval_dates = eval_dates[:spec["max_eval_dates"]]
         t0 = time.perf_counter()
-        train_z, train_y, _ = encode_split(train_dates, train_draws, spec["training_seed"])
-        test_z, test_y, test_counts = encode_split(eval_dates, eval_draws, eval_seed)
+        cache_key = {"format": 1, "code_sha256": code_sha, "fold": fold,
+                     "price_manifest_sha256": protocol["price_manifest_sha256"],
+                     "normalization": normalization, "weights_sha256": entry["sha256"],
+                     "encoder": protocol["encoder"], "device": report["environment"],
+                     "minimum_assets": minimum, "patch_index": protocol["intervention"]["patch_index"]}
+        # Cache by the encoding backend rather than whether language dependencies are installed.
+        cache_key["device"] = {k: report["environment"][k]
+                               for k in ("device", "gpu", "torch", "numpy", "cuda")}
+        keys = {}
+        def split(dates, draws, seed, market_encoder, key, name):
+            cache_id = {**key, "dates": dates, "draws": draws, "seed": seed}
+            keys[name] = _digest(cache_id)
+            return _cached_tokens(token_cache / f"{keys[name]}.pt", cache_id,
+                                  lambda: encode_split(dates, draws, seed, market_encoder))
+
+        train_z, train_y, _ = split(train_dates, train_draws, spec["training_seed"], encoder, cache_key, "train")
+        test_z, test_y, test_counts = split(eval_dates, eval_draws, eval_seed, encoder, cache_key, "test")
+        random_tokens = None
+        if "random_encoder_ridge" in arms:
+            torch.manual_seed(protocol["pretraining"]["seed"])
+            random_encoder = MarketPanelEncoder(cfg).to(device).eval().requires_grad_(False)
+            weights = sha256()
+            for name, value in random_encoder.state_dict().items():
+                weights.update(name.encode())
+                weights.update(value.cpu().contiguous().numpy().tobytes())
+            random_key = {**cache_key, "weights_sha256": weights.hexdigest()}
+            tr, _, _ = split(train_dates, train_draws, spec["training_seed"], random_encoder, random_key, "random_train")
+            te, _, _ = split(eval_dates, eval_draws, eval_seed, random_encoder, random_key, "random_test")
+            random_tokens = (tr, te.flatten(0, 1))
+        train_y, test_y, test_counts = train_y.numpy(), test_y.numpy(), test_counts.tolist()
         print(f"[qwen-research] Encoded {fold}: {len(train_dates)} train days, {len(eval_dates)} eval days in {time.perf_counter() - t0:.1f}s", flush=True)
         fold_cache[fold] = {
             "train_z": train_z,
@@ -684,6 +942,10 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
             "test_counts": test_counts,
             "median": np.median(train_y[:, 0], axis=0),
             "predictions": {},
+            "token_keys": keys,
+            "parent_weights_sha256": entry["sha256"],
+            "normalization": normalization,
+            "random_tokens": random_tokens,
         }
         del encoder
     if device.type == "cuda":
@@ -691,12 +953,14 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
 
     encoded_prompts = None
     if has_qwen:
+        from transformers import AutoTokenizer
+        from .backbone import load_qwen
+
         tokenizer = AutoTokenizer.from_pretrained(spec["model"], revision=spec["revision"],
                                                   local_files_only=True, trust_remote_code=False)
         tokenizer.padding_side = "right"
         encoded_prompts = tokenizer(spec["prompts"], padding=True, add_special_tokens=False, return_tensors="pt")
 
-    training = spec["training"]
     backbone = None
     previous_backbone = None
     for arm in arms:
@@ -716,10 +980,15 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
             check_budget()
             cache_entry = fold_cache[fold]
             run_id = f"{fold}/{arm}"
-            if arm == "ridge":
+            if arm == "direct":
+                pred = cache_entry["test_y"].copy()
+                details = {"fit_seconds": 0.0, "kind": "analytic_reference"}
+            elif arm in {"ridge", "random_encoder_ridge"}:
                 t0 = time.perf_counter()
-                tr_mean = cache_entry["train_z"].mean(dim=-2).numpy().astype(np.float64)
-                te_mean = cache_entry["test_z"].mean(dim=-2).numpy().astype(np.float64)
+                tr_z, te_z = (cache_entry["random_tokens"] if arm == "random_encoder_ridge"
+                              else (cache_entry["train_z"], cache_entry["test_z"]))
+                tr_mean = tr_z.mean(dim=-2).numpy().astype(np.float64)
+                te_mean = te_z.mean(dim=-2).numpy().astype(np.float64)
                 fits = [
                     _fit_weighted_ridge(tr_mean, cache_entry["train_y"][:, :, q], float(cache_entry["median"][q]),
                                         protocol["probe"]["ridge_penalty"], protocol["probe"]["feature_scale_floor"], 0.5)
@@ -732,20 +1001,44 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
                 schedule = _schedule_batches(len(cache_entry["train_z"]), train_draws, training["updates"],
                                              training["batch_days"], training["seed"])
                 torch.manual_seed(training["seed"])
-                if arm == "numeric":
-                    model = _build_numeric_readout(cfg.width, heads=training["numeric_heads"]).to(device)
+                if arm in {"numeric", "numeric_text"}:
+                    features = _text_query_features(spec["prompts"]) if arm == "numeric_text" else None
+                    model = _build_numeric_readout(cfg.width, heads=training["numeric_heads"],
+                                                   query_features=features).to(device)
                     rms_info = {}
                     lr = training["numeric_learning_rate"]
                 else:
-                    backbone_type, _, scale = arm.partition("_")
-                    model = _build_qwen_readout(backbone, encoded_prompts, cfg.width, training["projector_hidden"], scale)
+                    _, _, scale = arm.partition("_")
+                    adapter = spec["lora"] if arm == "pretrained_lora" else None
+                    if adapter is not None:
+                        backbone, previous_backbone = None, None
+                        if device.type == "cuda":
+                            torch.cuda.empty_cache()
+                        adapter_base, _ = load_qwen(spec["model"], spec["revision"], local_files_only=True, dtype=dtype)
+                        core, scale = adapter_base.to(device), spec.get("lora_scale", "native")
+                        del adapter_base
+                    else:
+                        core = backbone
+                    model = _build_qwen_readout(core, encoded_prompts, cfg.width, training["projector_hidden"],
+                                                scale, lora=adapter)
+                    del core
                     rms_info = model.calibrate(cache_entry["train_z"][:, 0].to(device))
                     lr = training["qwen_learning_rate"]
                 pred_flat, fit_details = _fit_and_predict(
                     model, cache_entry["train_z"], cache_entry["train_y"], cache_entry["test_z"],
                     lr=lr, settings=training, schedule=schedule, check_budget=check_budget,
+                    checkpoint=state_root / fold / arm / "resume.pt",
+                    identity={"spec_sha256": run_spec_digest, "code_sha256": code_sha, "fold": fold,
+                              "arm": arm, "seed": training["seed"], "tokens": cache_entry["token_keys"],
+                              "parent_weights_sha256": cache_entry["parent_weights_sha256"],
+                              "input_normalization": cache_entry["normalization"],
+                              "model": spec["model"], "revision": spec["revision"],
+                              "environment": report["environment"]},
+                    preflight=spec.get("preflight", False),
                 )
-                if arm != "numeric":
+                if arm in QWEN_TRAINING_ARMS:
+                    if spec.get("layer_probes") and not spec.get("preflight"):
+                        fit_details["layer_probes"] = _layer_probes(model, cache_entry, training, protocol, check_budget)
                     with torch.inference_mode():
                         rms_info["final_market_rms"] = float(
                             model.project(cache_entry["train_z"][:, 0].to(device)).float().square().mean(-1).sqrt().mean()
@@ -805,9 +1098,12 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, default=None)
     parser.add_argument("--parent-dir", type=Path, default=None)
     parser.add_argument("--checkpoint-root", type=Path, default=None)
+    parser.add_argument("--state-root", type=Path, default=None)
+    parser.add_argument("--token-cache", type=Path, default=None)
     args = parser.parse_args()
     run(_read_json(args.spec), args.output, args.batch_root,
-        cache=args.cache, parent_dir=args.parent_dir, checkpoint_root=args.checkpoint_root)
+        cache=args.cache, parent_dir=args.parent_dir, checkpoint_root=args.checkpoint_root,
+        state_root=args.state_root, token_cache=args.token_cache)
 
 
 if __name__ == "__main__":
