@@ -1,0 +1,114 @@
+{
+  "parent": "market-rotation-rebuild-01",
+  "parent_experiment_sha256": "f1d3e84d2f9b337f0af5fad7dbf035f7be1f7d9f678d6db86916c57fc8b25fbf",
+  "price_manifest_sha256": "a2edaca4c4c10379d08ac8aed1502b078094f929116a1e627bf94950fe65ed1a",
+  "coverage_sha256": "53743f4c5831a48e3cb613baed66c20a01450df14aea6cfb93e0490c08a9b942",
+  "stage": "market_query_centering",
+  "phase": "validation",
+  "task_id": "market-query-centering-01",
+  "config": {
+    "task_id": "market-query-centering-01",
+    "stage": "market_query_centering",
+    "phase": "validation",
+    "device": "cpu",
+    "timeout_seconds": 600,
+    "parent": "market-rotation-rebuild-01",
+    "parent_experiment_sha256": "f1d3e84d2f9b337f0af5fad7dbf035f7be1f7d9f678d6db86916c57fc8b25fbf",
+    "questions": [
+      "rotation",
+      "breadth",
+      "dispersion"
+    ],
+    "arms": [
+      "raw",
+      "centered",
+      "ridge_raw",
+      "ridge_centered"
+    ],
+    "train_date_split": "pretraining_dates",
+    "training_draws": 8,
+    "training_seed": 1730,
+    "training": {
+      "updates": 128,
+      "batch_days": 8,
+      "microbatch_panels": 8,
+      "inference_batch_panels": 64,
+      "numeric_heads": 4,
+      "numeric_learning_rate": 0.002,
+      "warmup_steps": 16,
+      "min_lr_ratio": 0.1,
+      "weight_decay": 0.05,
+      "huber_delta": 1.0,
+      "grad_clip": 1.0
+    },
+    "cpu_threads": 2,
+    "selectivity_gates": {
+      "max_dispersion_shift_ratio": 0.75,
+      "max_dispersion_natural_mae_ratio": 1.05,
+      "max_breadth_direction_accuracy_drop": 0.02,
+      "min_rotation_slope_ratio": 0.95
+    },
+    "routes": {
+      "raw": [
+        0,
+        1,
+        1
+      ],
+      "centered": [
+        0,
+        1,
+        2
+      ]
+    },
+    "total_shift_scale": "median_absolute_natural_five_day_return_across_eligible_asset_days",
+    "shift_null_tolerance": 1e-12,
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "evaluation_offsets": [
+      -0.5,
+      0.5,
+      -2.0,
+      2.0
+    ],
+    "offset_daily_weights": [
+      1,
+      2,
+      4,
+      2,
+      1
+    ],
+    "regression_offsets": [
+      -1.0,
+      1.0
+    ],
+    "regression_daily_weights": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "missingness": {
+      "seed": 3519,
+      "earlier_hidden_day": -8,
+      "recent_hidden_day": -3,
+      "distinct_assets": true,
+      "shock_domain": "ten_day_common_assets"
+    },
+    "center_method": "subtract_each_recent_day_mean_of_observed_assets_in_float64",
+    "centered_token_tolerance": 2e-06
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.51.3",
+    "cuda": null,
+    "device": "cpu",
+    "gpu": null
+  },
+  "code_sha256": "6828dce753ca522098474680854cb860d2c04c47da577661c55e3f12b4dcd62c"
+}

@@ -66,6 +66,20 @@ Projector、Qwen 前段和中段层、末位以及最终答案的统一探针入
 
 未用于训练的最近五日共同偏移只会改变广度真值。按题限定在发生变化的面板上预测广度方向的准确率为 **94.6% 至 95.6%**，但轮动仍有约 0.014 的漂移，离散度仍有约 0.005 至 0.006 的漂移。下一轮单独比较离散度读取原始最近窗和去截面位置后的最近窗，广度继续读取原始最近窗。 [下一轮设计](specs/market-query-centering-01.md)
 
+## 截面中心化对照已完成
+
+同一份 tokens 包含完整窗、原始最近五日和逐日去截面均值的最近五日。两臂均让轮动读完整窗、广度读原始最近窗，唯一区别是离散度读取哪一段。两折、三个种子和两臂共完成 12 次拟合，每次 128 次更新。每个种子独立复算 25,461 条自然与置换标签、31,119 条压力测试标签。完整观测下，943 日的中心化 tokens 在新增偏移前后完全相同；缺失观测测试中，943 日的十日共同资产集与最近五日资产集均不同。 [冻结规格](specs/market-query-centering-01.json) · [主报告](market-query-centering-01/report.json) · [独立复算](market-query-centering-01/verification.json)
+
+| 种子 | 离散度自然 MAE，原始窗 → 中心化窗 | 广度方向准确率变化 | 轮动置换斜率，原始窗 → 中心化窗 | 联合门槛 |
+|---|---:|---:|---:|---|
+| 11 | 0.01557 → 0.01611 | −3.70 个百分点 | 0.44566 → 0.44525 | 广度超限 |
+| 23 | 0.01608 → 0.01585 | −3.52 个百分点 | 0.41864 → 0.41582 | 广度超限 |
+| 37 | 0.01567 → 0.01560 | −0.36 个百分点 | 0.46514 → 0.43903 | 轮动超限 |
+
+三个种子都通过离散度的两项主指标。完整观测时，共同偏移下的离散度无关漂移从 0.00636–0.00722 降到低于 `3.5e-10`；缺失观测下仍降低约 73%–77%，但保留了可测漂移。三个种子都因旁路指标未过而未通过联合门槛。结果来自复用开发期和未参与训练的干预。 [种子 11](market-query-centering-01/seed-11/report.json) · [种子 23](market-query-centering-01/seed-23/report.json) · [种子 37](market-query-centering-01/seed-37/report.json)
+
+中心化逐题岭的离散度自然 MAE 为 0.01552，完整观测下的偏移漂移为零，缺失观测下为 0.00204。下一轮优先冻结原始共享读出，以这一逐题岭作为独立离散度分支的候选，再检验能否同时保住广度和轮动的原输出。 [下一轮设计](specs/market-query-isolation-01.md)
+
 ## C · Qwen 规模和 LoRA
 
 | 臂 | 主干 | 接口及适配 | 状态 |
@@ -79,7 +93,7 @@ Projector、Qwen 前段和中段层、末位以及最终答案的统一探针入
 
 ## 恢复与复算
 
-路由更新后全套 85 项测试通过，历史结果复算通过。单独启动真实市场 CPU 读出后，复用了两折的 token 缓存和已完成的训练状态，逐样本预测文件与首次运行逐字节一致。
+当前全套 87 项测试通过，历史结果复算通过。单独启动真实市场 CPU 读出后，复用了两折的 token 缓存和已完成的训练状态，逐样本预测文件与首次运行逐字节一致。
 
 当前 Qwen 市场读出用极小随机 Qwen3 和开启 dropout 的真实 PEFT LoRA 进行了三进程中断恢复。第 4 步原子检查点触发进程退出，随后新进程恢复到第 16 步。绝对容差 `1e-7` 下，预测和可训练参数最大差均为 0，损失序列相等。固定小批损失降到起始的 4.42%，projector 和 LoRA 均收到梯度并更新，冻结权重未更新。检查点只存可训练权重、小型推断缓冲、优化器、可重建的余弦进度、采样游标、Python/NumPy/PyTorch 随机状态和指纹。CUDA 状态保存分支、真模型显存与跨 GPU 等价性待在授权节点验证。 [恢复报告](qwen-resume-smoke-01/report.json) · [第 4 步检查点](qwen-resume-smoke-01/checkpoint-step-4.pt)
 
@@ -107,6 +121,20 @@ python -B -m qwen_alpha.research_market_routing \
   --token-cache /path/to/cache --state-root /path/to/routing-state
 python -B tools/verify_market_routing.py \
   --results "$study/market-query-routing-01" --prices .colab-downloads/price-cache
+```
+
+中心化实验可使用同一父权重、价格缓存和归档状态复跑。复算入口直接读取归档中的压缩预测。
+
+```bash
+study=experiments/market-understanding
+python -B -m qwen_alpha.research_market_centering \
+  --spec "$study/specs/market-query-centering-01.json" \
+  --parent "$study/market-rotation-rebuild-01" \
+  --prices .colab-downloads/price-cache --output /path/to/new/centering-results \
+  --token-cache /path/to/centering-cache --state-root /path/to/centering-state
+python -B tools/verify_market_centering.py \
+  --results "$study/market-query-centering-01" \
+  --parent "$study/market-rotation-rebuild-01" --prices .colab-downloads/price-cache
 ```
 
 授权 CUDA 节点上，将 `/path/to/persistent-volume` 替换为已确认的持久卷，同一轮在切换节点时继续使用该目录。按 A、B、C 依次运行，将下列 `spec` 指向相应规格。准备命令只在训练节点下载固定权重，0.6B 的两臂共用缓存；权重、预算账本、训练 checkpoint 和 token 缓存在持久卷。发生中断时用同一命令和状态目录恢复，并保留作业控制端的占用记录。

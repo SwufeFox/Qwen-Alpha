@@ -1,0 +1,176 @@
+{
+  "task_id": "market-query-centering-01",
+  "stage": "market_query_centering",
+  "phase": "validation",
+  "parent": "market-rotation-rebuild-01",
+  "parent_experiment_sha256": "f1d3e84d2f9b337f0af5fad7dbf035f7be1f7d9f678d6db86916c57fc8b25fbf",
+  "price_manifest_sha256": "a2edaca4c4c10379d08ac8aed1502b078094f929116a1e627bf94950fe65ed1a",
+  "coverage_sha256": "53743f4c5831a48e3cb613baed66c20a01450df14aea6cfb93e0490c08a9b942",
+  "config": {
+    "task_id": "market-query-centering-01",
+    "stage": "market_query_centering",
+    "phase": "validation",
+    "device": "cpu",
+    "timeout_seconds": 600,
+    "parent": "market-rotation-rebuild-01",
+    "parent_experiment_sha256": "f1d3e84d2f9b337f0af5fad7dbf035f7be1f7d9f678d6db86916c57fc8b25fbf",
+    "questions": [
+      "rotation",
+      "breadth",
+      "dispersion"
+    ],
+    "arms": [
+      "raw",
+      "centered",
+      "ridge_raw",
+      "ridge_centered"
+    ],
+    "train_date_split": "pretraining_dates",
+    "training_draws": 8,
+    "training_seed": 1730,
+    "training": {
+      "updates": 128,
+      "batch_days": 8,
+      "microbatch_panels": 8,
+      "inference_batch_panels": 64,
+      "numeric_heads": 4,
+      "numeric_learning_rate": 0.002,
+      "warmup_steps": 16,
+      "min_lr_ratio": 0.1,
+      "weight_decay": 0.05,
+      "huber_delta": 1.0,
+      "grad_clip": 1.0
+    },
+    "cpu_threads": 2,
+    "selectivity_gates": {
+      "max_dispersion_shift_ratio": 0.75,
+      "max_dispersion_natural_mae_ratio": 1.05,
+      "max_breadth_direction_accuracy_drop": 0.02,
+      "min_rotation_slope_ratio": 0.95
+    },
+    "routes": {
+      "raw": [
+        0,
+        1,
+        1
+      ],
+      "centered": [
+        0,
+        1,
+        2
+      ]
+    },
+    "total_shift_scale": "median_absolute_natural_five_day_return_across_eligible_asset_days",
+    "shift_null_tolerance": 1e-12,
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "evaluation_offsets": [
+      -0.5,
+      0.5,
+      -2.0,
+      2.0
+    ],
+    "offset_daily_weights": [
+      1,
+      2,
+      4,
+      2,
+      1
+    ],
+    "regression_offsets": [
+      -1.0,
+      1.0
+    ],
+    "regression_daily_weights": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "missingness": {
+      "seed": 3519,
+      "earlier_hidden_day": -8,
+      "recent_hidden_day": -3,
+      "distinct_assets": true,
+      "shock_domain": "ten_day_common_assets"
+    },
+    "center_method": "subtract_each_recent_day_mean_of_observed_assets_in_float64",
+    "centered_token_tolerance": 2e-06
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.51.3",
+    "cuda": null,
+    "device": "cpu",
+    "gpu": null
+  },
+  "status": "complete",
+  "claim_scope": "exploratory, reused validation periods",
+  "folds": {
+    "2023-01-01": {
+      "shift_scale": 0.055004606139846146,
+      "centered_complete_max_token_error": 0.0,
+      "fully_observed_dates": 365,
+      "token_keys": {
+        "train": "e4cff7ebf04d56c8f38eb3ad8357539a13ef5854de3569ceb667e55aecca696b",
+        "eval": "8d5aebfed092263e93d7da588de0ced012cc554682c349cb480e03b564e5fe5e"
+      }
+    },
+    "2024-01-01": {
+      "shift_scale": 0.036872663302347064,
+      "centered_complete_max_token_error": 0.0,
+      "fully_observed_dates": 578,
+      "token_keys": {
+        "train": "1dc83f2a07815fef52d84e51e3e4671fc5e110cbf063acb5444ea44a6e76010a",
+        "eval": "8512d85e1b359b80c4cb0044542c9ce1175b58f53a9bf415435656937abb4b2c"
+      }
+    }
+  },
+  "seeds": {
+    "11": {
+      "report": "seed-11/report.json",
+      "gate": {
+        "overall": false,
+        "endpoints": {
+          "dispersion_null_drift": true,
+          "dispersion_natural": true,
+          "breadth_direction": false,
+          "rotation_slope": true
+        }
+      }
+    },
+    "23": {
+      "report": "seed-23/report.json",
+      "gate": {
+        "overall": false,
+        "endpoints": {
+          "dispersion_null_drift": true,
+          "dispersion_natural": true,
+          "breadth_direction": false,
+          "rotation_slope": true
+        }
+      }
+    },
+    "37": {
+      "report": "seed-37/report.json",
+      "gate": {
+        "overall": false,
+        "endpoints": {
+          "dispersion_null_drift": true,
+          "dispersion_natural": true,
+          "breadth_direction": true,
+          "rotation_slope": false
+        }
+      }
+    }
+  },
+  "experiment_sha256": "84103aa498521afaa1efcd0ba3f3ebde059b18f3816d16f7484113da1285c778",
+  "all_seed_gate": false,
+  "elapsed_seconds": 61.048117929
+}

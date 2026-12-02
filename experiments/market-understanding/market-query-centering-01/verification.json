@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "max_independent_centered_input_error": 5.551115123125783e-17,
+  "seeds": {
+    "11": {
+      "stress_rows": 31119,
+      "max_stress_label_error": 3.3306690738754696e-16,
+      "dates_with_different_recent_and_common_sets": 943,
+      "gate": {
+        "overall": false,
+        "endpoints": {
+          "dispersion_null_drift": true,
+          "dispersion_natural": true,
+          "breadth_direction": false,
+          "rotation_slope": true
+        }
+      },
+      "prediction_sha256": {
+        "predictions.csv": "b0be6e495c9d3cccbea9d6bab0dc92d0de6e4b06b2d179866c2bab91d43bd387",
+        "stress.csv": "3368ac546ae3756edd459f5fd3f4bc1293ec679df2bcd67fad2ab92e2a5ea20b"
+      }
+    },
+    "23": {
+      "stress_rows": 31119,
+      "max_stress_label_error": 3.3306690738754696e-16,
+      "dates_with_different_recent_and_common_sets": 943,
+      "gate": {
+        "overall": false,
+        "endpoints": {
+          "dispersion_null_drift": true,
+          "dispersion_natural": true,
+          "breadth_direction": false,
+          "rotation_slope": true
+        }
+      },
+      "prediction_sha256": {
+        "predictions.csv": "3d39a56c603b0824453a32767b0d318da60f154f221e3299ba1a5b8600c76162",
+        "stress.csv": "959e7d39f05f93577abfc9c68d941fb86fb3dedb6a56e4abe4d39542242b65c6"
+      }
+    },
+    "37": {
+      "stress_rows": 31119,
+      "max_stress_label_error": 3.3306690738754696e-16,
+      "dates_with_different_recent_and_common_sets": 943,
+      "gate": {
+        "overall": false,
+        "endpoints": {
+          "dispersion_null_drift": true,
+          "dispersion_natural": true,
+          "breadth_direction": true,
+          "rotation_slope": false
+        }
+      },
+      "prediction_sha256": {
+        "predictions.csv": "6f57f17a79603037ed04b5d06389a727dff289383444b3e73ff0618e097c3bca",
+        "stress.csv": "ae7f684a13eee6ec1a31cc9dbc469e151c91faf801d7caa81bb79a2d64f6b001"
+      }
+    }
+  }
+}

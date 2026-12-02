@@ -1,0 +1,65 @@
+{
+  "source_commit": "c21165b",
+  "checkpoints": [
+    {
+      "path": "runs/11/2023-01-01/centered/resume.pt",
+      "bytes": 414412,
+      "sha256": "65e791c5eb979e95fab06b799efe9c1077ed7de92b0caf700cf21b58dc0a5b86"
+    },
+    {
+      "path": "runs/11/2023-01-01/raw/resume.pt",
+      "bytes": 414604,
+      "sha256": "08e973b18acfb891c32bdafb2109b8165e762e68aff6652be94e25ca212f15ca"
+    },
+    {
+      "path": "runs/11/2024-01-01/centered/resume.pt",
+      "bytes": 564748,
+      "sha256": "1d7f64645ae120bc960c3f24d5d09d96475824b5d5e80114ed5a49297c5440a0"
+    },
+    {
+      "path": "runs/11/2024-01-01/raw/resume.pt",
+      "bytes": 569420,
+      "sha256": "c87800464e2e585aaef4f6fe08736e3c5423acf5b64d47b047ebbcf1b48dce57"
+    },
+    {
+      "path": "runs/23/2023-01-01/centered/resume.pt",
+      "bytes": 413772,
+      "sha256": "ea7c1315521ecaabbef4e6afbd81dcc4e9a6dad45405b8f3cce659c6cc9cfafc"
+    },
+    {
+      "path": "runs/23/2023-01-01/raw/resume.pt",
+      "bytes": 414284,
+      "sha256": "d363871c83ccf59852ceb5a158364dd783e834962995c23502007f3830d5cc5c"
+    },
+    {
+      "path": "runs/23/2024-01-01/centered/resume.pt",
+      "bytes": 564108,
+      "sha256": "4c342922593a599d78f4fca56c12291d99e3b4071fb97670daaa2b5b9e7ac174"
+    },
+    {
+      "path": "runs/23/2024-01-01/raw/resume.pt",
+      "bytes": 569228,
+      "sha256": "08a04f714f1e4970c540c192c01a944a984f4ba2d402b3e8eeff10eabdae15a4"
+    },
+    {
+      "path": "runs/37/2023-01-01/centered/resume.pt",
+      "bytes": 413068,
+      "sha256": "b7aa4cce961ec0b6c9076e183cad40b4ff85db0fbc450e8ef5d09bb40cc7deaf"
+    },
+    {
+      "path": "runs/37/2023-01-01/raw/resume.pt",
+      "bytes": 413580,
+      "sha256": "beb92743d1dc31a9e19d35ce1cc4140f6a013fd34c18cc592b8e3b281d49a38e"
+    },
+    {
+      "path": "runs/37/2024-01-01/centered/resume.pt",
+      "bytes": 568396,
+      "sha256": "2e584180187df8efab62351b6877ff7213ff68b1c5cc2d42d0efc8e584515fed"
+    },
+    {
+      "path": "runs/37/2024-01-01/raw/resume.pt",
+      "bytes": 570060,
+      "sha256": "b7f6345fcb4b2a2cae10523131b64f2ecdff0f55074cdbcd461b569520ddb45d"
+    }
+  ]
+}
