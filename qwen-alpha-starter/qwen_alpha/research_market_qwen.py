@@ -73,7 +73,7 @@ def _predict_ridge(features: np.ndarray, fits: list[dict]) -> np.ndarray:
     return np.column_stack(columns).reshape(*features.shape[:-1], len(fits))
 
 
-def _build_numeric_readout(width: int, heads: int = 4, *, query_features=None, segment_mask=None):
+def _build_numeric_readout(width: int, heads: int = 4, *, query_features=None, segment_mask=None, segment_count: int = 2):
     import torch
     from torch import nn
 
@@ -102,16 +102,17 @@ def _build_numeric_readout(width: int, heads: int = 4, *, query_features=None, s
             self.register_buffer("segment_mask", None)
             if segment_mask is not None:
                 mask = torch.as_tensor(segment_mask, dtype=torch.bool)
-                if mask.ndim != 2 or mask.shape[0] != len(QUESTIONS) or mask.shape[1] < 2 or mask.shape[1] % 2 or mask.all(1).any():
-                    raise ValueError("Use one nonempty route per question over two equal token segments")
+                if (segment_count < 2 or mask.ndim != 2 or mask.shape[0] != len(QUESTIONS)
+                        or mask.shape[1] < segment_count or mask.shape[1] % segment_count or mask.all(1).any()):
+                    raise ValueError("Use one nonempty route per question over equal token segments")
                 self.segment_mask = mask
-                self.segment_embedding = nn.Parameter(torch.randn(2, width) * width ** -0.5)
+                self.segment_embedding = nn.Parameter(torch.randn(segment_count, width) * width ** -0.5)
 
         def forward(self, z, question_order=None):
             query = self.query if query_features is None else self.query_features @ self.query
             mask = self.segment_mask
             if mask is not None:
-                z = z + self.segment_embedding.repeat_interleave(mask.shape[1] // 2, dim=0)
+                z = z + self.segment_embedding.repeat_interleave(mask.shape[1] // segment_count, dim=0)
             if question_order is not None:
                 indices = torch.as_tensor(question_order, device=query.device)
                 query = query[indices]
