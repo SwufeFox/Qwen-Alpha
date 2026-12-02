@@ -19,7 +19,7 @@ from .research_market_rotation import (
 )
 from .research_rotation_metrics import evaluate_rotation
 
-_TASKS = {"market-rotation-01", "market-rotation-02"}
+_TASKS = {"market-rotation-01", "market-rotation-02", "market-rotation-rebuild-01"}
 _STAGE = "market_rotation"
 _ARMS = ("random", "pretrained")
 _ARCHITECTURES = {"financial", "market_panel"}

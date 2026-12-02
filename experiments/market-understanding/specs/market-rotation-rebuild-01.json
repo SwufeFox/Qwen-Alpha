@@ -1,0 +1,117 @@
+{
+  "task_id": "market-rotation-rebuild-01",
+  "stage": "market_rotation",
+  "device": "cpu",
+  "timeout_seconds": 600,
+  "coverage_sha256": "53743f4c5831a48e3cb613baed66c20a01450df14aea6cfb93e0490c08a9b942",
+  "protocol": {
+    "task_id": "market-rotation-rebuild-01",
+    "phase": "validation",
+    "claim_scope": "exploratory, reused validation periods",
+    "device": "cpu",
+    "price_manifest_sha256": "a2edaca4c4c10379d08ac8aed1502b078094f929116a1e627bf94950fe65ed1a",
+    "price_config": {
+      "data": {
+        "start": "2022-01-01",
+        "end": "2025-08-01",
+        "assets": [
+          "btc",
+          "eth",
+          "ltc",
+          "xrp",
+          "bch",
+          "etc",
+          "xmr",
+          "zec",
+          "dash",
+          "doge",
+          "ada",
+          "xlm",
+          "eos",
+          "xtz",
+          "link",
+          "dcr",
+          "dot",
+          "uni",
+          "aave",
+          "dgb",
+          "neo",
+          "zrx",
+          "algo",
+          "sushi",
+          "trx",
+          "yfi",
+          "bat",
+          "comp",
+          "mkr",
+          "icp",
+          "crv",
+          "snx"
+        ],
+        "decision_hour": 2,
+        "snapshot_lag_hours": 1,
+        "min_assets": 16,
+        "data_csv": null,
+        "universe_csv": null
+      },
+      "split": {
+        "validation_starts": [
+          "2023-01-01",
+          "2024-01-01"
+        ],
+        "test_start": "2025-08-01"
+      },
+      "encoder": {
+        "window": 64
+      }
+    },
+    "encoder": {
+      "architecture": "market_panel",
+      "channels": [
+        "r1"
+      ],
+      "window": 60,
+      "patch": 5,
+      "width": 32,
+      "heads": 4,
+      "temporal_layers": 1,
+      "latents": 32,
+      "dropout": 0.0
+    },
+    "pretraining": {
+      "objective": "panel_bottleneck",
+      "train_dates": 256,
+      "n_quantiles": 8,
+      "transition_weight": 4.0,
+      "epochs": 24,
+      "batch_size": 8,
+      "learning_rate": 0.002,
+      "weight_decay": 0.01,
+      "huber_delta": 1.0,
+      "seed": 11,
+      "cpu_threads": 2,
+      "timeout_seconds": 600
+    },
+    "probe": {
+      "train_dates": 64,
+      "ridge_penalty": 10.0,
+      "feature_scale_floor": 1e-08
+    },
+    "intervention": {
+      "patch_index": 10,
+      "permutations_per_date": 8,
+      "seed": 1729,
+      "baseline": 0.0
+    },
+    "inference": {
+      "block_length": 20,
+      "replicates": 2000,
+      "seed": 1729,
+      "min_blocks": 20
+    },
+    "gates": {
+      "min_evaluation_coverage": 0.95,
+      "min_mae_improvement_vs_median": 0.05
+    }
+  }
+}
