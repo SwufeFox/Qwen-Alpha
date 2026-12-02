@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "rows": 12259,
+  "dates": 943,
+  "max_independent_label_error": 3.3306690738754696e-16,
+  "paired_report_recomputed": true,
+  "absolute_drift_maxima_recomputed": true,
+  "invariance_endpoints": {
+    "centered_input": true,
+    "centered_tokens": true,
+    "prediction": false
+  },
+  "prior_comparator_max_absolute_difference": 4.1654847540012474e-11
+}

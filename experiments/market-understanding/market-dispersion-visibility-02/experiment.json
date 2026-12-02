@@ -1,0 +1,51 @@
+{
+  "phase": "validation",
+  "claim_scope": "exploratory, reused validation periods",
+  "status": "frozen",
+  "parent_isolation_sha256": "bb4e219f280829ce1fd2ed9a6f98d3297fe06d7961c9cb9f1a1fef06e0bdc0d7",
+  "parent_result_sha256": "1dcdfa105396867caab229c6505f6dec2ebdd686dbc5ce13573022d64cf6ebee",
+  "price_manifest_sha256": "a2edaca4c4c10379d08ac8aed1502b078094f929116a1e627bf94950fe65ed1a",
+  "coverage_sha256": "53743f4c5831a48e3cb613baed66c20a01450df14aea6cfb93e0490c08a9b942",
+  "runner_sha256": "b985670bd5e601ebbf8a9feadf49c223be392f5a28fe94f1f79ecf137cf8f6b8",
+  "package_sha256": "6828dce753ca522098474680854cb860d2c04c47da577661c55e3f12b4dcd62c",
+  "environment": {
+    "python": "3.13.14",
+    "numpy": "2.4.4",
+    "torch": "2.15.0+cpu",
+    "transformers": null,
+    "cuda": null,
+    "device": "cpu",
+    "gpu": null
+  },
+  "offsets": [
+    -1.5,
+    -0.75,
+    0.75,
+    1.5
+  ],
+  "daily_weights": [
+    1,
+    3,
+    2,
+    4,
+    2
+  ],
+  "domains": [
+    "ten_day_common",
+    "recent_five_day_complete",
+    "daily_visible"
+  ],
+  "missingness": {
+    "seed": 3519,
+    "earlier_hidden_day": -8,
+    "recent_hidden_day": -3,
+    "distinct_assets": true,
+    "shock_domain": "ten_day_common_assets"
+  },
+  "target_asset_set": "ten_day_common",
+  "zero_tolerances": {
+    "centered_input": 1e-12,
+    "centered_tokens": 2e-06,
+    "prediction": 1e-08
+  }
+}

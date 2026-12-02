@@ -1,0 +1,143 @@
+{
+  "task_id": "market-query-isolation-forward-01",
+  "phase": "forward_confirmation",
+  "claim_scope": "single_prespecified_future_window",
+  "status": "protocol_frozen_awaiting_snapshot",
+  "window": {
+    "first_date": "2026-12-01",
+    "stop_exclusive": "2028-02-14",
+    "calendar_days": 440,
+    "preceding_history": "encoder_warmup_only_no_scoring"
+  },
+  "snapshot": {
+    "source": "coinmetrics_price_usd",
+    "pin_required": true,
+    "require_full_window_before_coverage_audit": true,
+    "availability_rule": "reuse_frozen_market_data_contract"
+  },
+  "model": {
+    "device": "cpu",
+    "weight_selection": "latest_development_fold_by_date",
+    "development_fold": "2024-01-01",
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "asset_universe": [
+      "btc",
+      "eth",
+      "ltc",
+      "xrp",
+      "bch",
+      "etc",
+      "xmr",
+      "zec",
+      "dash",
+      "doge",
+      "ada",
+      "xlm",
+      "eos",
+      "xtz",
+      "link",
+      "dcr",
+      "dot",
+      "uni",
+      "aave",
+      "dgb",
+      "neo",
+      "zrx",
+      "algo",
+      "sushi",
+      "trx",
+      "yfi",
+      "bat",
+      "comp",
+      "mkr",
+      "icp",
+      "crv",
+      "snx"
+    ],
+    "inputs_sha256": {
+      "market-rotation-rebuild-01/report.json": "e1b223cf566380e8c600fb7b82d7d830c67c101bbcdcf55719d880987e01807e",
+      "market-rotation-rebuild-01/experiment.json": "a831fdee28cffb685eb41f221d59830351824e6d7cdcb21f419404a060d97557",
+      "market-rotation-rebuild-01/runs/2024-01-01/encoder.pt": "7c8894a465698e3f01ecddbb80f456f6cd39450f752218e20a625a535307c571",
+      "market-query-isolation-01/report.json": "1dcdfa105396867caab229c6505f6dec2ebdd686dbc5ce13573022d64cf6ebee",
+      "market-query-isolation-01/experiment.json": "055552a500ea15f8582ba1676a55214bdd938867ceb7f1bfc5960dae5d4a4d01",
+      "market-query-centering-01/runs/11/2024-01-01/raw/resume.pt": "c87800464e2e585aaef4f6fe08736e3c5423acf5b64d47b047ebbcf1b48dce57",
+      "market-query-centering-01/runs/23/2024-01-01/raw/resume.pt": "08a04f714f1e4970c540c192c01a944a984f4ba2d402b3e8eeff10eabdae15a4",
+      "market-query-centering-01/runs/37/2024-01-01/raw/resume.pt": "b7f6345fcb4b2a2cae10523131b64f2ecdff0f55074cdbcd461b569520ddb45d"
+    },
+    "ridge_report_key": [
+      "folds",
+      "2024-01-01",
+      "ridge"
+    ],
+    "offset_scale_report_key": [
+      "folds",
+      "2024-01-01",
+      "shift_scale"
+    ]
+  },
+  "coverage": {
+    "min_calendar_fraction": 0.95,
+    "min_equivalent_blocks": 20,
+    "block_days": 20,
+    "block_count": "sum_floor_contiguous_run_length_over_block_days",
+    "require_each_endpoint_coverage": true,
+    "require_eligible_runs_longer_than_block_days": true,
+    "eligible_date_rule": "use_each_endpoint_eligible_date_without_imputation_or_bridging_gaps",
+    "natural_min_ten_day_common_assets": 16,
+    "complete_stress_required_assets": 32,
+    "missing_stress_min_ten_day_common_assets_after_mask": 16,
+    "audit_without_labels_or_model_predictions": true
+  },
+  "interventions": {
+    "multipliers": [
+      -1.5,
+      -0.75,
+      0.75,
+      1.5
+    ],
+    "daily_weights": [
+      1,
+      3,
+      2,
+      4,
+      2
+    ],
+    "missingness": {
+      "seed": 3519,
+      "earlier_hidden_day": -8,
+      "recent_hidden_day": -3,
+      "distinct_assets": true,
+      "shock_domain": "ten_day_common_assets"
+    },
+    "complete_and_missing_offset_domain": "ten_day_common_assets",
+    "null_tolerance": 1e-12,
+    "earlier_patch_permutations": 8,
+    "earlier_patch_permutation_seed": 1729
+  },
+  "inference": {
+    "block_length": 20,
+    "replicates": 2000,
+    "seed": 1729,
+    "min_blocks": 20
+  },
+  "gates": {
+    "max_natural_mae_ratio": 1.05,
+    "max_complete_null_drift_ratio": 0.75,
+    "max_missing_null_drift_ratio": 0.75,
+    "require_strictly_positive_baseline_drift": true,
+    "require_rotation_and_breadth_prediction_bytes_equal": true,
+    "require_all_seeds": true,
+    "gate_uses": "point_estimates_report_paired_95_percent_intervals"
+  },
+  "opening": {
+    "coverage_pass_required": true,
+    "require_new_append_only_access_ledger": true,
+    "require_create_once_lock_for_snapshot_coverage_protocol_runner_and_inputs": true,
+    "max_opens": 1,
+    "on_failure": "record_inconclusive_without_reopening_or_shifting_dates"
+  }
+}

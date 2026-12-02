@@ -1,0 +1,51 @@
+{
+  "phase": "validation",
+  "claim_scope": "exploratory, reused validation periods",
+  "status": "complete",
+  "experiment_sha256": "28c297a4e547169bfd432c523c6d0bafa8f694b0c9483a2015a6f2b0d44e08c5",
+  "expected_runs": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "completed_runs": [
+    "2023-01-01",
+    "2024-01-01"
+  ],
+  "max_independent_label_error": 3.3306690738754696e-16,
+  "predictions_sha256": "4104b8ec7d3b1e1a00e1eb2931c317a53c949db20d451acc1c4b244a14e5129b",
+  "rows": 12259,
+  "dates": 943,
+  "mean_absolute_drift": {
+    "ten_day_common": 0.0019482020026496641,
+    "recent_five_day_complete": 0.0011344913401510057,
+    "daily_visible": 1.126555278818727e-09
+  },
+  "drift_reduction": 0.0008137106624986582,
+  "drift_reduction_ci": [
+    0.0007202708273786616,
+    0.0009164602398045681
+  ],
+  "by_fold": {
+    "2023-01-01": {
+      "ten_day_common": 0.0026053051259070496,
+      "recent_five_day_complete": 0.0014645967624671865,
+      "daily_visible": 1.4969284019222096e-09
+    },
+    "2024-01-01": {
+      "ten_day_common": 0.0015332493383089273,
+      "recent_five_day_complete": 0.0009260337637748689,
+      "daily_visible": 8.926691370665282e-10
+    }
+  },
+  "daily_visible_vs_recent_drift_reduction": 0.001134490213595727,
+  "daily_visible_vs_recent_drift_reduction_ci": [
+    0.0010457934207934126,
+    0.0012342944809799132
+  ],
+  "daily_visible_max_deltas": {
+    "centered_input": 2.7755575615628914e-17,
+    "centered_tokens": 1.430511474609375e-06,
+    "prediction": 2.5603949412034144e-08
+  },
+  "daily_visible_invariance_pass": false
+}
