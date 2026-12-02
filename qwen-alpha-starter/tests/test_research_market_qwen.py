@@ -129,6 +129,26 @@ class MarketQwenNeuralProperties(unittest.TestCase):
         self.assertTrue(np.isfinite(pred).all())
         self.assertLess(details["final_loss"], details["initial_loss"])
 
+    @unittest.skipUnless(HAS_TRANSFORMERS and importlib.util.find_spec("peft") is not None,
+                         "transformers or peft missing: matched LoRA initialization UNTESTED")
+    def test_lora_keeps_matched_interface_initialization(self):
+        from qwen_alpha.backbone import tiny_random_qwen
+        from qwen_alpha.research_market_qwen import _build_qwen_readout
+
+        encoded = {"input_ids": torch.tensor([[1, 2], [3, 4], [5, 6]]),
+                   "attention_mask": torch.ones(3, 2)}
+        adapter = {"rank": 2, "alpha": 4, "dropout": 0.1, "targets": ["q_proj", "v_proj"]}
+        frozen, adapted = tiny_random_qwen()[0], tiny_random_qwen()[0]
+        torch.manual_seed(11)
+        first = _build_qwen_readout(frozen, encoded, 16, 24, "native")
+        torch.manual_seed(11)
+        second = _build_qwen_readout(adapted, encoded, 16, 24, "native", lora=adapter)
+        params = dict(second.named_parameters())
+        for name, value in first.named_parameters():
+            if value.requires_grad:
+                torch.testing.assert_close(value, params[name], rtol=0, atol=0)
+        self.assertTrue(any(p.requires_grad and ".lora_" in name for name, p in second.named_parameters()))
+
     @unittest.skipUnless(HAS_TRANSFORMERS, "transformers missing: Qwen market readout UNTESTED")
     def test_qwen_readout_kv_cache_matches_direct_and_rms_scales(self):
         from qwen_alpha.backbone import tiny_random_qwen

@@ -127,13 +127,6 @@ def _build_qwen_readout(backbone, encoded, width: int, projector_hidden: int, sc
         def __init__(self):
             super().__init__()
             self.backbone = backbone.eval().requires_grad_(False)
-            if lora is not None:
-                from peft import LoraConfig, get_peft_model
-
-                self.backbone = get_peft_model(self.backbone, LoraConfig(
-                    r=lora["rank"], lora_alpha=lora["alpha"], lora_dropout=lora["dropout"],
-                    target_modules=lora["targets"], bias="none",
-                ))
             self.backbone.config.use_cache = False
             self.scale = scale
             embedding = backbone.get_input_embeddings()
@@ -162,6 +155,14 @@ def _build_qwen_readout(backbone, encoded, width: int, projector_hidden: int, sc
             self.head = nn.Linear(hidden, 1).to(device)
             nn.init.normal_(self.head.weight, std=0.01)
             nn.init.zeros_(self.head.bias)
+            # Match projector and head initialization between frozen and LoRA arms.
+            if lora is not None:
+                from peft import LoraConfig, get_peft_model
+
+                self.backbone = get_peft_model(self.backbone, LoraConfig(
+                    r=lora["rank"], lora_alpha=lora["alpha"], lora_dropout=lora["dropout"],
+                    target_modules=lora["targets"], bias="none",
+                ))
 
         def train(self, mode: bool = True):
             super().train(mode)
