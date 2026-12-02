@@ -1,0 +1,41 @@
+{
+  "checkpoints": [
+    {
+      "path": "runs/2023-01-01/free/resume.pt",
+      "bytes": 293836,
+      "sha256": "274bd745af379a7070a76b4752a0b3a7585a4c7e2cc22c312e5f4f1d76492261",
+      "status": "completed_fit"
+    },
+    {
+      "path": "runs/2023-01-01/routed/resume.pt",
+      "bytes": 294092,
+      "sha256": "90745727cdddf05e0f43ba218b8ab4cecfd088498a45981d192bf0fcb8d2dd39",
+      "status": "completed_fit"
+    },
+    {
+      "path": "runs/2023-01-01/wrong_route/resume.pt",
+      "bytes": 293708,
+      "sha256": "8adf0b635c9f093bd1fa6d7c43106406653000a5f3d1719755e94ed85de96a57",
+      "status": "completed_fit"
+    },
+    {
+      "path": "runs/2024-01-01/free/resume.pt",
+      "bytes": 378572,
+      "sha256": "06e3bfe7deb1cde58b1f20c823f9b770b2e62932a90baf6967f4213caa87e196",
+      "status": "completed_fit"
+    },
+    {
+      "path": "runs/2024-01-01/routed/resume.pt",
+      "bytes": 379596,
+      "sha256": "6e72e46f38c21bbdbc49ee0541fd9743f3035cf98939fecae5ee05be16a94fb0",
+      "status": "completed_fit"
+    },
+    {
+      "path": "runs/2024-01-01/wrong_route/resume.pt",
+      "bytes": 379532,
+      "sha256": "a08d838985f6ce2f2c5aef8cf7d9d9adbf1ce0bef9b492f41cd3aaf890d52464",
+      "status": "completed_fit"
+    }
+  ],
+  "source_commit": "df8b5b5"
+}

@@ -1,0 +1,154 @@
+{
+  "status": "pass",
+  "rows": 25461,
+  "max_independent_label_error": 1.1102230246251565e-16,
+  "paired_block_intervals_recomputed": true,
+  "metrics": {
+    "rotation": {
+      "free": {
+        "natural_mae": 0.15177546746275994,
+        "permutation_mae": 0.11387017853468498,
+        "prediction_abs_change": 0.12790124315076673,
+        "tracking_slope": 0.39579834770497413
+      },
+      "routed": {
+        "natural_mae": 0.14633436333646319,
+        "permutation_mae": 0.11023306123877732,
+        "prediction_abs_change": 0.14220496471490374,
+        "tracking_slope": 0.46514305923689603
+      },
+      "wrong_route": {
+        "natural_mae": 0.20518724563983107,
+        "permutation_mae": 0.14795820170794227,
+        "prediction_abs_change": 8.4891974479873e-10,
+        "tracking_slope": -1.4264594937551273e-10
+      },
+      "ridge_full": {
+        "natural_mae": 0.135338639323953,
+        "permutation_mae": 0.11273609881751248,
+        "prediction_abs_change": 0.15335224075764642,
+        "tracking_slope": 0.49738562831781924
+      },
+      "ridge_recent": {
+        "natural_mae": 0.20665044881068953,
+        "permutation_mae": 0.15207175933373582,
+        "prediction_abs_change": 4.598948769821864e-22,
+        "tracking_slope": 1.3823214109308435e-21
+      },
+      "analytic_full": {
+        "natural_mae": 1.736919474014397e-17,
+        "permutation_mae": 1.1828438749122212e-17,
+        "prediction_abs_change": 0.25134873454035445,
+        "tracking_slope": 1.0
+      }
+    },
+    "breadth": {
+      "free": {
+        "natural_mae": 0.07630794901002311,
+        "permutation_mae": 0.075029590078461,
+        "prediction_abs_change": 0.02052221672674989,
+        "tracking_slope": null
+      },
+      "routed": {
+        "natural_mae": 0.07340036334774447,
+        "permutation_mae": 0.07340036332929403,
+        "prediction_abs_change": 3.1570611395293205e-09,
+        "tracking_slope": null
+      },
+      "wrong_route": {
+        "natural_mae": 0.07378773334711723,
+        "permutation_mae": 0.0737877334668729,
+        "prediction_abs_change": 2.692647790097512e-09,
+        "tracking_slope": null
+      },
+      "ridge_full": {
+        "natural_mae": 0.13673311191071857,
+        "permutation_mae": 0.1263247091237775,
+        "prediction_abs_change": 0.054215758913075826,
+        "tracking_slope": null
+      },
+      "ridge_recent": {
+        "natural_mae": 0.08367243047877987,
+        "permutation_mae": 0.08367243047877984,
+        "prediction_abs_change": 0.0,
+        "tracking_slope": null
+      },
+      "analytic_full": {
+        "natural_mae": 0.0,
+        "permutation_mae": 0.0,
+        "prediction_abs_change": 0.0,
+        "tracking_slope": null
+      },
+      "analytic_recent": {
+        "natural_mae": 0.0,
+        "permutation_mae": 0.0,
+        "prediction_abs_change": 0.0,
+        "tracking_slope": null
+      }
+    },
+    "dispersion": {
+      "free": {
+        "natural_mae": 0.014908272833042264,
+        "permutation_mae": 0.01517983073901518,
+        "prediction_abs_change": 0.005281950454747345,
+        "tracking_slope": null
+      },
+      "routed": {
+        "natural_mae": 0.015666694903812284,
+        "permutation_mae": 0.01566669489509727,
+        "prediction_abs_change": 1.8558247891256505e-10,
+        "tracking_slope": null
+      },
+      "wrong_route": {
+        "natural_mae": 0.014807554783959731,
+        "permutation_mae": 0.014807554764079993,
+        "prediction_abs_change": 2.0702722180298542e-10,
+        "tracking_slope": null
+      },
+      "ridge_full": {
+        "natural_mae": 0.017673559187208046,
+        "permutation_mae": 0.015676485201362292,
+        "prediction_abs_change": 0.007615498455489065,
+        "tracking_slope": null
+      },
+      "ridge_recent": {
+        "natural_mae": 0.015675092459271303,
+        "permutation_mae": 0.015675092459271303,
+        "prediction_abs_change": 9.197897539643729e-22,
+        "tracking_slope": null
+      },
+      "analytic_full": {
+        "natural_mae": 0.0,
+        "permutation_mae": 0.0,
+        "prediction_abs_change": 0.0,
+        "tracking_slope": null
+      },
+      "analytic_recent": {
+        "natural_mae": 0.0,
+        "permutation_mae": 0.0,
+        "prediction_abs_change": 0.0,
+        "tracking_slope": null
+      }
+    }
+  },
+  "shift_rows": 5658,
+  "shift_max_independent_label_error": 1.1102230246251565e-16,
+  "recent_eligibility_differs_on_dates": 0,
+  "route_gate": {
+    "overall": false,
+    "endpoints": {
+      "rotation_natural": true,
+      "breadth_natural": true,
+      "breadth_shift": true,
+      "dispersion_natural": false,
+      "dispersion_shift": true,
+      "rotation_slope": true
+    }
+  },
+  "artifact_sha256": {
+    "predictions.csv": "0d0b8e9c641630ec22185b391d1f14edc1b280ccff5cb58b75608110b1b03f08",
+    "shift_predictions.csv": "9071a81a4416c2deb5f913a66c140fa632e822539727d6b3d1cca08a29efdd4c",
+    "report.json": "3cdea3293da738b50576967b899509f9a462aede8617548a7b16e91395cdb45b",
+    "experiment.json": "c94a22a5fe2e383d336c780ec07de26361e23b0d94e16233a59fb50e7ba824bf"
+  }
+}

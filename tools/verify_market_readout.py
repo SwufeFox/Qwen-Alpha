@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import csv
+import gzip
 import json
 from pathlib import Path
 from datetime import date
@@ -16,6 +17,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "qwen-alpha-starter
 
 from qwen_alpha.market import FEATURES
 from qwen_alpha.research_market_rotation import _prepare_rotation
+
+
+def _open_predictions(results: Path, name: str, *, binary: bool = False):
+    path = results / name
+    options = {} if binary else {"newline": "", "encoding": "utf-8"}
+    if path.is_file():
+        return path.open("rb" if binary else "rt", **options)
+    return gzip.open(path.with_suffix(path.suffix + ".gz"), "rb" if binary else "rt", **options)
 
 
 def _labels(before, after):
@@ -57,9 +66,9 @@ def _check_interval(values, recorded):
         raise ValueError(f"Independent confidence interval mismatch: {interval}, {recorded}")
 
 
-def verify(results: Path, prices: Path) -> dict:
+def verify(results: Path, prices: Path, *, parent: Path | None = None) -> dict:
     report = json.loads((results / "report.json").read_text())
-    parent = results.parent / report["parent"]
+    parent = parent if parent is not None else results.parent / report["parent"]
     protocol = json.loads((parent / "report.json").read_text())["config"]
     data, coverage = _prepare_rotation(protocol, prices, cached_only=True)
     r1 = FEATURES.index("r1")
@@ -88,7 +97,7 @@ def verify(results: Path, prices: Path) -> dict:
     predictions = defaultdict(dict)
     medians = {}
     max_error = 0.0
-    with (results / "predictions.csv").open(newline="") as stream:
+    with _open_predictions(results, "predictions.csv") as stream:
         for row in csv.DictReader(stream):
             key = row["fold"], row["date"], int(row["permutation"]), row["question"]
             target, assets = expected[key]

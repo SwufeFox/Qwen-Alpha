@@ -1,0 +1,88 @@
+{
+  "parent": "market-rotation-rebuild-01",
+  "parent_experiment_sha256": "f1d3e84d2f9b337f0af5fad7dbf035f7be1f7d9f678d6db86916c57fc8b25fbf",
+  "price_manifest_sha256": "a2edaca4c4c10379d08ac8aed1502b078094f929116a1e627bf94950fe65ed1a",
+  "coverage_sha256": "53743f4c5831a48e3cb613baed66c20a01450df14aea6cfb93e0490c08a9b942",
+  "stage": "market_query_routing",
+  "phase": "validation",
+  "task_id": "market-query-routing-seed-23",
+  "config": {
+    "task_id": "market-query-routing-seed-23",
+    "stage": "market_query_routing",
+    "phase": "validation",
+    "device": "cpu",
+    "timeout_seconds": 600,
+    "parent": "market-rotation-rebuild-01",
+    "parent_experiment_sha256": "f1d3e84d2f9b337f0af5fad7dbf035f7be1f7d9f678d6db86916c57fc8b25fbf",
+    "questions": [
+      "rotation",
+      "breadth",
+      "dispersion"
+    ],
+    "arms": [
+      "free",
+      "routed",
+      "wrong_route",
+      "ridge_full",
+      "ridge_recent",
+      "analytic_full",
+      "analytic_recent"
+    ],
+    "train_date_split": "pretraining_dates",
+    "training_draws": 8,
+    "training_seed": 1730,
+    "training": {
+      "seed": 23,
+      "updates": 128,
+      "batch_days": 8,
+      "microbatch_panels": 8,
+      "inference_batch_panels": 64,
+      "numeric_heads": 4,
+      "numeric_learning_rate": 0.002,
+      "warmup_steps": 16,
+      "min_lr_ratio": 0.1,
+      "weight_decay": 0.05,
+      "huber_delta": 1.0,
+      "grad_clip": 1.0
+    },
+    "cpu_threads": 2,
+    "selectivity_gates": {
+      "max_shift_ratio": 0.75,
+      "max_natural_mae_ratio": 1.05,
+      "min_rotation_slope_ratio": 0.95
+    },
+    "routes": {
+      "free": [
+        "both",
+        "both",
+        "both"
+      ],
+      "routed": [
+        "full",
+        "recent",
+        "recent"
+      ],
+      "wrong_route": [
+        "recent",
+        "recent",
+        "recent"
+      ]
+    },
+    "total_shift_scale": "median_absolute_natural_five_day_return_across_eligible_asset_days",
+    "shift_directions": [
+      -1,
+      1
+    ],
+    "shift_null_tolerance": 1e-12
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.51.3",
+    "cuda": null,
+    "device": "cpu",
+    "gpu": null
+  },
+  "code_sha256": "22ace6c09b8364e2563f6a319a42dee2990a13ddf68e4797ed952d6e48f4022d"
+}

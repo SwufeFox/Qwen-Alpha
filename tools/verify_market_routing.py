@@ -10,15 +10,15 @@ from pathlib import Path
 
 import numpy as np
 
-from verify_market_readout import FEATURES, _labels, _prepare_rotation, verify
+from verify_market_readout import FEATURES, _labels, _open_predictions, _prepare_rotation, verify
 
 QUESTIONS = ("rotation", "breadth", "dispersion")
 
 
-def verify_routing(results, prices):
+def verify_routing(results, prices, *, parent=None):
     with (results / "report.json").open(encoding="utf-8") as stream:
         report = json.load(stream)
-    parent = results.parent / report["parent"]
+    parent = parent if parent is not None else results.parent / report["parent"]
     with (parent / "report.json").open(encoding="utf-8") as stream:
         protocol = json.load(stream)["config"]
     data, coverage = _prepare_rotation(protocol, prices, cached_only=True)
@@ -35,7 +35,7 @@ def verify_routing(results, prices):
         return old, new, recent_returns, available[recent]
 
     natural = {}
-    with (results / "predictions.csv").open(newline="", encoding="utf-8") as stream:
+    with _open_predictions(results, "predictions.csv") as stream:
         for row in csv.DictReader(stream):
             if row["permutation"] == "-1":
                 natural[row["fold"], row["date"], row["question"]] = row
@@ -66,7 +66,7 @@ def verify_routing(results, prices):
     grouped = defaultdict(list)
     seen = set()
     maximum = 0.0
-    with (results / "shift_predictions.csv").open(newline="", encoding="utf-8") as stream:
+    with _open_predictions(results, "shift_predictions.csv") as stream:
         for row in csv.DictReader(stream):
             key = row["fold"], row["date"], row["question"], int(row["direction"])
             target, recent_analytic, shift, n_assets = expected_offsets[key]
@@ -101,7 +101,7 @@ def verify_routing(results, prices):
             if (value is None) != (actual is None) or value is not None and not np.isclose(value, actual, atol=tolerance, rtol=0):
                 raise ValueError(f"Offset summary differs for {q}/{arm}/{direction}/{field}")
 
-    replay = verify(results, prices)
+    replay = verify(results, prices, parent=parent)
     thresholds = report["config"]["selectivity_gates"]
     endpoints = {}
     for q, metrics in replay["metrics"].items():
@@ -114,7 +114,10 @@ def verify_routing(results, prices):
     if {"overall": all(endpoints.values()), "endpoints": endpoints} != report["route_gate"]:
         raise ValueError("Independent routing gate does not match")
     files = {}
-    for filename in ("predictions.csv", "shift_predictions.csv", "report.json", "experiment.json"):
+    for filename in ("predictions.csv", "shift_predictions.csv"):
+        with _open_predictions(results, filename, binary=True) as stream:
+            files[filename] = file_digest(stream, "sha256").hexdigest()
+    for filename in ("report.json", "experiment.json"):
         with (results / filename).open("rb") as stream:
             files[filename] = file_digest(stream, "sha256").hexdigest()
     return {**replay, "shift_rows": len(seen), "shift_max_independent_label_error": maximum,
@@ -126,5 +129,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--prices", type=Path, required=True)
+    parser.add_argument("--parent", type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify_routing(args.results, args.prices), indent=2))
+    print(json.dumps(verify_routing(args.results, args.prices, parent=args.parent), indent=2))

@@ -48,7 +48,23 @@ Projector、Qwen 前段和中段层、末位以及最终答案的统一探针入
 
 固定同一 `Z`、相同初始化、训练样本和 128 步，只对广度与离散度的配对输出施加 Huber 一致性损失，权重 0.5。广度无关漂移从 0.06802 降至 0.05162，下降 24.1%。离散度从 0.00711 降至 0.00458，下降 35.5%。广度自然 MAE 从 0.10010 升至 0.11007，轮动斜率从 0.3780 降至 0.3397。两题漂移至少各降 25%、自然 MAE 增加不超过 5% 且保留 95% 轮动斜率的联合门槛未通过。
 
-下一轮优先把完整窗口和最近五天都编码到同一份带时间标识的表示，比较自由注意力与按题限定的读出。测试再加入最近五日的共同收益偏移，用不同的干预检验模型是否按题使用窗口和截面信息。 [冻结规格](specs/market-selectivity-01.json) · [实跑报告](market-selectivity-01/report.json) · [下一轮设计](specs/market-query-routing-01.md)
+随后的路由对照把完整窗口和最近五天都编码到同一份带时间标识的表示，并加入新的共同收益偏移。 [冻结规格](specs/market-selectivity-01.json) · [实跑报告](market-selectivity-01/report.json) · [下一轮设计](specs/market-query-routing-01.md)
+
+## CPU 路由对照已完成
+
+完整窗和最近窗各保留 32 个 tokens，先拼接为一份市场表示，查询在编码后选择能访问的段。三组共享读出使用相同参数初始化、训练样本和 128 次更新，只改注意力掩码。两折均使用已归档的 `market-rotation-rebuild-01` 权重和归一化，训练日期各 256 个。独立复算覆盖 943 个自然面板、7,544 个较早窗口置换、1,886 个最近五日共同偏移，分别核对 25,461 和 5,658 条逐题预测的标签。最大独立标签差为 `1.11e-16`。 [冻结规格](specs/market-query-routing-01.json) · [实跑报告](market-query-routing-01/report.json) · [独立复算](market-query-routing-01/verification.json)
+
+| 种子 11 · 自然 MAE | 自由读取 | 按题限定 |
+|---|---:|---:|
+| 轮动 | 0.16448 | 0.14725 |
+| 广度 | 0.07679 | 0.07503 |
+| 离散度 | 0.01551 | 0.01557 |
+
+三个种子下，按题限定都将较早窗口置换造成的广度和离散度漂移压低至浮点误差量级，分别不超过 `3.3e-9` 和 `1.9e-10`。轮动跟踪斜率在种子 11、23、37 分别从 0.3105、0.3484、0.3958 升到 0.4457、0.4186、0.4651。错误地让轮动只读最近窗口时，三个种子的跟踪斜率都约为零。逐题岭也呈现相同的信息分布，完整窗轮动自然 MAE 为 0.13534，最近窗为 0.20665。按题限定改善了匹配的共享读出，轮动自然 MAE 仍高于完整窗逐题岭。
+
+联合门槛通过 **2/3** 个种子。种子 37 仅离散度自然 MAE 超限，从 0.01491 增至 0.01567，增加 5.09%，门槛为 5%。该结果适用于复用开发期。 [种子复核规格](specs/market-query-routing-seed-replay.md) · [三个种子报告](market-query-routing-01/seed-replay/report.json)
+
+未用于训练的最近五日共同偏移只会改变广度真值。按题限定在发生变化的面板上预测广度方向的准确率为 **94.6% 至 95.6%**，但轮动仍有约 0.014 的漂移，离散度仍有约 0.005 至 0.006 的漂移。下一轮单独比较离散度读取原始最近窗和去截面位置后的最近窗，广度继续读取原始最近窗。 [下一轮设计](specs/market-query-centering-01.md)
 
 ## C · Qwen 规模和 LoRA
 
@@ -63,7 +79,7 @@ Projector、Qwen 前段和中段层、末位以及最终答案的统一探针入
 
 ## 恢复与复算
 
-最终全套 84 项测试通过，历史结果复算通过。单独启动真实市场 CPU 读出后，复用了两折的 token 缓存和已完成的训练状态，逐样本预测文件与首次运行逐字节一致。
+路由更新后全套 85 项测试通过，历史结果复算通过。单独启动真实市场 CPU 读出后，复用了两折的 token 缓存和已完成的训练状态，逐样本预测文件与首次运行逐字节一致。
 
 当前 Qwen 市场读出用极小随机 Qwen3 和开启 dropout 的真实 PEFT LoRA 进行了三进程中断恢复。第 4 步原子检查点触发进程退出，随后新进程恢复到第 16 步。绝对容差 `1e-7` 下，预测和可训练参数最大差均为 0，损失序列相等。固定小批损失降到起始的 4.42%，projector 和 LoRA 均收到梯度并更新，冻结权重未更新。检查点只存可训练权重、小型推断缓冲、优化器、可重建的余弦进度、采样游标、Python/NumPy/PyTorch 随机状态和指纹。CUDA 状态保存分支、真模型显存与跨 GPU 等价性待在授权节点验证。 [恢复报告](qwen-resume-smoke-01/report.json) · [第 4 步检查点](qwen-resume-smoke-01/checkpoint-step-4.pt)
 
@@ -78,6 +94,19 @@ python -B tools/verify_market_readout.py \
   --results experiments/market-understanding/market-readout-diagnostics-01 \
   --prices .colab-downloads/price-cache
 python -B tools/verify_market_readout_resume.py --output /path/to/new/smoke-output
+```
+
+路由实验可以直接复跑，使用新输出目录；`--state-root` 可以指向该实验归档的 `runs` 的副本。断点绑定冻结样本、规格、token 键与源代码指纹。主实验保存了六个已完成训练检查点，复跑逐字节复现两份预测表。 [检查点清单](market-query-routing-01/checkpoint_manifest.json)
+
+```bash
+study=experiments/market-understanding
+python -B -m qwen_alpha.research_market_routing \
+  --spec "$study/specs/market-query-routing-01.json" \
+  --parent "$study/market-rotation-rebuild-01" \
+  --prices .colab-downloads/price-cache --output /path/to/new/routing-results \
+  --token-cache /path/to/cache --state-root /path/to/routing-state
+python -B tools/verify_market_routing.py \
+  --results "$study/market-query-routing-01" --prices .colab-downloads/price-cache
 ```
 
 授权 CUDA 节点上，将 `/path/to/persistent-volume` 替换为已确认的持久卷，同一轮在切换节点时继续使用该目录。按 A、B、C 依次运行，将下列 `spec` 指向相应规格。准备命令只在训练节点下载固定权重，0.6B 的两臂共用缓存；权重、预算账本、训练 checkpoint 和 token 缓存在持久卷。发生中断时用同一命令和状态目录恢复，并保留作业控制端的占用记录。

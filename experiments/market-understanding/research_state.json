@@ -56,6 +56,18 @@
     {
       "task": "qwen-resume-smoke-01",
       "report": "qwen-resume-smoke-01/report.json"
+    },
+    {
+      "task": "market-query-routing-01",
+      "report": "market-query-routing-01/report.json"
+    },
+    {
+      "task": "market-query-routing-seed-23",
+      "report": "market-query-routing-01/seed-replay/23/report.json"
+    },
+    {
+      "task": "market-query-routing-seed-37",
+      "report": "market-query-routing-01/seed-replay/37/report.json"
     }
   ],
   "pending": [
@@ -101,18 +113,32 @@
   ],
   "decision": {
     "selectivity_joint_gate": "fail",
-    "next_experiment": "specs/market-query-routing-01.md",
-    "status": "designed"
+    "next_experiment": "specs/market-query-centering-01.md",
+    "status": "designed",
+    "routing_primary_gate": "pass",
+    "routing_seed_gate": {
+      "passed": [
+        11,
+        23
+      ],
+      "failed": [
+        37
+      ]
+    }
   },
   "historical_holdout": "../rankic/forward-confirmation/validation/holdout_access.jsonl",
   "query_control_and_resume_source_commit": "2558f5e",
   "verification": {
-    "repository_tests_passed": 84,
+    "repository_tests_passed": 85,
     "historical_replay": "pass",
     "token_cache_reuse": {
       "source_commit": "8a34c95",
       "status": "pass",
       "predictions_sha256": "9fadaacc746ab76b564d277ea2952b245ee14b209601a9ba7af03940d4b5b00e"
-    }
-  }
+    },
+    "routing_verify": "market-query-routing-01/verification.json",
+    "routing_seed_verify": "market-query-routing-01/seed-replay/report.json",
+    "routing_cache_and_completed_fit_replay": "byte_identical_both_prediction_files"
+  },
+  "routing_source_commit": "df8b5b5"
 }
