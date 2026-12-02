@@ -1,0 +1,39 @@
+{
+  "task_id": "query-control-01",
+  "design": "balanced factorial with independent nuisance draws and both queries per panel",
+  "split_seeds": {"train": 27101, "test": 27102},
+  "panels_per_cell": {"train": 64, "test": 64},
+  "days": 10,
+  "assets": 16,
+  "absolute_means": 0.6,
+  "dispersions": [0.35, 1.2],
+  "ridge_penalty": 0.01,
+  "templates": {
+    "train": [
+      ["Is the market mean positive?", "Read the sign of the mean."],
+      ["Is cross-sectional dispersion high?", "Read the dispersion level."]
+    ],
+    "test": [
+      ["What is the sign of the mean return?", "Does the mean exceed zero?"],
+      ["Would you classify dispersion as high?", "Which dispersion level applies?"]
+    ],
+    "disjoint_words": [
+      ["Were returns positive on average?"],
+      ["Were assets widely spread around their average?"]
+    ]
+  },
+  "theoretical_accuracy": {
+    "query_only": 0.5,
+    "market_only": 0.75,
+    "first_only": 0.75,
+    "best_binary_code": 0.75,
+    "complete": 1.0
+  },
+  "gates": {
+    "direct_task_id_accuracy": 0.99,
+    "panel_task_id_accuracy": 0.99,
+    "panel_text_heldout_accuracy": 0.99,
+    "panel_task_id_intervention_correctness": 0.99,
+    "panel_text_heldout_intervention_correctness": 0.99
+  }
+}
