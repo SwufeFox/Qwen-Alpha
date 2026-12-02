@@ -1,0 +1,50 @@
+{
+  "status": "pass",
+  "rows": 25461,
+  "max_independent_label_error": 1.1102230246251565e-16,
+  "paired_block_intervals_recomputed": true,
+  "metrics": {
+    "rotation": {
+      "numeric": {
+        "natural_mae": 0.15212947653983291,
+        "permutation_mae": 0.11758660963146039,
+        "prediction_abs_change": 0.11618578094777703,
+        "tracking_slope": 0.37799079583133505
+      },
+      "numeric_selective": {
+        "natural_mae": 0.15809298516017095,
+        "permutation_mae": 0.11870886385484489,
+        "prediction_abs_change": 0.1053892633101558,
+        "tracking_slope": 0.33971804228777763
+      }
+    },
+    "breadth": {
+      "numeric": {
+        "natural_mae": 0.1001003591396837,
+        "permutation_mae": 0.09587496476138499,
+        "prediction_abs_change": 0.06802118596189809,
+        "tracking_slope": null
+      },
+      "numeric_selective": {
+        "natural_mae": 0.11007084490374706,
+        "permutation_mae": 0.10311387437813534,
+        "prediction_abs_change": 0.051619773958423036,
+        "tracking_slope": null
+      }
+    },
+    "dispersion": {
+      "numeric": {
+        "natural_mae": 0.016237141696789806,
+        "permutation_mae": 0.016842430257753106,
+        "prediction_abs_change": 0.007105741137124652,
+        "tracking_slope": null
+      },
+      "numeric_selective": {
+        "natural_mae": 0.016801463621475405,
+        "permutation_mae": 0.0173359259731559,
+        "prediction_abs_change": 0.004583172096013565,
+        "tracking_slope": null
+      }
+    }
+  }
+}

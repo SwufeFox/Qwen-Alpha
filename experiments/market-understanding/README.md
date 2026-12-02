@@ -1,0 +1,96 @@
+# 连续市场 token 的查询读出
+
+## 仓库、数据和资源
+
+本轮从远端 `main` 的 `99c93fe0ffce5223581d0803e9931146db119327` 开始。初始工作区干净，研究分支为 `research/market-understanding-01`。历史 Future RankIC 的门槛、负面结果与已开启的 holdout 文件保留在原目录。本轮市场面板用同一 Coin Metrics 快照、32 个资产和两个开发折，价格范围截止到 2025-08-01 当日之前。沿用历史窗口和日期安排，折边界未新增 purge。所有真实市场指标都属于复用开发期的探索性结果。 [历史研究状态](../rankic/research/research_state.json) · [历史复算入口](../../tools/verify_research_results.py)
+
+启动时 Cloud 节点只有 5 个可见 AMD EPYC 9V74 vCPU、17 GiB 可见 RAM 和约 30 GiB 可用工作区。容器配额为 4 vCPU 和 16 GiB RAM。未检出 CUDA 设备、Hugging Face 权重缓存、Coin Metrics 缓存或旧父权重。工作区未发现研究任务在运行。旧 Colab 记录的任务已释放。补装 PyTorch 2.7.1+cpu、Transformers 4.51.3、PEFT 0.15.2 后，用 Python 3.12.14 运行 CPU 实验。已恢复 32 资产的价格缓存并校验原清单。工作区是容器文件系统，跨环境交付由 Git 跟踪的小权重和导出的仓库包完成。新增 GPU 计费为 0 秒，当前上限为 21,600 秒，历史计费单列为 3,418 秒。 [本轮状态](research_state.json)
+
+历史 `market-rotation-02`、`market-rotation-probe-01`、`market-multireadout-01` 和 CPU `market-qwen-pilot-01` 均有完整报告。Pilot 两折各每臂 16 次更新，共 24 个自然面板。历史完整读出 `market-qwen-readout-01` 只有规格。旧父权重清单明确指向会话磁盘。本轮以新标识 `market-rotation-rebuild-01` 按原网络、超参数和价格重训，两个折各 768 次更新，实际权重 SHA-256 均有变化。两份新权重与清单存入分支。 [新父规格](specs/market-rotation-rebuild-01.json) · [新父报告](market-rotation-rebuild-01/report.json) · [权重清单](market-rotation-rebuild-01/checkpoint_manifest.json)
+
+## A · 解析上限与查询选择
+
+四种属性组合在独立测试集各有 64 个面板。每个面板评估两题及三种成对干预。面板编码逐日保留截面均值和标准差，问题在编码后输入。词袋仅从训练模板取得词表。逐样本复核用离线面板独立重算标签及扰动，核对全部 22,528 条预测，并对 16 个二值编码逐一遍历 16 个确定性解码器。
+
+| 对照 | 测试准确率 |
+|---|---:|
+| 只有问题 | 50% |
+| 只有市场 | 75% |
+| 只保留第一个属性 | 75% |
+| 最佳二值编码 | 75% |
+| 直接数值、task-ID | 100% |
+| 连续市场面板、task-ID | 100% |
+| 连续市场面板、保留区分词的未见问题 | 100% |
+| 连续市场面板、改写掉主要区分词的问题 | 50% |
+| 逐日截面去均值后、task-ID | 75%，第一题 50%，第二题 100% |
+
+只看市场时，两属性相同的面板总能回答正确，两属性相异时只能答对一半。二值编码只需考虑两个码字在两题上的答法，每个码字对应一个候选属性对。两个候选最多覆盖四种真实组合中的两种，其余两种至多各答对一题，总共至多答对八题中的六题。一个实数可以用四个可分辨值编码全部组合，因此该上限针对两个离散取值。一维连续表示的可读性还要看噪声、间距和读出器。
+
+未见问题的关键词保留组与 task-ID 组都通过三个干预的成对正确率门。主要区分词缺失组回到 50%，因此当前自然语言控制只证明词袋范围内的模板迁移。 [冻结规格](specs/query-control-01.json) · [报告](query-control-01/report.json) · [独立复算](query-control-01/verification.json)
+
+## B · 真实市场的 CPU 分层诊断
+
+各折取 256 个训练日，训练置换种子独立于评估置换种子。评估包含 943 个自然面板、7,544 个置换面板和三题共 25,461 行。置换只改较早五天窗口的资产对应关系。独立复算使用平均秩与 Pearson 相关重建轮动，直接从最近五日收益重建广度与离散度，还原了配对日期块区间。标签最大绝对偏差为 `1.11e-16`。广度、离散度和共同资产计数在每个配对内均不变。
+
+| 方法 | 轮动自然 MAE | 广度自然 MAE | 离散度自然 MAE | 轮动置换斜率 | 广度无关漂移 | 离散度无关漂移 |
+|---|---:|---:|---:|---:|---:|---:|
+| 原始面板解析对照 | 0 | 0 | 0 | 1.0000 | 0 | 0 |
+| 随机编码器、逐题岭 | 0.20685 | 0.11204 | 0.01620 | 0.0068 | 0.00903 | 0.00069 |
+| 重训编码器、逐题岭 | 0.13534 | 0.13673 | 0.01767 | 0.4974 | 0.05422 | 0.00762 |
+| 重训编码器、task-ID 共享 | 0.15213 | 0.10010 | 0.01624 | 0.3780 | 0.06802 | 0.00711 |
+| 重训编码器、词袋共享 | 0.15287 | 0.11235 | 0.01613 | 0.3830 | 0.07709 | 0.00607 |
+
+**三题均能从当前 `Z` 读出有用信号。** 逐题岭的轮动误差和置换响应优于随机编码器。共享读出擅长广度，相对逐题岭的自然 MAE 降低约 27%，同时增大无关漂移。预训练父编码器基于岭的广度和离散度点估计反而弱于随机编码器，历史归档中的离散度结论也未复现到这一新权重。词袋与 task-ID 在轮动和离散度上的自然误差接近，词袋的广度误差增加 0.01225。两种共享读出使用相同优化步数、配对样本和结构，词袋查询嵌入的参数数目与初始化不同。结果限于此次固定提示和单种子。
+
+Projector、Qwen 前段和中段层、末位以及最终答案的统一探针入口已经实现。现有 CPU 实验测到了 `Z` 和数值最终答案。极小随机 Qwen3 的层位、梯度与缓存测试已运行，实际预训练模型上的可读性变化仍待测。岭探针的成功只支持给定探针下存在可读信号。 [冻结规格](specs/market-readout-diagnostics-01.json) · [报告](market-readout-diagnostics-01/report.json) · [逐行独立复核](market-readout-diagnostics-01/verification.json)
+
+## 立即执行的选择性对照
+
+固定同一 `Z`、相同初始化、训练样本和 128 步，只对广度与离散度的配对输出施加 Huber 一致性损失，权重 0.5。广度无关漂移从 0.06802 降至 0.05162，下降 24.1%。离散度从 0.00711 降至 0.00458，下降 35.5%。广度自然 MAE 从 0.10010 升至 0.11007，轮动斜率从 0.3780 降至 0.3397。两题漂移至少各降 25%、自然 MAE 增加不超过 5% 且保留 95% 轮动斜率的联合门槛未通过。
+
+下一轮优先把完整窗口和最近五天都编码到同一份带时间标识的表示，比较自由注意力与按题限定的读出。测试再加入最近五日的共同收益偏移，用不同的干预检验模型是否按题使用窗口和截面信息。 [冻结规格](specs/market-selectivity-01.json) · [实跑报告](market-selectivity-01/report.json) · [下一轮设计](specs/market-query-routing-01.md)
+
+## C · Qwen 规模和 LoRA
+
+| 臂 | 主干 | 接口及适配 | 状态 |
+|---|---|---|---|
+| A | 0.6B | 冻结主干 | `not_run` |
+| B | 0.6B | rank-4 LoRA | `not_run` |
+| C | 4B | 冻结主干 | `not_run` |
+| D | 4B | rank-4 LoRA | `not_run`，待 A、B、C 与预算复核 |
+
+两个模型 revision 已固定。配置文件的隐藏宽度分别为 1,024 和 2,560，层数为 28 和 36。正式规格使用相同 FP16 骨干精度、无量化、相同训练面板和三条提示。Qwen 读出使用单一共享标量头。第一步记录 projector、读出头和 LoRA 梯度及实际参数变化。预检还记录峰值显存、单步时长、固定小批损失、去掉市场输入的变化，以及市场变化与问题的交互。正式运行每臂须先通过自己的预检并符合预算。GPU 入口已通过规格加载并在无 CUDA 的节点安全停止。 [A](specs/market-qwen-scale-a-01.json) · [B](specs/market-qwen-scale-b-01.json) · [C](specs/market-qwen-scale-c-01.json) · [D](specs/market-qwen-scale-d-01.json)
+
+## 恢复与复算
+
+最终全套 84 项测试通过，历史结果复算通过。单独启动真实市场 CPU 读出后，复用了两折的 token 缓存和已完成的训练状态，逐样本预测文件与首次运行逐字节一致。
+
+当前 Qwen 市场读出用极小随机 Qwen3 和开启 dropout 的真实 PEFT LoRA 进行了三进程中断恢复。第 4 步原子检查点触发进程退出，随后新进程恢复到第 16 步。绝对容差 `1e-7` 下，预测和可训练参数最大差均为 0，损失序列相等。固定小批损失降到起始的 4.42%，projector 和 LoRA 均收到梯度并更新，冻结权重未更新。检查点只存可训练权重、小型推断缓冲、优化器、可重建的余弦进度、采样游标、Python/NumPy/PyTorch 随机状态和指纹。CUDA 状态保存分支、真模型显存与跨 GPU 等价性待在授权节点验证。 [恢复报告](qwen-resume-smoke-01/report.json) · [第 4 步检查点](qwen-resume-smoke-01/checkpoint-step-4.pt)
+
+仓库根目录可执行以下命令。CPU 复核接收已按旧清单核验的价格缓存目录。若缓存不存在，可用新父编码器运行入口从固定快照下载并校验。
+
+```bash
+export PYTHONPATH="$PWD/qwen-alpha-starter"
+python -B tools/verify_market_query_control.py \
+  --spec experiments/market-understanding/specs/query-control-01.json \
+  --results experiments/market-understanding/query-control-01
+python -B tools/verify_market_readout.py \
+  --results experiments/market-understanding/market-readout-diagnostics-01 \
+  --prices .colab-downloads/price-cache
+python -B tools/verify_market_readout_resume.py --output /path/to/new/smoke-output
+```
+
+授权 CUDA 节点上，将 `/path/to/persistent-volume` 替换为已确认的持久卷，同一轮在切换节点时继续使用该目录。按 A、B、C 依次运行，将下列 `spec` 指向相应规格。准备命令只在训练节点下载固定权重，0.6B 的两臂共用缓存；权重、预算账本、训练 checkpoint 和 token 缓存在持久卷。发生中断时用同一命令和状态目录恢复，并保留作业控制端的占用记录。
+
+```bash
+spec=experiments/market-understanding/specs/market-qwen-scale-a-01.json
+volume=/path/to/persistent-volume
+python -B tools/run_market_qwen_gpu.py prepare --spec "$spec" --durable-root "$volume" --seconds 900
+python -B tools/run_market_qwen_gpu.py preflight --spec "$spec" --durable-root "$volume" --seconds 1200
+python -B tools/run_market_qwen_gpu.py formal --spec "$spec" --durable-root "$volume" --seconds 4500
+python -B tools/compare_market_qwen_scale.py \
+  --results "$volume/qwen-alpha-market-understanding/results" \
+  --output "$volume/qwen-alpha-market-understanding/scale-comparison.json"
+```
+
+正式对比要求各臂预处理、固定 tokens 键、折、日期、置换、标签与问题逐项匹配。每个 GPU 占用段先在外部账本预留秒数，结束后核对实际耗时。如果平台已有更低预算，可通过 `--project-seconds` 设定该上限。跨环境挂载的测试取决于目标节点提供的卷。

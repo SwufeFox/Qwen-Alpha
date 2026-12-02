@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "prediction_rows": 22528,
+  "independent_panels": 256,
+  "balanced_cell_counts": [
+    64,
+    64,
+    64,
+    64
+  ],
+  "binary_code_ceiling": 0.75
+}

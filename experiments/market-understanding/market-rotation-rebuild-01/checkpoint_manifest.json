@@ -1,0 +1,14 @@
+[
+  {
+    "path": "results/market-rotation-rebuild-01/runs/2023-01-01/encoder.pt",
+    "bytes": 120757,
+    "sha256": "132f099c34b6d12ef9d9a7d0aabbf31e829546367e5ff54728ca6b4bf0397b53",
+    "storage": "git_tracked_research_branch"
+  },
+  {
+    "path": "results/market-rotation-rebuild-01/runs/2024-01-01/encoder.pt",
+    "bytes": 120757,
+    "sha256": "7c8894a465698e3f01ecddbb80f456f6cd39450f752218e20a625a535307c571",
+    "storage": "git_tracked_research_branch"
+  }
+]

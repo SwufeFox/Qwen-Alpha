@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "starting_head": "99c93fe0ffce5223581d0803e9931146db119327",
+  "starting_tree": "clean",
+  "branch": "research/market-understanding-01",
+  "device": {
+    "cpu": "AMD EPYC 9V74",
+    "logical_cpus": 5,
+    "ram_gib": 17,
+    "workspace_available_gib_at_start": 30,
+    "python": "3.12.14",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "cuda": null,
+    "cgroup_cpu_quota": 4,
+    "cgroup_ram_limit_gib": 16
+  },
+  "cache": {
+    "price": "verified_pinned_coinmetrics_32_assets",
+    "hf_weights": "absent",
+    "original_parent_weights": "manifest_only",
+    "replacement_parent": "market-rotation-rebuild-01"
+  },
+  "budget": {
+    "prior_project_charged_seconds": 3418,
+    "prior_project_limit_seconds": 28800,
+    "new_limit_seconds": 21600,
+    "new_charged_seconds": 0,
+    "new_remaining_seconds": 21600,
+    "active_gpu_workers": 0,
+    "future_ledger": "<durable-root>/qwen-alpha-market-understanding/gpu_budget.json"
+  },
+  "market_data_scope": {
+    "phase": "validation",
+    "raw_stop_exclusive": "2025-08-01",
+    "claim_scope": "exploratory, reused validation periods"
+  },
+  "completed": [
+    {
+      "task": "query-control-01",
+      "report": "query-control-01/report.json"
+    },
+    {
+      "task": "market-rotation-rebuild-01",
+      "report": "market-rotation-rebuild-01/report.json"
+    },
+    {
+      "task": "market-readout-diagnostics-01",
+      "report": "market-readout-diagnostics-01/report.json"
+    },
+    {
+      "task": "market-selectivity-01",
+      "report": "market-selectivity-01/report.json"
+    },
+    {
+      "task": "qwen-resume-smoke-01",
+      "report": "qwen-resume-smoke-01/report.json"
+    }
+  ],
+  "pending": [
+    {
+      "task": "market-qwen-scale-a-01",
+      "status": "not_run",
+      "blocking_reason": "no_cuda_device"
+    },
+    {
+      "task": "market-qwen-scale-b-01",
+      "status": "not_run",
+      "blocking_reason": "no_cuda_device"
+    },
+    {
+      "task": "market-qwen-scale-c-01",
+      "status": "not_run",
+      "blocking_reason": "no_cuda_device"
+    },
+    {
+      "task": "market-qwen-scale-d-01",
+      "status": "not_run",
+      "blocking_reason": "pending_abc_and_budget"
+    }
+  ],
+  "parent_source_commit": "06ab8c3",
+  "diagnostics_source_commit": "d0625b7",
+  "selectivity_source_commit": "78544b1",
+  "pinned_qwen": [
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+      "hidden_size": 1024,
+      "layers": 28
+    },
+    {
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "config_sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+      "hidden_size": 2560,
+      "layers": 36
+    }
+  ],
+  "decision": {
+    "selectivity_joint_gate": "fail",
+    "next_experiment": "specs/market-query-routing-01.md",
+    "status": "designed"
+  },
+  "historical_holdout": "../rankic/forward-confirmation/validation/holdout_access.jsonl",
+  "query_control_and_resume_source_commit": "2558f5e",
+  "verification": {
+    "repository_tests_passed": 84,
+    "historical_replay": "pass",
+    "token_cache_reuse": {
+      "source_commit": "8a34c95",
+      "status": "pass",
+      "predictions_sha256": "9fadaacc746ab76b564d277ea2952b245ee14b209601a9ba7af03940d4b5b00e"
+    }
+  }
+}

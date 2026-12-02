@@ -13,6 +13,10 @@ Qwen-Alpha 检验冻结 Qwen 能否在数值模型之外改善日频加密资产
 
 因子训练期中位数是当前工程基线。开发期结果使用已查看的日期，结论适用于各报告固定的样本与模型。前向复验已完成单次开启，输入与覆盖范围由锁定协议和覆盖审计记录。[锁定协议](experiments/rankic/forward-confirmation/holdout_lock.json) · [覆盖审计](experiments/rankic/forward-confirmation/coverage_audit.json) · [访问日志](experiments/rankic/forward-confirmation/validation/holdout_access.jsonl)
 
+## 市场理解与查询读出
+
+独立研究线检验同一份连续市场 token 能否回答不同的同期市场结构问题。当前包含解析上限合成控制、真实市场三题读出、选择性干预及 Qwen 规模对照的恢复入口。 [实验记录与复算](experiments/market-understanding/README.md) · [运行状态](experiments/market-understanding/research_state.json)
+
 ## 实验档案
 
 | 实验 | 报告 | 内容 |

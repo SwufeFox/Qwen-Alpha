@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "backbone": "randomly initialized tiny Qwen3 used for execution verification",
+  "interrupted_exit_code": 75,
+  "checkpoint_step": 4,
+  "final_step": 16,
+  "absolute_tolerance": 1e-07,
+  "max_prediction_delta": 0.0,
+  "max_parameter_delta": 0.0,
+  "loss_trace_equal": true,
+  "frozen_backbone_serialized": false,
+  "first_step_gradients_and_updates": {
+    "total": 1.6269074345852337,
+    "projector": 0.07581225090542301,
+    "head": 1.6192029732777888,
+    "lora": 0.13756778018867336,
+    "projector_update": 0.17920797038823366,
+    "lora_update": 0.09664361706745694,
+    "frozen_unchanged": true
+  },
+  "first_step_seconds": 0.008359871999800816,
+  "preflight": {
+    "fixed_batch_loss_ratio": 0.04415563302160718,
+    "market_ablation_max_abs_delta": 1.071826457977295,
+    "market_question_interaction_max_abs_delta": 1.96291184425354,
+    "question_max_abs_delta": 1.1469405889511108
+  },
+  "layer_probe_positions_executed": [
+    "projector",
+    "layer_1",
+    "final",
+    "Z"
+  ],
+  "checkpoint_sha256": "f93d0a3823ddcc59ab6bbe476067eafe7d5b32835dad69a2a8ed940d17eda075",
+  "code_sha256": "487dd50f522e41a93d1e60a51bd0cb307f80d4c6002150685ea3a1eedb2265cf"
+}
