@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "max_independent_centered_input_error": 0.0,
+  "seeds": {
+    "11": {
+      "normal_rows": 25461,
+      "stress_rows": 28290,
+      "gates": {
+        "natural_mae": true,
+        "rotation_and_breadth_exact": true,
+        "uneven_null_drift": true,
+        "missing_null_drift": true
+      }
+    },
+    "23": {
+      "normal_rows": 25461,
+      "stress_rows": 28290,
+      "gates": {
+        "natural_mae": true,
+        "rotation_and_breadth_exact": true,
+        "uneven_null_drift": true,
+        "missing_null_drift": true
+      }
+    },
+    "37": {
+      "normal_rows": 25461,
+      "stress_rows": 28290,
+      "gates": {
+        "natural_mae": true,
+        "rotation_and_breadth_exact": true,
+        "uneven_null_drift": true,
+        "missing_null_drift": true
+      }
+    }
+  }
+}

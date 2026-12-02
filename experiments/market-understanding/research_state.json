@@ -93,6 +93,11 @@
       "report": "market-qwen-scale-c-01/report.json",
       "preflight": "market-qwen-scale-c-01/preflight/report.json",
       "verification": "market-qwen-scale-c-01/verification.json"
+    },
+    {
+      "task": "market-query-isolation-01",
+      "report": "market-query-isolation-01/report.json",
+      "verification": "market-query-isolation-01/verification.json"
     }
   ],
   "pending": [
@@ -123,8 +128,6 @@
   ],
   "decision": {
     "selectivity_joint_gate": "fail",
-    "next_experiment": "specs/market-query-isolation-01.md",
-    "status": "designed",
     "routing_primary_gate": "pass",
     "routing_seed_gate": {
       "passed": [
@@ -146,6 +149,14 @@
       },
       "arm_d": "parked",
       "reason": "三臂均未通过轮动联合门槛。0.6B LoRA 降低了广度自然误差，同时增大了置换漂移。4B 冻结臂的轮动误差仍高于逐题岭回归。"
+    },
+    "isolation": {
+      "status": "complete",
+      "joint_gate": "pass_all_three_seeds",
+      "frozen_spec_commit": "74c625f",
+      "spec": "specs/market-query-isolation-01.json",
+      "additional_gpu_seconds": 0,
+      "independent_small_head": "not_run_ridge_passed"
     }
   },
   "historical_holdout": "../rankic/forward-confirmation/validation/holdout_access.jsonl",
@@ -169,7 +180,8 @@
       "tests_skipped": 23,
       "historical_replay": "pass",
       "paired_rows": 25461
-    }
+    },
+    "isolation_verify": "market-query-isolation-01/verification.json"
   },
   "routing_source_commit": "df8b5b5",
   "centering_source_commit": "c21165b"

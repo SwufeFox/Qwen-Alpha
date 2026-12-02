@@ -78,7 +78,19 @@ Projector、Qwen 前段和中段层、末位以及最终答案的统一探针入
 
 三个种子都通过离散度的两项主指标。完整观测时，共同偏移下的离散度无关漂移从 0.00636–0.00722 降到低于 `3.5e-10`；缺失观测下仍降低约 73%–77%，但保留了可测漂移。三个种子都因旁路指标未过而未通过联合门槛。结果来自复用开发期和未参与训练的干预。 [种子 11](market-query-centering-01/seed-11/report.json) · [种子 23](market-query-centering-01/seed-23/report.json) · [种子 37](market-query-centering-01/seed-37/report.json)
 
-中心化逐题岭的离散度自然 MAE 为 0.01552，完整观测下的偏移漂移为零，缺失观测下为 0.00204。下一轮优先冻结原始共享读出，以这一逐题岭作为独立离散度分支的候选，再检验能否同时保住广度和轮动的原输出。 [下一轮设计](specs/market-query-isolation-01.md)
+中心化逐题岭的离散度自然 MAE 为 0.01552，完整观测下的偏移漂移为零，缺失观测下为 0.00204。隔离对照接着检验这一逐题岭能否作为独立离散度分支，同时保住广度和轮动的原输出。 [隔离设计](specs/market-query-isolation-01.md)
+
+## 离散度隔离对照已完成
+
+规格在 `74c625f` 冻结。两折均只在各自的 256 个训练日拟合一个中心化逐题岭。自然日和较早窗口置换直接沿用归档的共享预测。新偏移使用训练折定标的 `±0.75` 和 `±1.5` 倍共同收益，按 `[1, 3, 2, 4, 2]` 分配至最近五日。新偏移及其零偏移对照由同一冻结检查点在同一 CPU 环境推断。缺失观测下，偏移施加于十日共同资产，中心化仍按每日可见资产计算。 [冻结规格](specs/market-query-isolation-01.json) · [报告](market-query-isolation-01/report.json) · [独立复算](market-query-isolation-01/verification.json)
+
+| 种子 | 离散度自然 MAE，原读出 → 隔离 | 完整观测漂移，原读出 → 隔离 | 缺失观测漂移，原读出 → 隔离 | 门槛 |
+|---|---:|---:|---:|---|
+| 11 | 0.01557 → 0.01552 | 0.00648 → 0 | 0.00609 → 0.00195 | 通过 |
+| 23 | 0.01608 → 0.01552 | 0.00586 → 0 | 0.00556 → 0.00195 | 通过 |
+| 37 | 0.01567 → 0.01552 | 0.00686 → 0 | 0.00660 → 0.00195 | 通过 |
+
+每个种子核验了 25,461 条自然与置换预测及 28,290 条压力测试记录，轮动和广度共 35,834 个预测字段逐字节一致。缺失观测下，离散度漂移下降 64.9%–70.5%，反事实 MAE 降至 0.01561。三个自然 MAE 配对差值的 95% 区间都跨零，结论限于保住自然精度并降低干预漂移。逐题岭已达到验收门槛，独立小头保持候补。本轮在复用开发期离线完成，新增 GPU 占用为零。
 
 ## C · Qwen 规模和 LoRA
 
@@ -140,6 +152,17 @@ python -B -m qwen_alpha.research_market_centering \
 python -B tools/verify_market_centering.py \
   --results "$study/market-query-centering-01" \
   --parent "$study/market-rotation-rebuild-01" --prices .colab-downloads/price-cache
+```
+
+离散度隔离可在已装 PyTorch 的本地 CPU 环境运行。`verify` 仅需 NumPy、SciPy、价格缓存及归档预测。
+
+```bash
+study=experiments/market-understanding
+prices=.colab-downloads/price-cache
+python -B tools/run_market_query_isolation.py run \
+  --study "$study" --prices "$prices" --output /path/to/new/isolation-results
+python -B tools/run_market_query_isolation.py verify \
+  --study "$study" --prices "$prices" --output /path/to/new/isolation-results
 ```
 
 授权 CUDA 节点上，将 `/path/to/persistent-volume` 替换为已确认的持久卷，同一轮在切换节点时继续使用该目录。按 A、B、C 依次运行，将下列 `spec` 指向相应规格。准备命令只在训练节点下载固定权重，0.6B 的两臂共用缓存；权重、预算账本、训练 checkpoint 和 token 缓存在持久卷。发生中断时用同一命令和状态目录恢复，并保留作业控制端的占用记录。
