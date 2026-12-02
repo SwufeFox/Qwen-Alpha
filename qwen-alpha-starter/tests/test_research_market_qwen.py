@@ -96,6 +96,25 @@ class MarketQwenNeuralProperties(unittest.TestCase):
         self.addCleanup(torch.set_num_threads, previous)
         torch.set_num_threads(2)
 
+    def test_routed_attention_ignores_the_inaccessible_segment(self):
+        tokens = torch.randn(3, 8, 16)
+        altered_full = tokens.clone()
+        altered_full[:, :4] += 3 * torch.randn_like(tokens[:, :4])
+        altered_recent = tokens.clone()
+        altered_recent[:, 4:] += 3 * torch.randn_like(tokens[:, 4:])
+        mask = [[False] * 4 + [True] * 4] + [[True] * 4 + [False] * 4] * 2
+        model = _build_numeric_readout(16, segment_mask=mask).eval()
+        with torch.inference_mode():
+            result = model(tokens)
+            full_changed = model(altered_full)
+            recent_changed = model(altered_recent)
+            reordered = model(tokens, question_order=(2, 0, 1))
+        self.assertTrue(torch.equal(result[:, 1:], full_changed[:, 1:]))
+        self.assertTrue(torch.equal(result[:, 0], recent_changed[:, 0]))
+        self.assertGreater(float((full_changed[:, 0] - result[:, 0]).abs().max()), 1e-5)
+        self.assertGreater(float((recent_changed[:, 1:] - result[:, 1:]).abs().max()), 1e-5)
+        torch.testing.assert_close(reordered, result[:, [2, 0, 1]], rtol=0, atol=1e-6)
+
     def test_token_cache_reopens_with_weights_only_loader(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "tokens.pt"

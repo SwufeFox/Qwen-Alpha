@@ -99,7 +99,11 @@ def verify(results: Path, prices: Path) -> dict:
             medians[key] = float(row["median"])
             max_error = max(max_error, error)
             for arm in report["arms"]:
-                predictions[arm][key] = float(row[arm])
+                enabled = report.get("question_arms", {}).get(row["question"], report["arms"])
+                if arm in enabled:
+                    predictions[arm][key] = float(row[arm])
+                elif row[arm]:
+                    raise ValueError(f"Unexpected unavailable prediction for {arm} at {key}")
     if actual.keys() != expected.keys():
         raise ValueError("Incomplete evaluation coverage")
     tables = {}
@@ -113,6 +117,8 @@ def verify(results: Path, prices: Path) -> dict:
         baseline_losses = np.abs(y - np.array([medians[key] for key in q_rows]))
         tables[q] = {}
         for arm, pred in predictions.items():
+            if q_rows[0] not in pred:
+                continue
             pn = np.array([pred[k] for k in q_rows])
             pp = np.array([[pred[k] for k in rows] for rows in keys])
             natural_mae = float(np.abs(y - pn).mean())

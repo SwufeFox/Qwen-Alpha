@@ -73,7 +73,7 @@ def _predict_ridge(features: np.ndarray, fits: list[dict]) -> np.ndarray:
     return np.column_stack(columns).reshape(*features.shape[:-1], len(fits))
 
 
-def _build_numeric_readout(width: int, heads: int = 4, *, query_features=None):
+def _build_numeric_readout(width: int, heads: int = 4, *, query_features=None, segment_mask=None):
     import torch
     from torch import nn
 
@@ -99,11 +99,27 @@ def _build_numeric_readout(width: int, heads: int = 4, *, query_features=None):
             self.head = nn.Linear(width, 1)
             nn.init.normal_(self.head.weight, std=0.01)
             nn.init.zeros_(self.head.bias)
+            self.register_buffer("segment_mask", None)
+            if segment_mask is not None:
+                mask = torch.as_tensor(segment_mask, dtype=torch.bool)
+                if mask.ndim != 2 or mask.shape[0] != len(QUESTIONS) or mask.shape[1] < 2 or mask.shape[1] % 2 or mask.all(1).any():
+                    raise ValueError("Use one nonempty route per question over two equal token segments")
+                self.segment_mask = mask
+                self.segment_embedding = nn.Parameter(torch.randn(2, width) * width ** -0.5)
 
-        def forward(self, z):
+        def forward(self, z, question_order=None):
             query = self.query if query_features is None else self.query_features @ self.query
+            mask = self.segment_mask
+            if mask is not None:
+                z = z + self.segment_embedding.repeat_interleave(mask.shape[1] // 2, dim=0)
+            if question_order is not None:
+                indices = torch.as_tensor(question_order, device=query.device)
+                query = query[indices]
+                if mask is not None:
+                    mask = mask[indices]
             q = query.unsqueeze(0).expand(len(z), -1, -1)
-            h = q + self.attention(self.norm_q(q), self.norm_z(z), self.norm_z(z), need_weights=False)[0]
+            z = self.norm_z(z)
+            h = q + self.attention(self.norm_q(q), z, z, attn_mask=mask, need_weights=False)[0]
             h = h + self.ffn(h)
             return self.head(self.out_norm(h)).squeeze(-1)
 
@@ -539,7 +555,8 @@ def _contrast_summary(terms, segments, settings, min_blocks, *, include_tracking
     }
 
 
-def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS, *, extra_pairs=()) -> dict:
+def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS, *,
+                         extra_pairs=(), question_arms=None) -> dict:
     """Replay paired natural, permutation, and contrast statistics from prediction rows."""
     price = protocol["price_config"]
     starts = price["split"]["validation_starts"]
@@ -560,6 +577,7 @@ def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS,
     coverage_report = None
     expected_keys = None
     for question in QUESTIONS:
+        enabled = arms if question_arms is None else question_arms[question]
         panels = by_question[question]
         natural = {}
         shuffled = {}
@@ -619,7 +637,7 @@ def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS,
         nat_losses = {}
         perm_terms = {}
         shifts = {}
-        for arm in arms:
+        for arm in enabled:
             pred_nat = np.array([float(natural[k][arm]) for k in keys], dtype=np.float64)
             pred_perm = np.array([[float(shuffled[k][d][arm]) for d in range(draws)] for k in keys], dtype=np.float64)
             if not (np.isfinite(pred_nat).all() and np.isfinite(pred_perm).all()):
@@ -669,7 +687,7 @@ def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS,
             for scale in ("global_rms", "token_rms"):
                 if f"{backbone}_{scale}" in nat_losses and f"{backbone}_native" in nat_losses:
                     pair_specs.append((f"{backbone}_{scale}_vs_native", f"{backbone}_native", f"{backbone}_{scale}"))
-        for arm in arms:
+        for arm in enabled:
             if arm in QWEN_TRAINING_ARMS:
                 if "numeric" in nat_losses:
                     pair_specs.append((f"{arm}_vs_numeric", "numeric", arm))
