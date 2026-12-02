@@ -40,7 +40,14 @@ graph TD
 
 ### Layers
 
-**Epistemic discipline is encoded, not just asserted.** Every report carries `phase` (`validation|forward_confirmation|coverage_only`), `claim_scope` (`exploratory`, `exploratory, reused validation periods`), `status`, `experiment_sha256`, and `expected_runs` vs `completed_runs`. `inconclusive` is downgraded, never upgraded to support. Failed runs are preserved (`experiments/rankic/numeric/remote_failure.txt`), never deleted.
+|Layer|Modules|Deps|
+|---|---|---|
+|Data contracts|`data`, `market`, `rankic_data`|NumPy + stdlib|
+|Modeling|`encoder`, `backbone`, `rankic_models`, `rankic_fit`|torch, transformers|
+|Statistics|`reporting`, `ranking_models`, `ranking_catalog`|NumPy + stdlib; scipy inside functions|
+|Orchestration|`rankic`, `ranking_study`, `ranking_scale`, `ranking_forward`, `residual_study`|hub module; torch/scipy imported inside functions|
+|Research track|17 `research_*.py`: 14 study drivers, 2 feature libraries (`research_qlib`, `research_wq101`), 1 tool (`research_runtime`)|reuse `rankic` helpers; torch/scipy/peft inside functions|
+|Synthetic track|`train`, `controls`, `benchmark`|isolated; no study imports them|
 
 `rankic` is imported by 12 modules; models are imported lazily inside `rankic._run`, so the CLI parses and validates without torch. `research_*` studies freely import each other's private helpers — refactors there ripple.
 
