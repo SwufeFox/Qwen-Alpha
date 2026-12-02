@@ -477,15 +477,22 @@ def _fit_and_predict(model, train_z, train_target: np.ndarray, test_z, *, lr: fl
             sample = train_z[:2, 0].to(device)
             observed = model(sample)
             zero_market = model(torch.zeros_like(sample))
+            market_effect = observed - zero_market
+            if hasattr(model, "diagnostic_features"):
+                features = model.diagnostic_features(sample, (1,))
+                if not all(torch.isfinite(tensor).all() for tensor in features.values()):
+                    raise FloatingPointError("Nonfinite projector or hidden state in the readout preflight")
             details["preflight"] = {
                 "fixed_batch_loss_ratio": losses[-1] / max(losses[0], 1e-12),
-                "market_ablation_max_abs_delta": float((observed - zero_market).abs().max()),
+                "market_ablation_max_abs_delta": float(market_effect.abs().max()),
+                "market_question_interaction_max_abs_delta": float((market_effect - market_effect[:, :1]).abs().max()),
                 "question_max_abs_delta": float((observed - observed[:, :1]).abs().max()),
             }
         repeat = details["preflight"]
         if not (repeat["fixed_batch_loss_ratio"] <= settings.get("preflight_max_loss_ratio", 0.8)
                 and repeat["market_ablation_max_abs_delta"] > 1e-6
-                and repeat["question_max_abs_delta"] > 1e-6):
+                and repeat["question_max_abs_delta"] > 1e-6
+                and repeat["market_question_interaction_max_abs_delta"] > 1e-6):
             raise RuntimeError(f"Market readout failed the preflight: {repeat}")
     save(fit_seconds, prediction=prediction, details=details)
     return prediction, details
@@ -531,7 +538,7 @@ def _contrast_summary(terms, segments, settings, min_blocks, *, include_tracking
     }
 
 
-def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS) -> dict:
+def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS, *, extra_pairs=()) -> dict:
     """Replay paired natural, permutation, and contrast statistics from prediction rows."""
     price = protocol["price_config"]
     starts = price["split"]["validation_starts"]
@@ -674,7 +681,7 @@ def evaluate_market_qwen(rows, protocol: dict, arms: tuple[str, ...] = ALL_ARMS)
             if base in nat_losses and candidate in nat_losses:
                 pair_specs.append((f"{candidate}_vs_{base}", base, candidate))
 
-        for name, base, cand in pair_specs:
+        for name, base, cand in (*pair_specs, *extra_pairs):
             if question == "rotation":
                 left, right = perm_terms[base], perm_terms[cand]
                 payload = (np.column_stack((nat_losses[base] - nat_losses[cand],
@@ -916,13 +923,13 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
         if spec.get("max_eval_dates"):
             eval_dates = eval_dates[:spec["max_eval_dates"]]
         t0 = time.perf_counter()
-        cache_key = {"format": 1, "code_sha256": code_sha, "fold": fold,
+        cache_key = {"format": 2, "code_sha256": code_sha, "fold": fold,
                      "price_manifest_sha256": protocol["price_manifest_sha256"],
                      "normalization": normalization, "weights_sha256": entry["sha256"],
                      "encoder": protocol["encoder"],
                      "minimum_assets": minimum, "patch_index": protocol["intervention"]["patch_index"]}
         # Cache by the encoding backend rather than whether language dependencies are installed.
-        cache_key["device"] = {k: report["environment"][k] for k in ("torch", "numpy")}
+        cache_key["device"] = {k: str(report["environment"][k]) for k in ("torch", "numpy")}
         cache_key["device"].update(device=str(encoder_device),
                                    gpu=report["environment"]["gpu"] if encoder_device.type == "cuda" else None,
                                    cuda=report["environment"]["cuda"] if encoder_device.type == "cuda" else None)
@@ -966,6 +973,9 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
         del encoder
     if device.type == "cuda":
         torch.cuda.empty_cache()
+
+    report["fold_token_cache_keys"] = {fold: entry["token_keys"] for fold, entry in fold_cache.items()}
+    _write_json(output / "report.json", report)
 
     encoded_prompts = None
     if has_qwen:
@@ -1057,7 +1067,12 @@ def run(spec: dict, output: Path, batch: Path, *, cache: Path | None = None,
                 )
                 if arm in QWEN_TRAINING_ARMS:
                     if spec.get("layer_probes") and not spec.get("preflight"):
-                        fit_details["layer_probes"] = _layer_probes(model, cache_entry, training, protocol, check_budget)
+                        probes = state_root / fold / arm / "layer_probes.json"
+                        if probes.is_file():
+                            fit_details["layer_probes"] = _read_json(probes)
+                        else:
+                            fit_details["layer_probes"] = _layer_probes(model, cache_entry, training, protocol, check_budget)
+                            _write_json(probes, fit_details["layer_probes"])
                     with torch.inference_mode():
                         rms_info["final_market_rms"] = float(
                             model.project(cache_entry["train_z"][:, 0].to(device)).float().square().mean(-1).sqrt().mean()

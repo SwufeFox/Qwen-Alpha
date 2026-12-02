@@ -61,8 +61,8 @@ def _prepare(spec, batch):
             raise ValueError("The pinned sharded snapshot is incomplete")
     result["runtime"]["hidden_size"] = config.hidden_size
     AutoTokenizer.from_pretrained(model, revision=revision, local_files_only=True, trust_remote_code=False)
-    result["cache"] = {"model": model, "revision": revision, "snapshot": str(snapshot), "cache_root": str(batch / "cache/huggingface"),
-                       "storage": "session_disk", "files": files}
+    result["cache"] = {"model": model, "revision": revision, "snapshot": str(snapshot), "cache_root": str(snapshot.parents[2]),
+                       "storage": "controller_supplied" if spec.get("persistent_cache") else "session_disk", "files": files}
     return result
 
 

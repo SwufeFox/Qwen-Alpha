@@ -1,5 +1,7 @@
 import importlib.util
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
@@ -20,7 +22,7 @@ HAS_TORCH = importlib.util.find_spec("torch") is not None
 HAS_TRANSFORMERS = importlib.util.find_spec("transformers") is not None
 if HAS_TORCH:
     import torch
-    from qwen_alpha.research_market_qwen import _build_numeric_readout, _fit_and_predict
+    from qwen_alpha.research_market_qwen import _build_numeric_readout, _cached_tokens, _fit_and_predict
 
 
 class MarketQwenMetrics(unittest.TestCase):
@@ -93,6 +95,21 @@ class MarketQwenNeuralProperties(unittest.TestCase):
         previous = torch.get_num_threads()
         self.addCleanup(torch.set_num_threads, previous)
         torch.set_num_threads(2)
+
+    def test_token_cache_reopens_with_weights_only_loader(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "tokens.pt"
+            identity = {"device": {"torch": str(torch.__version__)}, "weights_sha256": "fixture"}
+            tokens = torch.arange(6).reshape(1, 2, 3)
+            _cached_tokens(path, identity, lambda: (tokens,))
+
+            def unexpected_build():
+                self.fail("A matching cache should reuse its stored market tokens")
+
+            actual, = _cached_tokens(path, identity, unexpected_build)
+            torch.testing.assert_close(actual, tokens)
+            with self.assertRaisesRegex(ValueError, "identity mismatch"):
+                _cached_tokens(path, {**identity, "weights_sha256": "other"}, unexpected_build)
 
     def test_numeric_query_block_fits_synthetic_tokens(self):
         torch.manual_seed(11)
