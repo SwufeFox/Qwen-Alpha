@@ -1,0 +1,69 @@
+{
+  "task_id": "market-query-routing-seed-37",
+  "stage": "market_query_routing",
+  "phase": "validation",
+  "device": "cpu",
+  "timeout_seconds": 600,
+  "parent": "market-rotation-rebuild-01",
+  "parent_experiment_sha256": "f1d3e84d2f9b337f0af5fad7dbf035f7be1f7d9f678d6db86916c57fc8b25fbf",
+  "questions": [
+    "rotation",
+    "breadth",
+    "dispersion"
+  ],
+  "arms": [
+    "free",
+    "routed",
+    "wrong_route",
+    "ridge_full",
+    "ridge_recent",
+    "analytic_full",
+    "analytic_recent"
+  ],
+  "train_date_split": "pretraining_dates",
+  "training_draws": 8,
+  "training_seed": 1730,
+  "training": {
+    "seed": 37,
+    "updates": 128,
+    "batch_days": 8,
+    "microbatch_panels": 8,
+    "inference_batch_panels": 64,
+    "numeric_heads": 4,
+    "numeric_learning_rate": 0.002,
+    "warmup_steps": 16,
+    "min_lr_ratio": 0.1,
+    "weight_decay": 0.05,
+    "huber_delta": 1.0,
+    "grad_clip": 1.0
+  },
+  "cpu_threads": 2,
+  "selectivity_gates": {
+    "max_shift_ratio": 0.75,
+    "max_natural_mae_ratio": 1.05,
+    "min_rotation_slope_ratio": 0.95
+  },
+  "routes": {
+    "free": [
+      "both",
+      "both",
+      "both"
+    ],
+    "routed": [
+      "full",
+      "recent",
+      "recent"
+    ],
+    "wrong_route": [
+      "recent",
+      "recent",
+      "recent"
+    ]
+  },
+  "total_shift_scale": "median_absolute_natural_five_day_return_across_eligible_asset_days",
+  "shift_directions": [
+    -1,
+    1
+  ],
+  "shift_null_tolerance": 1e-12
+}
