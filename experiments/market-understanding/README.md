@@ -4,7 +4,7 @@
 
 本轮从远端 `main` 的 `99c93fe0ffce5223581d0803e9931146db119327` 开始。初始工作区干净，研究分支为 `research/market-understanding-01`。历史 Future RankIC 的门槛、负面结果与已开启的 holdout 文件保留在原目录。本轮市场面板用同一 Coin Metrics 快照、32 个资产和两个开发折，价格范围截止到 2025-08-01 当日之前。沿用历史窗口和日期安排，折边界未新增 purge。所有真实市场指标都属于复用开发期的探索性结果。 [历史研究状态](../rankic/research/research_state.json) · [历史复算入口](../../tools/verify_research_results.py)
 
-启动时 Cloud 节点只有 5 个可见 AMD EPYC 9V74 vCPU、17 GiB 可见 RAM 和约 30 GiB 可用工作区。容器配额为 4 vCPU 和 16 GiB RAM。未检出 CUDA 设备、Hugging Face 权重缓存、Coin Metrics 缓存或旧父权重。工作区未发现研究任务在运行。旧 Colab 记录的任务已释放。补装 PyTorch 2.7.1+cpu、Transformers 4.51.3、PEFT 0.15.2 后，用 Python 3.12.14 运行 CPU 实验。已恢复 32 资产的价格缓存并校验原清单。工作区是容器文件系统，跨环境交付由 Git 跟踪的小权重和导出的仓库包完成。新增 GPU 计费为 0 秒，当前上限为 21,600 秒，历史计费单列为 3,418 秒。 [本轮状态](research_state.json)
+启动时 Cloud 节点只有 5 个可见 AMD EPYC 9V74 vCPU、17 GiB 可见 RAM 和约 30 GiB 可用工作区。容器配额为 4 vCPU 和 16 GiB RAM。未检出 CUDA 设备、Hugging Face 权重缓存、Coin Metrics 缓存或旧父权重。工作区未发现研究任务在运行。旧 Colab 记录的任务已释放。补装 PyTorch 2.7.1+cpu、Transformers 4.51.3、PEFT 0.15.2 后，用 Python 3.12.14 运行 CPU 实验。已恢复 32 资产的价格缓存并校验原清单。工作区是容器文件系统，跨环境交付由 Git 跟踪的小权重和导出的仓库包完成。随后在 Colab T4 完成规模对照。三次实例分配共计 5,229 秒，低于本轮 21,600 秒上限，项目累计占用 8,647 秒。 [本轮状态](research_state.json)
 
 历史 `market-rotation-02`、`market-rotation-probe-01`、`market-multireadout-01` 和 CPU `market-qwen-pilot-01` 均有完整报告。Pilot 两折各每臂 16 次更新，共 24 个自然面板。历史完整读出 `market-qwen-readout-01` 只有规格。旧父权重清单明确指向会话磁盘。本轮以新标识 `market-rotation-rebuild-01` 按原网络、超参数和价格重训，两个折各 768 次更新，实际权重 SHA-256 均有变化。两份新权重与清单存入分支。 [新父规格](specs/market-rotation-rebuild-01.json) · [新父报告](market-rotation-rebuild-01/report.json) · [权重清单](market-rotation-rebuild-01/checkpoint_manifest.json)
 
@@ -42,7 +42,7 @@
 
 **三题均能从当前 `Z` 读出有用信号。** 逐题岭的轮动误差和置换响应优于随机编码器。共享读出擅长广度，相对逐题岭的自然 MAE 降低约 27%，同时增大无关漂移。预训练父编码器基于岭的广度和离散度点估计反而弱于随机编码器，历史归档中的离散度结论也未复现到这一新权重。词袋与 task-ID 在轮动和离散度上的自然误差接近，词袋的广度误差增加 0.01225。两种共享读出使用相同优化步数、配对样本和结构，词袋查询嵌入的参数数目与初始化不同。结果限于此次固定提示和单种子。
 
-Projector、Qwen 前段和中段层、末位以及最终答案的统一探针入口已经实现。现有 CPU 实验测到了 `Z` 和数值最终答案。极小随机 Qwen3 的层位、梯度与缓存测试已运行，实际预训练模型上的可读性变化仍待测。岭探针的成功只支持给定探针下存在可读信号。 [冻结规格](specs/market-readout-diagnostics-01.json) · [报告](market-readout-diagnostics-01/report.json) · [逐行独立复核](market-readout-diagnostics-01/verification.json)
+Projector、Qwen 前段和中段层、末位以及最终答案的统一探针入口已经实现。CPU 实验测到了 `Z` 和数值最终答案，预训练模型的层间探针见 C 节。极小随机 Qwen3 的层位、梯度与缓存测试已运行。岭探针的成功只支持给定探针下存在可读信号。 [冻结规格](specs/market-readout-diagnostics-01.json) · [报告](market-readout-diagnostics-01/report.json) · [逐行独立复核](market-readout-diagnostics-01/verification.json)
 
 ## 立即执行的选择性对照
 
@@ -82,14 +82,19 @@ Projector、Qwen 前段和中段层、末位以及最终答案的统一探针入
 
 ## C · Qwen 规模和 LoRA
 
-| 臂 | 主干 | 接口及适配 | 状态 |
-|---|---|---|---|
-| A | 0.6B | 冻结主干 | `not_run` |
-| B | 0.6B | rank-4 LoRA | `not_run` |
-| C | 4B | 冻结主干 | `not_run` |
-| D | 4B | rank-4 LoRA | `not_run`，待 A、B、C 与预算复核 |
+A、B、C 在 Colab T4 通过预检，各完成两折、每折 128 次更新及层间探针。三臂使用固定 revision、FP16 主干、相同市场 tokens 和提示。独立复算每臂核对 25,461 行，覆盖 943 个自然日、7,544 个置换面板，标签最大绝对偏差为 `1.11e-16`。配对比较沿用两段开发期和日期块 bootstrap。 [A 复算](market-qwen-scale-a-01/verification.json) · [B 复算](market-qwen-scale-b-01/verification.json) · [C 复算](market-qwen-scale-c-01/verification.json) · [配对比较](scale-comparison.json)
 
-两个模型 revision 已固定。配置文件的隐藏宽度分别为 1,024 和 2,560，层数为 28 和 36。正式规格使用相同 FP16 骨干精度、无量化、相同训练面板和三条提示。Qwen 读出使用单一共享标量头。第一步记录 projector、读出头和 LoRA 梯度及实际参数变化。预检还记录峰值显存、单步时长、固定小批损失、去掉市场输入的变化，以及市场变化与问题的交互。正式运行每臂须先通过自己的预检并符合预算。GPU 入口已通过规格加载并在无 CUDA 的节点安全停止。 [A](specs/market-qwen-scale-a-01.json) · [B](specs/market-qwen-scale-b-01.json) · [C](specs/market-qwen-scale-c-01.json) · [D](specs/market-qwen-scale-d-01.json)
+| 臂 | 轮动自然 MAE | 广度自然 MAE | 离散度自然 MAE | 轮动置换斜率 | 广度无关漂移 | 离散度无关漂移 |
+|---|---:|---:|---:|---:|---:|---:|
+| A · 0.6B 冻结 | 0.20512 | 0.30373 | 0.01919 | 0.05751 | 0.09088 | 0.00625 |
+| B · 0.6B rank-4 LoRA | 0.20677 | 0.27621 | 0.01987 | 0.06570 | 0.10970 | 0.00734 |
+| C · 4B 冻结 | 0.19709 | 0.29244 | 0.01969 | 0.07826 | 0.06602 | 0.00472 |
+
+相对 A，C 的轮动自然 MAE 降低 0.00803，配对 95% 区间为 [0.00348, 0.01262]。C 的轮动置换 MAE 在 2023 折低于零预测，在 2024 折高于零预测，三臂均未通过轮动联合门槛。数值逐题岭的轮动自然 MAE 为 0.13534，置换斜率为 0.4974。B 相对 A 将广度自然 MAE 降低 0.02752，配对 95% 区间为 [0.02049, 0.03508]，同时无关漂移增加 0.01883。C 的广度和离散度无关漂移在三臂中最低。 [数值对照](market-readout-diagnostics-01/report.json) · [配对比较](scale-comparison.json)
+
+三臂的最终层岭探针在两折、三题上的自然 MAE 均高于输入 `Z`。例如 C 的 2023 折轮动从 `Z` 的 0.12836 升至最终层的 0.15136。基于轮动门槛和 LoRA 的广度精度与漂移取舍，D（4B rank-4 LoRA）继续搁置。 [A 报告](market-qwen-scale-a-01/report.json) · [B 报告](market-qwen-scale-b-01/report.json) · [C 报告](market-qwen-scale-c-01/report.json) · [D 规格](specs/market-qwen-scale-d-01.json)
+
+前两次 4B 正式尝试因分配中断而终止，账本按最后确认释放时间保守结算。第三次分配通过同一实例重连取回完整产物。重连前的旧控制器累计回传了约 513 MB 的中间压缩包，重连后回传的正式结果包为 2.97 MB。三次实例墙钟占用合计 5,229 秒，任务账本合计 4,476 秒，分别反映实例占用与任务耗时。最终预测以 gzip 归档，已校验的可训练权重保存在本地原始 ZIP 中，来源随每臂记录。 [分配回执](scale-colab-receipts.json) · [任务账本](gpu_budget.json)
 
 ## 恢复与复算
 
@@ -151,3 +156,11 @@ python -B tools/compare_market_qwen_scale.py \
 ```
 
 正式对比要求各臂预处理、固定 tokens 键、折、日期、置换、标签与问题逐项匹配。每个 GPU 占用段先在外部账本预留秒数，结束后核对实际耗时。如果平台已有更低预算，可通过 `--project-seconds` 设定该上限。跨环境挂载的测试取决于目标节点提供的卷。
+
+仓库中的压缩预测可在本地直接复算三臂对比。后续使用 Colab 控制器时，模型权重由远端获取，默认只回传各阶段结果包。`--sync-checkpoints` 可在需要跨实例恢复时显式启用折级检查点回传。
+
+```bash
+study=experiments/market-understanding
+python -B tools/compare_market_qwen_scale.py \
+  --results "$study" --output /path/to/new/scale-comparison.json --arms a b c
+```

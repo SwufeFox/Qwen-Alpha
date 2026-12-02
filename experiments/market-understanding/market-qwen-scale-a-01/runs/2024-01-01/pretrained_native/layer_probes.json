@@ -1,0 +1,87 @@
+{
+  "projector": {
+    "rotation": {
+      "natural_mae": 0.15760559061303764,
+      "permutation_mae": 0.12663178380998621,
+      "prediction_abs_change": 0.12738929087267528
+    },
+    "breadth": {
+      "natural_mae": 0.10317155492094537,
+      "permutation_mae": 0.0954827179821824,
+      "prediction_abs_change": 0.07397988445750703
+    },
+    "dispersion": {
+      "natural_mae": 0.01778085986872946,
+      "permutation_mae": 0.01619455478460328,
+      "prediction_abs_change": 0.009003269356195963
+    }
+  },
+  "layer_1": {
+    "rotation": {
+      "natural_mae": 0.17275460607166337,
+      "permutation_mae": 0.13462112974351198,
+      "prediction_abs_change": 0.11078718669580377
+    },
+    "breadth": {
+      "natural_mae": 0.1322761596200887,
+      "permutation_mae": 0.11931079984888433,
+      "prediction_abs_change": 0.09774021077234549
+    },
+    "dispersion": {
+      "natural_mae": 0.01848983723655288,
+      "permutation_mae": 0.017551381271148307,
+      "prediction_abs_change": 0.010030259465742564
+    }
+  },
+  "layer_14": {
+    "rotation": {
+      "natural_mae": 0.20351195949565487,
+      "permutation_mae": 0.14944400903347613,
+      "prediction_abs_change": 0.08016562166667435
+    },
+    "breadth": {
+      "natural_mae": 0.30154504826258727,
+      "permutation_mae": 0.2908922337367042,
+      "prediction_abs_change": 0.11188002381099088
+    },
+    "dispersion": {
+      "natural_mae": 0.022298260170210377,
+      "permutation_mae": 0.022194554764265906,
+      "prediction_abs_change": 0.007538758561304777
+    }
+  },
+  "final": {
+    "rotation": {
+      "natural_mae": 0.1987808547780188,
+      "permutation_mae": 0.15023410837595533,
+      "prediction_abs_change": 0.09340226933965498
+    },
+    "breadth": {
+      "natural_mae": 0.2654771601507588,
+      "permutation_mae": 0.24706297433755414,
+      "prediction_abs_change": 0.14732592740397676
+    },
+    "dispersion": {
+      "natural_mae": 0.02269557537333902,
+      "permutation_mae": 0.02209005707140644,
+      "prediction_abs_change": 0.010042853678720804
+    }
+  },
+  "Z": {
+    "rotation": {
+      "natural_mae": 0.13974606412381887,
+      "permutation_mae": 0.12651476543448156,
+      "prediction_abs_change": 0.1385070776830286
+    },
+    "breadth": {
+      "natural_mae": 0.0929403561056359,
+      "permutation_mae": 0.08800968605782795,
+      "prediction_abs_change": 0.04748192293941296
+    },
+    "dispersion": {
+      "natural_mae": 0.018564082363313965,
+      "permutation_mae": 0.015474720001796569,
+      "prediction_abs_change": 0.008352148594123148
+    }
+  }
+}

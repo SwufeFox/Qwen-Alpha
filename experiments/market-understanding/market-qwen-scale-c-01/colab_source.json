@@ -1,0 +1,9 @@
+{
+  "batch": "market-scale-c-t4-03",
+  "package": "c-formal.zip",
+  "sha256": "ef8273c37758d69ea6819d0e414757a423ae440a87e002abc0ae3275c7944750",
+  "verified_trainable_checkpoints_in_local_zip": [
+    "results/market-qwen-scale-c-01/runs/2023-01-01/pretrained_native/trainable.pt",
+    "results/market-qwen-scale-c-01/runs/2024-01-01/pretrained_native/trainable.pt"
+  ]
+}

@@ -26,10 +26,13 @@
     "prior_project_charged_seconds": 3418,
     "prior_project_limit_seconds": 28800,
     "new_limit_seconds": 21600,
-    "new_charged_seconds": 0,
-    "new_remaining_seconds": 21600,
+    "new_charged_seconds": 5229,
+    "new_remaining_seconds": 16371,
     "active_gpu_workers": 0,
-    "future_ledger": "<durable-root>/qwen-alpha-market-understanding/gpu_budget.json"
+    "future_ledger": "<durable-root>/qwen-alpha-market-understanding/gpu_budget.json",
+    "task_lease_seconds": 4476,
+    "controller_receipts": "scale-colab-receipts.json",
+    "task_ledger": "gpu_budget.json"
   },
   "market_data_scope": {
     "phase": "validation",
@@ -72,28 +75,31 @@
     {
       "task": "market-query-centering-01",
       "report": "market-query-centering-01/report.json"
+    },
+    {
+      "task": "market-qwen-scale-a-01",
+      "report": "market-qwen-scale-a-01/report.json",
+      "preflight": "market-qwen-scale-a-01/preflight/report.json",
+      "verification": "market-qwen-scale-a-01/verification.json"
+    },
+    {
+      "task": "market-qwen-scale-b-01",
+      "report": "market-qwen-scale-b-01/report.json",
+      "preflight": "market-qwen-scale-b-01/preflight/report.json",
+      "verification": "market-qwen-scale-b-01/verification.json"
+    },
+    {
+      "task": "market-qwen-scale-c-01",
+      "report": "market-qwen-scale-c-01/report.json",
+      "preflight": "market-qwen-scale-c-01/preflight/report.json",
+      "verification": "market-qwen-scale-c-01/verification.json"
     }
   ],
   "pending": [
     {
-      "task": "market-qwen-scale-a-01",
-      "status": "not_run",
-      "blocking_reason": "no_cuda_device"
-    },
-    {
-      "task": "market-qwen-scale-b-01",
-      "status": "not_run",
-      "blocking_reason": "no_cuda_device"
-    },
-    {
-      "task": "market-qwen-scale-c-01",
-      "status": "not_run",
-      "blocking_reason": "no_cuda_device"
-    },
-    {
       "task": "market-qwen-scale-d-01",
       "status": "not_run",
-      "blocking_reason": "pending_abc_and_budget"
+      "blocking_reason": "parked_after_abc_evidence_review"
     }
   ],
   "parent_source_commit": "06ab8c3",
@@ -130,7 +136,17 @@
       ]
     },
     "centering_dispersion_gate": "pass_all_three_seeds",
-    "centering_joint_gate": "fail_all_three_seeds"
+    "centering_joint_gate": "fail_all_three_seeds",
+    "scale": {
+      "comparison": "scale-comparison.json",
+      "rotation_joint_gate": {
+        "a": "fail",
+        "b": "fail",
+        "c": "fail"
+      },
+      "arm_d": "parked",
+      "reason": "三臂均未通过轮动联合门槛。0.6B LoRA 降低了广度自然误差，同时增大了置换漂移。4B 冻结臂的轮动误差仍高于逐题岭回归。"
+    }
   },
   "historical_holdout": "../rankic/forward-confirmation/validation/holdout_access.jsonl",
   "query_control_and_resume_source_commit": "2558f5e",
@@ -145,7 +161,15 @@
     "routing_verify": "market-query-routing-01/verification.json",
     "routing_seed_verify": "market-query-routing-01/seed-replay/report.json",
     "routing_cache_and_completed_fit_replay": "byte_identical_both_prediction_files",
-    "centering_verify": "market-query-centering-01/verification.json"
+    "centering_verify": "market-query-centering-01/verification.json",
+    "local_scale_replay": {
+      "status": "pass",
+      "tests_discovered": 87,
+      "tests_passed": 64,
+      "tests_skipped": 23,
+      "historical_replay": "pass",
+      "paired_rows": 25461
+    }
   },
   "routing_source_commit": "df8b5b5",
   "centering_source_commit": "c21165b"

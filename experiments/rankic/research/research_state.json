@@ -4,7 +4,7 @@
   "starting_head": "fdd8c8f40c8542092af50bf25b6cf3fa27904d7f",
   "starting_tree": "clean",
   "phase": "market_qwen_readout_specified",
-  "budget": {"gpu_total_limit_seconds": 28800, "diagnostic_limit_seconds": 3600, "charged_seconds": 3418, "charged_diagnostic_seconds": 3418, "counting": "按每次分配至释放的墙钟秒数向上取整。诊断账本保守计入同一分配落在诊断时限内的时间。", "receipt_directory": ".colab-downloads/research-runtime"},
+  "budget": {"gpu_total_limit_seconds": 28800, "diagnostic_limit_seconds": 3600, "charged_seconds": 8647, "charged_diagnostic_seconds": 3600, "market_scale_charged_seconds": 5229, "market_scale_receipts": "../../market-understanding/scale-colab-receipts.json", "counting": "按每次分配至释放的墙钟秒数向上取整。诊断账本保守计入同一分配落在诊断时限内的时间。", "receipt_directory": ".colab-downloads/research-runtime"},
   "remote": {"platform": "Colab", "accelerator": "NONE", "session": "qwen-research-687de31aef", "batch": "market-rotation-cpu-03", "status": "released", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0, "assigned": 1796133383.3523204, "released": 1796133933.944691, "controller_exit_code": 0, "persistent_storage": null, "source_bundle_sha256": "328eb2598f718960a36aae19e00e2c98a43b654961e4fd2f025a3373821ad141"},
   "previous_batches": [
     {"platform": "Colab", "accelerator": "NONE", "session": "qwen-research-efd01086ff", "batch": "market-rotation-control-cpu-01", "status": "released", "release_confirmed": true, "remaining_assignments": 0, "charged_seconds": 0, "assigned": 1796121415.2590835, "released": 1796121664.324871, "controller_exit_code": 0, "persistent_storage": null, "source_bundle_sha256": "973ee615c406d083591520d8fe12f464ea86be496a5f2189ef32f61cdec4ff2a"},

@@ -1,0 +1,9 @@
+{
+  "batch": "market-scale-abc-t4-01",
+  "package": "b-preflight.zip",
+  "sha256": "28f03dd66d74f68ed3c808c46a71bf3584fed5a9a03bad9fb22111b807640936",
+  "verified_trainable_checkpoints_in_local_zip": [
+    "results/market-qwen-scale-b-01-preflight/runs/2023-01-01/pretrained_lora/trainable.pt",
+    "results/market-qwen-scale-b-01-preflight/runs/2024-01-01/pretrained_lora/trainable.pt"
+  ]
+}

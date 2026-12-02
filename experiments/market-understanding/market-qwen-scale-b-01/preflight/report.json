@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "task_id": "market-qwen-scale-b-01-preflight",
+  "stage": "market_qwen_readout",
+  "phase": "validation",
+  "claim_scope": "exploratory, reused validation periods",
+  "status": "preflight_complete",
+  "config": {
+    "task_id": "market-qwen-scale-b-01-preflight",
+    "stage": "market_qwen_readout",
+    "phase": "validation",
+    "device": "cuda",
+    "timeout_seconds": 4500,
+    "parent": "market-rotation-rebuild-01",
+    "parent_experiment_sha256": "f1d3e84d2f9b337f0af5fad7dbf035f7be1f7d9f678d6db86916c57fc8b25fbf",
+    "model": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "questions": [
+      "rotation",
+      "breadth",
+      "dispersion"
+    ],
+    "prompts": [
+      "Describe the persistence of asset ranks between the last two five-day periods.",
+      "What fraction of assets gained over the most recent five days?",
+      "What is the dispersion of asset returns over the most recent five days?"
+    ],
+    "arms": [
+      "pretrained_lora"
+    ],
+    "train_date_split": "pretraining_dates",
+    "training_draws": 8,
+    "training_seed": 1730,
+    "training": {
+      "seed": 11,
+      "updates": 16,
+      "batch_days": 2,
+      "microbatch_panels": 2,
+      "inference_batch_panels": 8,
+      "projector_hidden": 128,
+      "numeric_heads": 4,
+      "numeric_learning_rate": 0.002,
+      "qwen_learning_rate": 0.0003,
+      "warmup_steps": 2,
+      "min_lr_ratio": 0.1,
+      "weight_decay": 0.05,
+      "huber_delta": 1.0,
+      "grad_clip": 1.0,
+      "checkpoint_every": 8,
+      "preflight_max_loss_ratio": 0.8
+    },
+    "cpu_threads": 2,
+    "encoder_device": "cpu",
+    "requires_durable_lease": true,
+    "backbone_precision": "float16",
+    "layer_probes": false,
+    "preflight_updates": 16,
+    "preflight_max_eval_dates": 2,
+    "parked_until_abc": false,
+    "lora": {
+      "rank": 4,
+      "alpha": 8,
+      "dropout": 0.05,
+      "targets": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "lora_scale": "native",
+    "preflight": true,
+    "max_eval_dates": 2
+  },
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3",
+    "cuda": "13.0",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "backbone_dtype": "torch.float16",
+    "quantization": null,
+    "peft": "0.15.2"
+  },
+  "parent": "market-rotation-rebuild-01",
+  "parent_experiment_sha256": "f1d3e84d2f9b337f0af5fad7dbf035f7be1f7d9f678d6db86916c57fc8b25fbf",
+  "coverage_sha256": "53743f4c5831a48e3cb613baed66c20a01450df14aea6cfb93e0490c08a9b942",
+  "price_manifest_sha256": "a2edaca4c4c10379d08ac8aed1502b078094f929116a1e627bf94950fe65ed1a",
+  "arms": [
+    "pretrained_lora"
+  ],
+  "expected_runs": [
+    "2023-01-01/pretrained_lora",
+    "2024-01-01/pretrained_lora"
+  ],
+  "completed_runs": [
+    "2023-01-01/pretrained_lora",
+    "2024-01-01/pretrained_lora"
+  ],
+  "runs": {
+    "2023-01-01/pretrained_lora": {
+      "learning_rate": 0.0003,
+      "updates": 16,
+      "trainable_parameters": 712833,
+      "first_step_grad_norms": {
+        "total": 25.405598916385195,
+        "projector": 20.13297014985183,
+        "head": 15.344546842181137,
+        "lora": 2.1434480189805214,
+        "projector_update": 0.07039825234096497,
+        "lora_update": 0.6476171266631354,
+        "frozen_unchanged": true
+      },
+      "first_step_seconds": 2.6300250919999826,
+      "trainable_parameter_names": [
+        "backbone.base_model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.0.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.1.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.1.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.1.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.1.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.2.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.2.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.2.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.2.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.3.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.3.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.3.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.3.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.4.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.4.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.4.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.4.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.5.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.5.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.5.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.5.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.6.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.6.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.6.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.6.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.7.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.7.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.7.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.7.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.8.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.8.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.8.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.8.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.9.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.9.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.9.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.9.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.10.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.10.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.10.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.10.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.11.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.11.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.11.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.11.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.12.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.12.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.12.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.12.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.13.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.13.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.13.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.13.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.14.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.14.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.14.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.14.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.15.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.15.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.15.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.15.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.16.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.16.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.16.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.16.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.17.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.17.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.17.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.17.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.18.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.18.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.18.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.18.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.19.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.19.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.19.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.19.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.20.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.20.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.20.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.20.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.21.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.21.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.21.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.21.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.22.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.22.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.22.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.22.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.23.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.23.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.23.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.23.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.24.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.24.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.24.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.24.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.25.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.25.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.25.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.26.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.26.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.26.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.26.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.27.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.27.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.27.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.27.self_attn.v_proj.lora_B.default.weight",
+        "projector.0.weight",
+        "projector.0.bias",
+        "projector.2.weight",
+        "projector.2.bias",
+        "out_norm.weight",
+        "out_norm.bias",
+        "head.weight",
+        "head.bias"
+      ],
+      "initial_loss": 0.4215865433216095,
+      "final_loss": 0.006385979242622852,
+      "mean_last_16_loss": 0.11148800051159924,
+      "sampled_losses": [
+        {
+          "step": 1,
+          "loss": 0.4215865433216095
+        },
+        {
+          "step": 2,
+          "loss": 0.2827623412013054
+        },
+        {
+          "step": 3,
+          "loss": 0.1732820924371481
+        },
+        {
+          "step": 4,
+          "loss": 0.14673949591815472
+        },
+        {
+          "step": 5,
+          "loss": 0.1349576022475958
+        },
+        {
+          "step": 6,
+          "loss": 0.1536218822002411
+        },
+        {
+          "step": 7,
+          "loss": 0.1217556893825531
+        },
+        {
+          "step": 8,
+          "loss": 0.09722473472356796
+        },
+        {
+          "step": 9,
+          "loss": 0.0736451386474073
+        },
+        {
+          "step": 10,
+          "loss": 0.05755545012652874
+        },
+        {
+          "step": 11,
+          "loss": 0.04122108593583107
+        },
+        {
+          "step": 12,
+          "loss": 0.029170048772357404
+        },
+        {
+          "step": 13,
+          "loss": 0.021245048963464797
+        },
+        {
+          "step": 14,
+          "loss": 0.013467686309013516
+        },
+        {
+          "step": 15,
+          "loss": 0.009187188756186515
+        },
+        {
+          "step": 16,
+          "loss": 0.006385979242622852
+        }
+      ],
+      "fit_seconds": 7.804536441999971,
+      "evaluation_seconds": 0.3469622250000839,
+      "target_mean": [
+        -0.013201761105892574,
+        0.4332275390625,
+        0.061684171144041205
+      ],
+      "target_std": [
+        0.1981177321488001,
+        0.35391042593203853,
+        0.02203389828919908
+      ],
+      "peak_allocated_mib": 1665.314453125,
+      "peak_reserved_mib": 1706.0,
+      "preflight": {
+        "fixed_batch_loss_ratio": 0.015147493068229349,
+        "market_ablation_max_abs_delta": 0.4938984215259552,
+        "market_question_interaction_max_abs_delta": 0.35573408007621765,
+        "question_max_abs_delta": 0.1501685380935669
+      },
+      "initial_market_rms": 0.26029178500175476,
+      "text_rms": 0.02685195580124855,
+      "fixed_multiplier": 1.0,
+      "final_market_rms": 0.2606537938117981,
+      "checkpoint": "runs/2023-01-01/pretrained_lora/trainable.pt"
+    },
+    "2024-01-01/pretrained_lora": {
+      "learning_rate": 0.0003,
+      "updates": 16,
+      "trainable_parameters": 712833,
+      "first_step_grad_norms": {
+        "total": 9.738188090005039,
+        "projector": 8.679226901711742,
+        "head": 4.246553201501891,
+        "lora": 1.2112574004328054,
+        "projector_update": 0.07039974303916097,
+        "lora_update": 0.6482077118353118,
+        "frozen_unchanged": true
+      },
+      "first_step_seconds": 0.505149609,
+      "trainable_parameter_names": [
+        "backbone.base_model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.0.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.1.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.1.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.1.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.1.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.2.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.2.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.2.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.2.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.3.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.3.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.3.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.3.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.4.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.4.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.4.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.4.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.5.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.5.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.5.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.5.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.6.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.6.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.6.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.6.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.7.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.7.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.7.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.7.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.8.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.8.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.8.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.8.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.9.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.9.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.9.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.9.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.10.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.10.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.10.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.10.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.11.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.11.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.11.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.11.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.12.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.12.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.12.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.12.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.13.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.13.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.13.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.13.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.14.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.14.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.14.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.14.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.15.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.15.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.15.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.15.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.16.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.16.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.16.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.16.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.17.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.17.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.17.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.17.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.18.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.18.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.18.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.18.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.19.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.19.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.19.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.19.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.20.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.20.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.20.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.20.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.21.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.21.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.21.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.21.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.22.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.22.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.22.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.22.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.23.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.23.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.23.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.23.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.24.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.24.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.24.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.24.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.25.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.25.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.25.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.26.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.26.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.26.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.26.self_attn.v_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.27.self_attn.q_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.27.self_attn.q_proj.lora_B.default.weight",
+        "backbone.base_model.model.layers.27.self_attn.v_proj.lora_A.default.weight",
+        "backbone.base_model.model.layers.27.self_attn.v_proj.lora_B.default.weight",
+        "projector.0.weight",
+        "projector.0.bias",
+        "projector.2.weight",
+        "projector.2.bias",
+        "out_norm.weight",
+        "out_norm.bias",
+        "head.weight",
+        "head.bias"
+      ],
+      "initial_loss": 0.4949851781129837,
+      "final_loss": 0.0012220093631185591,
+      "mean_last_16_loss": 0.13348350322121405,
+      "sampled_losses": [
+        {
+          "step": 1,
+          "loss": 0.4949851781129837
+        },
+        {
+          "step": 2,
+          "loss": 0.4098721444606781
+        },
+        {
+          "step": 3,
+          "loss": 0.35185733437538147
+        },
+        {
+          "step": 4,
+          "loss": 0.293194904923439
+        },
+        {
+          "step": 5,
+          "loss": 0.22201567143201828
+        },
+        {
+          "step": 6,
+          "loss": 0.15424471348524094
+        },
+        {
+          "step": 7,
+          "loss": 0.1054108515381813
+        },
+        {
+          "step": 8,
+          "loss": 0.05671935062855482
+        },
+        {
+          "step": 9,
+          "loss": 0.02385424030944705
+        },
+        {
+          "step": 10,
+          "loss": 0.007409531157463789
+        },
+        {
+          "step": 11,
+          "loss": 0.0041807061061263084
+        },
+        {
+          "step": 12,
+          "loss": 0.004827545722946525
+        },
+        {
+          "step": 13,
+          "loss": 0.0029540499090217054
+        },
+        {
+          "step": 14,
+          "loss": 0.0013655161601491272
+        },
+        {
+          "step": 15,
+          "loss": 0.0016223038546741009
+        },
+        {
+          "step": 16,
+          "loss": 0.0012220093631185591
+        }
+      ],
+      "fit_seconds": 6.050603027999955,
+      "evaluation_seconds": 0.3452515210000229,
+      "target_mean": [
+        -0.022366252462884886,
+        0.484619140625,
+        0.05088176149950584
+      ],
+      "target_std": [
+        0.19903929132663703,
+        0.3353122837033956,
+        0.026453241041205413
+      ],
+      "peak_allocated_mib": 1666.322265625,
+      "peak_reserved_mib": 2380.0,
+      "preflight": {
+        "fixed_batch_loss_ratio": 0.0024687797072574713,
+        "market_ablation_max_abs_delta": 0.5148753523826599,
+        "market_question_interaction_max_abs_delta": 0.6358936429023743,
+        "question_max_abs_delta": 0.3234119415283203
+      },
+      "initial_market_rms": 0.2672218680381775,
+      "text_rms": 0.02685195580124855,
+      "fixed_multiplier": 1.0,
+      "final_market_rms": 0.2687525749206543,
+      "checkpoint": "runs/2024-01-01/pretrained_lora/trainable.pt"
+    }
+  },
+  "experiment_sha256": "a503ef6db169bbb1ffc9fc98e9caf756b3aa702d6d2f2c021f7d80a9ab18f3ab",
+  "fold_token_cache_keys": {
+    "2023-01-01": {
+      "train": "936ab4bc70895857fb5c5d374b233830b81643c7e05b2b9fa210fab971d1a495",
+      "test": "fa0e8f28112df037863da28741284e61245a2336ad25fba5f3496bd7cfecc3b2"
+    },
+    "2024-01-01": {
+      "train": "926e4eb8a36fbfca342d8b4ede9a2e045de17e5a5f94dbfdb9096a9ed5845e34",
+      "test": "bbcdbcfd4b772e31eb42974628a2d97ed6ff8de5fd99a20da65106fbf222e9e1"
+    }
+  },
+  "coverage": {
+    "evaluation_coverage": {
+      "2023-01-01": 0.005479452054794521,
+      "2024-01-01": 0.0034602076124567475
+    },
+    "equivalent_blocks": 0,
+    "fixed_dates": 4,
+    "n_natural_dates": 4,
+    "n_permutation_panels": 32
+  },
+  "metrics": {
+    "rotation": {
+      "pretrained_lora": {
+        "natural_vs_median": {
+          "pooled": {
+            "baseline_mae": 0.1378299120234604,
+            "model_mae": 0.18865249881166846,
+            "absolute_improvement": -0.05082258678820806,
+            "relative_improvement": -0.36873408712295636,
+            "absolute_ci": null,
+            "ci": null
+          },
+          "by_fold": {
+            "2023-01-01": {
+              "baseline_mae": 0.005131964809384163,
+              "model_mae": 0.10308707946672174,
+              "absolute_improvement": -0.09795511465733758,
+              "relative_improvement": -19.08725377037264,
+              "absolute_ci": null,
+              "ci": null
+            },
+            "2024-01-01": {
+              "baseline_mae": 0.27052785923753664,
+              "model_mae": 0.2742179181566151,
+              "absolute_improvement": -0.003690058919078476,
+              "relative_improvement": -0.013640217793016373,
+              "absolute_ci": null,
+              "ci": null
+            }
+          }
+        },
+        "intervention": {
+          "pooled": {
+            "zero_mae": 0.1477730938416422,
+            "model_mae": 0.1907608790806631,
+            "mae_gain": -0.042987785239020915,
+            "mae_gain_ci": null,
+            "tracking_slope": 0.02643503134214493,
+            "tracking_slope_ci": null
+          },
+          "by_fold": {
+            "2023-01-01": {
+              "zero_mae": 0.13095674486803516,
+              "model_mae": 0.21127196789830782,
+              "mae_gain": -0.08031522303027266,
+              "mae_gain_ci": null,
+              "tracking_slope": -0.060164619158642615,
+              "tracking_slope_ci": null
+            },
+            "2024-01-01": {
+              "zero_mae": 0.16458944281524923,
+              "model_mae": 0.1702497902630184,
+              "mae_gain": -0.005660347447769165,
+              "mae_gain_ci": null,
+              "tracking_slope": 0.06904184343173099,
+              "tracking_slope_ci": null
+            }
+          }
+        },
+        "gates": {
+          "natural_vs_median": false,
+          "intervention_mae": false,
+          "intervention_tracking": false,
+          "overall": false
+        }
+      }
+    },
+    "breadth": {
+      "pretrained_lora": {
+        "natural_vs_median": {
+          "pooled": {
+            "baseline_mae": 0.1484375,
+            "model_mae": 0.18441220841539044,
+            "absolute_improvement": -0.03597470841539044,
+            "relative_improvement": -0.24235593037736716,
+            "absolute_ci": null,
+            "ci": null
+          },
+          "by_fold": {
+            "2023-01-01": {
+              "baseline_mae": 0.171875,
+              "model_mae": 0.18232341972717556,
+              "absolute_improvement": -0.010448419727175556,
+              "relative_improvement": -0.06079080568538506,
+              "absolute_ci": null,
+              "ci": null
+            },
+            "2024-01-01": {
+              "baseline_mae": 0.125,
+              "model_mae": 0.1865009971036053,
+              "absolute_improvement": -0.06150099710360529,
+              "relative_improvement": -0.49200797682884234,
+              "absolute_ci": null,
+              "ci": null
+            }
+          }
+        },
+        "intervention": {
+          "pooled": {
+            "prediction_shift_mae": 0.07588018933006375,
+            "prediction_shift_ci": null,
+            "permutation_mae": 0.16036136134804252,
+            "permutation_mae_ci": null
+          },
+          "by_fold": {
+            "2023-01-01": {
+              "prediction_shift_mae": 0.09426389516661167,
+              "prediction_shift_ci": null,
+              "permutation_mae": 0.11109948166756087,
+              "permutation_mae_ci": null
+            },
+            "2024-01-01": {
+              "prediction_shift_mae": 0.05749648349351583,
+              "prediction_shift_ci": null,
+              "permutation_mae": 0.2096232410285242,
+              "permutation_mae_ci": null
+            }
+          }
+        }
+      }
+    },
+    "dispersion": {
+      "pretrained_lora": {
+        "natural_vs_median": {
+          "pooled": {
+            "baseline_mae": 0.03350729316830908,
+            "model_mae": 0.026125800972530505,
+            "absolute_improvement": 0.007381492195778577,
+            "relative_improvement": 0.22029509094336305,
+            "absolute_ci": null,
+            "ci": null
+          },
+          "by_fold": {
+            "2023-01-01": {
+              "baseline_mae": 0.01981679826922853,
+              "model_mae": 0.009301072228797926,
+              "absolute_improvement": 0.010515726040430603,
+              "relative_improvement": 0.5306470751513576,
+              "absolute_ci": null,
+              "ci": null
+            },
+            "2024-01-01": {
+              "baseline_mae": 0.04719778806738964,
+              "model_mae": 0.04295052971626308,
+              "absolute_improvement": 0.004247258351126562,
+              "relative_improvement": 0.08998850422952595,
+              "absolute_ci": null,
+              "ci": null
+            }
+          }
+        },
+        "intervention": {
+          "pooled": {
+            "prediction_shift_mae": 0.005962085594711317,
+            "prediction_shift_ci": null,
+            "permutation_mae": 0.027967899303781567,
+            "permutation_mae_ci": null
+          },
+          "by_fold": {
+            "2023-01-01": {
+              "prediction_shift_mae": 0.005630454772149426,
+              "prediction_shift_ci": null,
+              "permutation_mae": 0.012395855784714822,
+              "permutation_mae_ci": null
+            },
+            "2024-01-01": {
+              "prediction_shift_mae": 0.0062937164172732095,
+              "prediction_shift_ci": null,
+              "permutation_mae": 0.043539942822848315,
+              "permutation_mae_ci": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "rotation": {},
+    "breadth": {},
+    "dispersion": {}
+  },
+  "elapsed_seconds": 40.85594684399996
+}

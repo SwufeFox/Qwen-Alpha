@@ -1,0 +1,125 @@
+{
+  "batches": [
+    {
+      "batch": "market-scale-abc-t4-01",
+      "accelerator": "T4",
+      "request_id": "04afd4cfc1c14035bc598e80d76b3714",
+      "source_sha256": "b83e35d91771332a9acc831e4f401a1649b72c44e8063ad827730e8d9aacf6ea",
+      "allowed_seconds": 10800,
+      "diagnostic_seconds": 182,
+      "arms": [
+        "a",
+        "b",
+        "c"
+      ],
+      "endpoint": "gpu-t4-s-euw4c1-2bw2shkucw3vw",
+      "assigned": 1796189011.5246398,
+      "deadline": 1796199811.5246398,
+      "session": "qwen-scale-04afd4cfc1",
+      "released": 1796190430.5621545,
+      "release_confirmed": true,
+      "remaining_assignments": 0,
+      "charged_wall_seconds": 1420,
+      "packages": [
+        {
+          "name": "prepared.zip",
+          "bytes": 4997,
+          "sha256": "c6c595ccf2872ca763f02f2f3cf9ec5436d7c65d90cbb92f2abc92f655a82586"
+        },
+        {
+          "name": "a-preflight.zip",
+          "bytes": 1046486,
+          "sha256": "a41083a2cfaa55b466a299d982a306312dc7dfda3d37ab8006cae6676e4a23f5"
+        },
+        {
+          "name": "a-formal.zip",
+          "bytes": 1486234,
+          "sha256": "a53aa36760a568a9fe44093ad7910e1e21b87152e394a06ac8b9c3369031554f"
+        },
+        {
+          "name": "b-preflight.zip",
+          "bytes": 5332868,
+          "sha256": "28f03dd66d74f68ed3c808c46a71bf3584fed5a9a03bad9fb22111b807640936"
+        },
+        {
+          "name": "b-formal.zip",
+          "bytes": 5778144,
+          "sha256": "4111b1fa090a7985ffa92f89e746e9614da6a860c59965ac1acbf64ffdc89651"
+        },
+        {
+          "name": "compare-ab.zip",
+          "bytes": 5759,
+          "sha256": "aec1e0389aee61603f952ab4748484f11e792587613c760c5d3d499dd7ea708c"
+        },
+        {
+          "name": "c-preflight.zip",
+          "bytes": 2533672,
+          "sha256": "260b644acb5e8002921b3d4e7bfa248a89796ce3c1693c2dab30c285fa15b44a"
+        }
+      ]
+    },
+    {
+      "batch": "market-scale-c-t4-02",
+      "accelerator": "T4",
+      "request_id": "a61db27091d94cdf99d4c46e9be9125e",
+      "source_sha256": "c42e2793ff90ce17141e1467321759c6a91c106e1d9e4aa0bed77aefe4800e45",
+      "allowed_seconds": 7200,
+      "diagnostic_seconds": 0,
+      "arms": [
+        "c"
+      ],
+      "endpoint": "gpu-t4-s-ass1c0-96le6x6il6on",
+      "assigned": 1796191873.7469702,
+      "deadline": 1796199073.7469702,
+      "session": "qwen-scale-a61db27091",
+      "released": 1796193400.3817556,
+      "release_confirmed": true,
+      "remaining_assignments": 0,
+      "charged_wall_seconds": 1527,
+      "packages": [
+        {
+          "name": "prepared.zip",
+          "bytes": 2542,
+          "sha256": "7b496b1036cea24f6cd3b8e9b68c604629821705f92bc19940515bbcf3e781aa"
+        },
+        {
+          "name": "c-preflight.zip",
+          "bytes": 2533525,
+          "sha256": "c4618fc8a9b514bbf8961d379352e41a01f26ed779a7c7571944f5cf3c237cb9"
+        }
+      ]
+    },
+    {
+      "batch": "market-scale-c-t4-03",
+      "accelerator": "T4",
+      "request_id": "a1496f53d7134837be2b82766830374a",
+      "source_sha256": "882847e3707fb362f4c93bacc5e65b47be2c1596544aba671456d90fec929328",
+      "allowed_seconds": 7200,
+      "diagnostic_seconds": 0,
+      "arms": [
+        "c"
+      ],
+      "endpoint": "gpu-t4-s-ass1c0-2a8v9ar5u7lhk",
+      "assigned": 1796194021.207443,
+      "deadline": 1796201221.207443,
+      "session": "qwen-scale-a1496f53d7",
+      "released": 1796196302.5402205,
+      "release_confirmed": true,
+      "remaining_assignments": 0,
+      "charged_wall_seconds": 2282,
+      "packages": [
+        {
+          "name": "prepared.zip",
+          "bytes": 2686,
+          "sha256": "51a3cdf2558a87707338df2d057fc884973bfaab62f1fd62ecac3998425b8dbe"
+        },
+        {
+          "name": "c-formal.zip",
+          "bytes": 2970913,
+          "sha256": "ef8273c37758d69ea6819d0e414757a423ae440a87e002abc0ae3275c7944750"
+        }
+      ]
+    }
+  ],
+  "charged_wall_seconds": 5229
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "path": "results/market-qwen-scale-b-01-preflight/runs/2023-01-01/pretrained_lora/resume.pt",
+    "bytes": 8736225,
+    "sha256": "b0534529ba9163426109569bd338bb06e39db1707194ce82ba31a61953e506ce",
+    "storage": "durable_archive"
+  },
+  {
+    "path": "results/market-qwen-scale-b-01-preflight/runs/2023-01-01/pretrained_lora/trainable.pt",
+    "bytes": 2894667,
+    "sha256": "48d5b59475df7b3e9663a1fe0f37806a658c7f529484abfba3a0052a9ade5527",
+    "storage": "durable_archive"
+  },
+  {
+    "path": "results/market-qwen-scale-b-01-preflight/runs/2024-01-01/pretrained_lora/resume.pt",
+    "bytes": 8736225,
+    "sha256": "c098ff8f49b5c9314b3a2ba96472e15dcb5bf19405c12f917f145e27998715d3",
+    "storage": "durable_archive"
+  },
+  {
+    "path": "results/market-qwen-scale-b-01-preflight/runs/2024-01-01/pretrained_lora/trainable.pt",
+    "bytes": 2894667,
+    "sha256": "56a50729db51b5343fca8165c5d1863afc25ad84ba8dc83719a9e2a5bb2ad10a",
+    "storage": "durable_archive"
+  }
+]

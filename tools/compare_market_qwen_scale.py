@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 from itertools import combinations
 from pathlib import Path
 import sys
@@ -45,7 +46,10 @@ def compare(root: Path, arms: tuple[str, ...]) -> dict:
         if shared != common_spec or report["fold_token_cache_keys"] != cache_keys:
             raise ValueError("The scale arms use different specifications or market tokens")
         covered = set()
-        with (directory / "predictions.csv").open(newline="", encoding="utf-8") as stream:
+        csv_path = directory / "predictions.csv"
+        stream = (csv_path.open(newline="", encoding="utf-8") if csv_path.is_file()
+                  else gzip.open(csv_path.with_suffix(".csv.gz"), "rt", newline="", encoding="utf-8"))
+        with stream:
             for row in csv.DictReader(stream):
                 key = (row["fold"], row["date"], int(row["permutation"]), row["question"])
                 if key in covered:

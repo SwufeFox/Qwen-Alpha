@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "rows": 25461,
+  "max_independent_label_error": 1.1102230246251565e-16,
+  "paired_block_intervals_recomputed": true,
+  "metrics": {
+    "rotation": {
+      "pretrained_native": {
+        "natural_mae": 0.1970916710854116,
+        "permutation_mae": 0.14291288191584492,
+        "prediction_abs_change": 0.04005083609066503,
+        "tracking_slope": 0.07826275724307796
+      }
+    },
+    "breadth": {
+      "pretrained_native": {
+        "natural_mae": 0.2924399662762694,
+        "permutation_mae": 0.28866165349780437,
+        "prediction_abs_change": 0.06601923952297707,
+        "tracking_slope": null
+      }
+    },
+    "dispersion": {
+      "pretrained_native": {
+        "natural_mae": 0.019690631583938356,
+        "permutation_mae": 0.019693730582050335,
+        "prediction_abs_change": 0.004720706140609258,
+        "tracking_slope": null
+      }
+    }
+  }
+}

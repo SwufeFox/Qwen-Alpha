@@ -1,0 +1,26 @@
+[
+  {
+    "path": "results/market-qwen-scale-a-01/runs/2023-01-01/pretrained_native/resume.pt",
+    "bytes": 1821600,
+    "sha256": "97303c39a912ad7e7ffb09e6490b175e09617366837ad49846662027138f6e4e",
+    "storage": "durable_archive"
+  },
+  {
+    "path": "results/market-qwen-scale-a-01/runs/2023-01-01/pretrained_native/trainable.pt",
+    "bytes": 561557,
+    "sha256": "581afeec50f688040ff9f6fdb6303b9136f267ba882add359376164c7a118059",
+    "storage": "durable_archive"
+  },
+  {
+    "path": "results/market-qwen-scale-a-01/runs/2024-01-01/pretrained_native/resume.pt",
+    "bytes": 1893600,
+    "sha256": "04b8ebbfd3de09986a51f8270db5642ddaa250a20a222c4b958fa5e4f7c674fa",
+    "storage": "durable_archive"
+  },
+  {
+    "path": "results/market-qwen-scale-a-01/runs/2024-01-01/pretrained_native/trainable.pt",
+    "bytes": 561557,
+    "sha256": "595a7c547340b95d6a41b01c60c4de1dd3f34c4abe994711c6b91c06c16c8e44",
+    "storage": "durable_archive"
+  }
+]

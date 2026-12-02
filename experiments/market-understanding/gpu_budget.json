@@ -1,0 +1,146 @@
+{
+  "additional_limit_seconds": 21600,
+  "prior_gpu_seconds": 3418,
+  "attempts": [
+    {
+      "id": "3cd07a3d61af4c7bbae5875efb5930fe",
+      "task": "market-qwen-scale-b-01",
+      "mode": "prepare",
+      "started_unix": 1796189037.5778947,
+      "charged_seconds": 37,
+      "status": "complete",
+      "finished_unix": 1796189073.6002796,
+      "exit_code": 0
+    },
+    {
+      "id": "3bbdc80c5e2646338c5708c7619167cf",
+      "task": "market-qwen-scale-a-01",
+      "mode": "prepare",
+      "started_unix": 1796189079.9244137,
+      "charged_seconds": 11,
+      "status": "complete",
+      "finished_unix": 1796189090.0741992,
+      "exit_code": 0
+    },
+    {
+      "id": "51ad0b68d3f641be80735623674bf5df",
+      "task": "market-qwen-scale-c-01",
+      "mode": "prepare",
+      "started_unix": 1796189095.440255,
+      "charged_seconds": 64,
+      "status": "complete",
+      "finished_unix": 1796189158.6398485,
+      "exit_code": 0
+    },
+    {
+      "id": "54229578a7d6421c9c6dd37202411322",
+      "task": "market-qwen-scale-a-01",
+      "mode": "preflight",
+      "started_unix": 1796189163.6004221,
+      "charged_seconds": 68,
+      "status": "complete",
+      "finished_unix": 1796189230.9867773,
+      "exit_code": 0
+    },
+    {
+      "id": "bc213920fb20491dbc64cc696f1d1d3a",
+      "task": "market-qwen-scale-a-01",
+      "mode": "formal",
+      "started_unix": 1796189235.9710288,
+      "charged_seconds": 384,
+      "status": "complete",
+      "finished_unix": 1796189619.0940845,
+      "exit_code": 0
+    },
+    {
+      "id": "5fcfe981006442228da5306b68ec0a60",
+      "task": "market-qwen-scale-b-01",
+      "mode": "preflight",
+      "started_unix": 1796189624.7544732,
+      "charged_seconds": 46,
+      "status": "complete",
+      "finished_unix": 1796189669.95971,
+      "exit_code": 0
+    },
+    {
+      "id": "0512f48bf59b4fb3b4abb8423c77f218",
+      "task": "market-qwen-scale-b-01",
+      "mode": "formal",
+      "started_unix": 1796189676.5716534,
+      "charged_seconds": 440,
+      "status": "complete",
+      "finished_unix": 1796190116.1659107,
+      "exit_code": 0
+    },
+    {
+      "id": "088c4e74e40942febe954827b35761e4",
+      "task": "market-qwen-scale-c-01",
+      "mode": "preflight",
+      "started_unix": 1796190125.5354931,
+      "charged_seconds": 90,
+      "status": "complete",
+      "finished_unix": 1796190214.6797845,
+      "exit_code": 0
+    },
+    {
+      "id": "28911c1c50f4462d85ff3ddeccaded00",
+      "task": "market-qwen-scale-c-01",
+      "mode": "formal",
+      "started_unix": 1796190222.722806,
+      "charged_seconds": 208,
+      "status": "failed_or_interrupted",
+      "finished_unix": 1796190430.5621545,
+      "exit_code": null
+    },
+    {
+      "id": "6f5410dd4f644b02a63f541c00dbfeef",
+      "task": "market-qwen-scale-c-01",
+      "mode": "prepare",
+      "started_unix": 1796191952.686485,
+      "charged_seconds": 282,
+      "status": "complete",
+      "finished_unix": 1796192234.0007868,
+      "exit_code": 0
+    },
+    {
+      "id": "dfa090956a3645378be5a689a6204f7b",
+      "task": "market-qwen-scale-c-01",
+      "mode": "preflight",
+      "started_unix": 1796192239.3435051,
+      "charged_seconds": 108,
+      "status": "complete",
+      "finished_unix": 1796192347.3339317,
+      "exit_code": 0
+    },
+    {
+      "id": "2b10a9793c704af1b1cbc85c656655f2",
+      "task": "market-qwen-scale-c-01",
+      "mode": "formal",
+      "started_unix": 1796192352.1248114,
+      "charged_seconds": 1049,
+      "status": "failed_or_interrupted",
+      "finished_unix": 1796193400.3817556,
+      "exit_code": null
+    },
+    {
+      "id": "de2362c4775a4ded9822d2b6f44033f5",
+      "task": "market-qwen-scale-c-01",
+      "mode": "prepare",
+      "started_unix": 1796194053.6663637,
+      "charged_seconds": 87,
+      "status": "complete",
+      "finished_unix": 1796194139.8200748,
+      "exit_code": 0
+    },
+    {
+      "id": "99f111993aff4ce881d6fcb187f3aa22",
+      "task": "market-qwen-scale-c-01",
+      "mode": "formal",
+      "started_unix": 1796194145.417653,
+      "charged_seconds": 1602,
+      "status": "complete",
+      "finished_unix": 1796195746.6717606,
+      "exit_code": 0
+    }
+  ]
+}
