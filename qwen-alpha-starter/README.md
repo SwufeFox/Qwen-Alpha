@@ -26,7 +26,7 @@ python -m unittest discover -s tests -p 'test_torch.py' -v
 
 将 [Colab notebook](../Qwen_Alpha_Colab.ipynb) 上传到 Colab 后连接 GPU。默认 `quick` 运行合成控制与数值试跑。用 `RUN_QWEN` 加入冻结预训练和同规模随机 Qwen，用 `RUN_TEXT` 加入文本对照。重放开发期实验时保持 `OPEN_HOLDOUT = False`，前向复验使用已归档的单次开启结果。
 
-改动包源码、配置或测试后，在本目录运行 `python build_colab.py` 重打包。已有结果的复算和终端调度从仓库根目录执行，步骤见 [复算与恢复](../experiments/rankic/research/next_actions.md)。
+改动包源码、配置或测试后，在本目录运行 `python build_colab.py` 重打包。已有结果的复算和终端调度从仓库根目录执行。 [工具索引](../tools/README.md) · [复算与恢复手册](../experiments/rankic/research/replay-and-recovery.md)
 
 ## 数据与实验入口
 

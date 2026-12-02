@@ -1,42 +1,38 @@
 # Qwen-Alpha
 
-Qwen-Alpha 检验冻结 Qwen 能否在数值模型之外改善日频加密资产因子的未来五日 RankIC 预测。RankIC 衡量当前因子信号与未来五日收益的横截面 Spearman 相关。候选排序实验还比较每日 Top-3 的实际 RankIC。
+Qwen-Alpha 是一个日频加密资产研究原型。它检验冻结 Qwen 能否改善未来五日因子 RankIC 预测，并研究同一组市场 tokens 能否读出不同的同期市场属性。仓库保存可复算的实验、规格和结果。
 
 ## 研究结论
 
-| 范围 | 对照 | 结果 |
+| 研究问题 | 已得到的结果 | 证据 |
 |---|---|---|
-| 开发期，931 日 | 冻结预训练 Qwen 对比随机骨干、数值 Transformer 与因子历史中位数 | 预训练臂相对中位数的 MAE 改善为 −0.03%，95% 配对区间跨零。[真实五日筛查](experiments/rankic/research/future-qwen-screen-02/report.json) |
-| 开发期，931 日 | 价格资产配对，以及加入 WorldQuant 101 与 Qlib 公开 Alpha 的配对 | 价格配对的 MAE 比中位数高 5.03%。加入公开 Alpha 后，MAE 比价格配对再高 13.48%。[资产配对报告](experiments/rankic/research/future-asset-pairs-01/report.json) |
-| 开发期，931 日 | 广义美元指数周变动加入价格岭回归 | MAE 相对价格模型降低 0.21%，95% 配对区间跨零。两折 MAE 均高于历史中位数。[H.10 报告](experiments/rankic/research/h10-dollar-regime-01/report.json) · [覆盖审计](experiments/rankic/research/h10-dollar-regime-01-audit/coverage_audit.json) |
-| 前向复验，475 日 | 上下文配对排序对比训练期因子中位数 | Top-3 实现 RankIC 由 0.12238 降至 0.11795，配对差为 −0.00443，95% 区间 [−0.01848, +0.01210]。[前向报告](experiments/rankic/forward-confirmation/validation/report.json) |
+| 冻结 Qwen 能否改善未来五日 RankIC 预测？ | 在复用开发期，冻结预训练 Qwen 相对训练期因子中位数的 MAE 改善约为 **−0.03%**，95% 配对区间跨零。 | [冻结 Qwen 筛查](experiments/rankic/research/future-qwen-screen-02/report.json) |
+| 上下文配对排序能否选出更好的每日 Top-3？ | 单次冻结前向复验中，训练期因子中位数为 **0.12238**，上下文配对排序为 **0.11795**。差值 **−0.00443**，95% 区间 **[−0.01848, +0.01210]**，未达到扩展门槛。 | [前向复验](experiments/rankic/forward-confirmation/validation/report.json) |
+| 扩展 Qwen 规模或加 LoRA 能否改善同期市场读出？ | 4B 冻结臂的轮动自然 MAE 低于 0.6B 冻结臂。三条 GPU 实验臂均未通过轮动联合门槛。 | [A/B/C 配对比较](experiments/market-understanding/scale-comparison.json) |
+| 能否降低离散度读出受无关偏移的影响？ | **开发期三个种子均通过。** 独立中心化岭回归的自然 MAE 为 **0.01552**，完整观测下漂移为 **0**，指定缺失情形下漂移下降 **64.9%–70.5%**，广度和轮动预测字段逐字节一致。新窗口确认规则已冻结，等待数据。 | [隔离实验](experiments/market-understanding/market-query-isolation-01/report.json) · [确认规格](experiments/market-understanding/specs/market-query-isolation-forward-01.json) |
 
-因子训练期中位数是当前工程基线。开发期结果使用已查看的日期，结论适用于各报告固定的样本与模型。前向复验已完成单次开启，输入与覆盖范围由锁定协议和覆盖审计记录。[锁定协议](experiments/rankic/forward-confirmation/holdout_lock.json) · [覆盖审计](experiments/rankic/forward-confirmation/coverage_audit.json) · [访问日志](experiments/rankic/forward-confirmation/validation/holdout_access.jsonl)
+RankIC 是因子信号与未来五日收益的横截面 Spearman 相关。每日 Top-3 比较的是所选因子的实现 RankIC。同期轮动、广度和离散度读出使用决策时点已可见的面板。当前未来 RankIC 工程基线为训练期因子中位数。
 
-## 市场理解与查询读出
+## 仓库导航
 
-独立研究线检验同一份连续市场 token 能否回答不同的同期市场结构问题。当前包含解析上限合成控制、真实市场三题读出、选择性干预及 Qwen 规模对照的恢复入口。 [实验记录与复算](experiments/market-understanding/README.md) · [运行状态](experiments/market-understanding/research_state.json)
+| 目录 | 内容 |
+|---|---|
+| [`experiments/rankic/`](experiments/rankic/README.md) | 未来 RankIC、日度候选排序、基线和前向复验。 |
+| [`experiments/market-understanding/`](experiments/market-understanding/README.md) | 同期市场读出、Qwen 规模对照、离散度隔离及干预诊断。 |
+| [`qwen-alpha-starter/`](qwen-alpha-starter/README.md) | 当前 Python 包、配置、协议和测试。 |
+| [`tools/`](tools/README.md) | 本地复算、专项实验与 Colab 终端入口。 |
+| [`reference/starter-v0.1/`](reference/starter-v0.1/README.md) | 初始源码与证据快照。 |
 
-## 实验档案
+实验目录沿用冻结规格中的任务 ID，例如 `market-query-isolation-01`。目录内的 `experiment.json` 记录实际配置和指纹，`report.json` 记录结果，`verification.json` 保存独立复算。RankIC 的部分历史实验把这些文件放在 `validation/` 下。
 
-| 实验 | 报告 | 内容 |
-|---|---|---|
-| 快速运行 | [报告](experiments/rankic/quick/validation/report.json) | 8 个验证运行及合成控制 |
-| 数值模型对照 | [报告](experiments/rankic/numeric/validation/report.json) | 36 个验证运行。基线区间补充步骤的导入错误保存在同目录 |
-| 历史基线 | [报告](experiments/rankic/historical-baselines/historical_baselines_report.json) | 固定与滚动历史基线的独立补充分析 |
-| 残差预测 | [报告](experiments/rankic/residual/validation/report.json) | 18 个重拟合及逐因子预测 |
-| 候选排序 | [报告](experiments/rankic/ranking/validation/report.json) | 25 个价格候选在 931 个验证日上的同日 Top-3 对照 |
-| 数据规模 | [报告](experiments/rankic/ranking-scale/validation/report.json) | 四档训练样本规模与 16 组拟合对照 |
-| 开发期诊断 | [实验索引](experiments/rankic/research/experiments.jsonl) · [研究决策](experiments/rankic/research/decisions.md) | 输入依赖、同期读数、描述符开关、未来五日 RankIC 与候选扩展 |
+## 本地复算
 
-历史实验的文件哈希、原始 ZIP 成员和已展开的源码快照见 [资料清单](experiments/rankic/artifact_manifest.json)。原始 ZIP 与权重留在本地 `.colab-downloads/`，历史报告沿用运行时口径。开发期诊断由各任务的 `receipt.json` 记录回传文件的 SHA-256，远端训练文件另有 checkpoint 清单。
+在仓库根目录执行。基础安装使用 Python 3.10+ 和 NumPy，常规回放读取已经归档的证据。
 
-Coin Metrics 快照价格来源及许可证见各运行的数据清单。[PriceUSD 说明](https://coverage.coinmetrics.io/asset-metrics/PriceUSD)
+```bash
+python -m pip install -e ./qwen-alpha-starter
+python -B -m unittest discover -s qwen-alpha-starter/tests
+python -B tools/verify_research_results.py
+```
 
-## 代码与复核
-
-- [当前源码、安装与测试](qwen-alpha-starter/README.md)
-- [Colab notebook](Qwen_Alpha_Colab.ipynb) 和 [终端启动脚本](tools/colab/)
-- [v0.1 初始交付快照](reference/starter-v0.1/)
-
-已归档的开发结果可从仓库根目录用 `python -B tools/verify_research_results.py` 复算。安装、回执和 Colab 会话恢复步骤见 [复算与恢复](experiments/rankic/research/next_actions.md)。
+需要原始价格的复算使用已验证的 Coin Metrics 缓存。各报告的数据清单记录源版本、资产和可用时点。GPU 运行入口见 [Colab notebook](Qwen_Alpha_Colab.ipynb) 和 [工具索引](tools/README.md)。RankIC 前向复验已完成一次开启，其覆盖、锁和访问记录都已归档。 [PriceUSD 说明](https://coverage.coinmetrics.io/asset-metrics/PriceUSD) · [前向复验索引](experiments/rankic/README.md#前向复验)
